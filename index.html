@@ -1,0 +1,1423 @@
+<!DOCTYPE html>
+<!-- 跆拳道人 · 单文件版 · 数据截至 2026-12-01T07:55:55.917Z · 由 pipeline/build-standalone.mjs 生成 -->
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0a0c10">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="跆拳道人">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="description" content="跆拳道人：品势全解（太极 1–8 章 / 高丽至一如）、品势标准变化时间线与中跆协·国技院两套扣分标准、中跆协全国与省级赛事赛历、国技院汉马当等赛事、教练员与裁判员认证培训及技术官员选调、世跆联与中跆协新闻。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230b0e13'/%3E%3Cpath d='M8 24 24 8' stroke='%23e8455a' stroke-width='4' stroke-linecap='round'/%3E%3Ccircle cx='23' cy='23' r='4' fill='%233d8bd4'/%3E%3C/svg%3E">
+<title>跆拳道人 · TAEKWONDOIN</title>
+<style>
+:root{
+  --bg:#0a0c10; --panel:#12151b; --panel2:#171c24; --line:#242a34; --line2:#2d3542;
+  --txt:#eef1f5; --sub:#98a2b3; --dim:#6b7686;
+  --red:#e8455a; --red-d:#c22b40; --blue:#3d8bd4; --gold:#d9b26a; --green:#3fb27f;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%}
+body{
+  background:#040608;
+  font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,sans-serif;
+  color:var(--txt);
+  display:flex;justify-content:center;align-items:center;
+  overflow:hidden;
+}
+body::before{
+  content:"";position:fixed;inset:0;pointer-events:none;
+  background:
+    radial-gradient(50% 40% at 15% 10%, rgba(232,69,90,.10), transparent 70%),
+    radial-gradient(45% 45% at 90% 85%, rgba(61,139,212,.10), transparent 70%);
+}
+#phone{
+  position:relative;width:100%;max-width:444px;height:100dvh;max-height:944px;
+  background:var(--bg);display:flex;flex-direction:column;overflow:hidden;
+  border-radius:34px;border:1px solid #232a34;
+  box-shadow:0 40px 90px -30px rgba(0,0,0,.95), 0 0 0 9px #0b0e13, 0 0 0 10px #1b2029;
+}
+@media(max-width:560px){
+  #phone{max-width:none;max-height:none;height:100dvh;border-radius:0;border:0;box-shadow:none}
+}
+
+/* ---------- app bar ---------- */
+.appbar{
+  flex:0 0 auto;display:flex;align-items:flex-end;justify-content:space-between;
+  padding:16px 18px 12px;position:relative;z-index:6;
+  background:linear-gradient(180deg,#0a0c10 72%,rgba(10,12,16,0));
+}
+.appbar .t1{font-size:19px;font-weight:700;letter-spacing:.6px;line-height:1.15;display:flex;align-items:center;gap:8px}
+.appbar .t1 .en{font-size:9px;font-weight:600;letter-spacing:1.6px;color:#5d6877;transform:translateY(1px)}
+.appbar .t2{font-size:11px;color:var(--sub);margin-top:4px;letter-spacing:.3px}
+.datepill{
+  font-size:10.5px;color:#b9c2cf;border:1px solid var(--line2);border-radius:20px;
+  padding:5px 10px;background:rgba(255,255,255,.03);letter-spacing:.5px;white-space:nowrap;
+  display:flex;align-items:center;gap:5px;
+}
+.datepill i{width:5px;height:5px;border-radius:50%;background:#4a5462;display:block}
+.datepill i.live{background:#3fbf8f;box-shadow:0 0 8px rgba(63,191,143,.8)}
+
+/* ---------- scroll area ---------- */
+main{flex:1;overflow-y:auto;overflow-x:hidden;padding:0 16px 100px;overscroll-behavior:contain}
+main::-webkit-scrollbar{width:0;height:0}
+
+/* ---------- tab bar ---------- */
+.tabbar{
+  position:absolute;left:0;right:0;bottom:0;height:calc(72px + env(safe-area-inset-bottom));
+  padding-bottom:env(safe-area-inset-bottom);
+  display:flex;z-index:20;
+  background:rgba(9,11,15,.9);backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);
+  border-top:1px solid #1e242d;
+}
+.tab{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;
+  color:#5e6a7a;font-size:10px;letter-spacing:.4px;cursor:pointer;transition:color .2s;position:relative}
+.tab svg{width:21px;height:21px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;transition:transform .2s}
+.tab.active{color:#f2f4f7}
+.tab.active svg{stroke:var(--red);transform:translateY(-1px)}
+.tab:active svg{transform:scale(.9)}
+
+/* ---------- generic ---------- */
+.hero{
+  position:relative;overflow:hidden;border-radius:22px;padding:18px 18px 16px;margin-top:4px;
+  background:
+    radial-gradient(120% 110% at 0% 0%, rgba(232,69,90,.26), transparent 58%),
+    radial-gradient(110% 120% at 100% 105%, rgba(61,139,212,.28), transparent 60%),
+    linear-gradient(160deg,#1b2029,#0f1218);
+  border:1px solid #2b323d;
+}
+.hero .wm{position:absolute;right:-6px;top:-24px;font-size:92px;font-weight:800;letter-spacing:-7px;color:rgba(255,255,255,.028);pointer-events:none}
+.hero .kicker{font-size:9.5px;letter-spacing:2.4px;color:#8e9aab;font-weight:600}
+.hero h2{margin:8px 0 6px;font-size:23px;letter-spacing:.5px;font-weight:700;line-height:1.2}
+.hero p{margin:0;font-size:11.5px;color:#9aa5b4;line-height:1.65;max-width:88%}
+.hero .stats{display:flex;gap:0;margin-top:16px;border-top:1px solid rgba(255,255,255,.08);padding-top:12px}
+.hero .stats div{flex:1;padding-left:12px;border-left:1px solid rgba(255,255,255,.08)}
+.hero .stats div:first-child{padding-left:0;border-left:0}
+.hero .stats b{display:block;font-size:17px;font-weight:700;letter-spacing:.3px}
+.hero .stats span{font-size:9.5px;color:#8691a1;letter-spacing:.4px}
+
+.sec{display:flex;align-items:center;gap:9px;margin:22px 2px 11px;font-size:11.5px;color:#8e99a8;letter-spacing:1.4px;font-weight:600}
+.sec::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,#242a34,transparent)}
+.sec .cnt{font-size:10px;color:#5e6a7a;letter-spacing:.3px}
+
+.seg{display:flex;gap:3px;background:#10141a;border:1px solid var(--line);padding:4px;border-radius:14px;margin:14px 0 12px}
+.seg button{flex:1;border:0;background:transparent;color:#8b96a5;font-size:12.5px;padding:8px 4px;border-radius:10px;font-weight:600;cursor:pointer;transition:.18s;font-family:inherit;letter-spacing:.6px}
+.seg button.on{background:#262e3a;color:#fff;box-shadow:0 2px 10px rgba(0,0,0,.45)}
+
+.chips{display:flex;gap:7px;overflow-x:auto;padding:2px 0 6px;margin:0 -16px;padding-left:16px;padding-right:16px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:0 0 auto;font-size:11.5px;color:#98a2b3;border:1px solid var(--line2);background:#12161d;padding:7px 12px;border-radius:20px;cursor:pointer;transition:.18s;white-space:nowrap;letter-spacing:.3px}
+.chip.on{color:#fff;background:linear-gradient(135deg,#e8455a,#c22b40);border-color:transparent;box-shadow:0 4px 14px -4px rgba(232,69,90,.7)}
+.chip.star.on{background:linear-gradient(135deg,#d9b26a,#b58a3e);box-shadow:0 4px 14px -4px rgba(217,178,106,.6)}
+
+.pills{display:flex;gap:6px;overflow-x:auto;padding:8px 0 2px;scrollbar-width:none}
+.pills::-webkit-scrollbar{display:none}
+.pill{flex:0 0 auto;font-size:11px;padding:5px 11px;border-radius:9px;background:#12161d;border:1px solid #232a34;color:#8b96a5;cursor:pointer;transition:.18s}
+.pill.on{background:#2a3240;color:#e7ecf3;border-color:#3a4453}
+
+/* ---------- poomsae cards ---------- */
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.pcard{
+  position:relative;border:1px solid var(--line);border-radius:16px;padding:12px 12px 11px;
+  background:linear-gradient(165deg,#171c24,#111419);overflow:hidden;cursor:pointer;
+  transition:transform .16s ease,border-color .16s;
+}
+.pcard:active{transform:scale(.965);border-color:#3b4553}
+.pcard .num{font-size:10px;font-weight:700;color:#5d6877;letter-spacing:1.6px}
+.pcard .nm{font-size:15.5px;font-weight:700;margin:7px 0 3px;letter-spacing:.6px}
+.pcard .kr{font-size:10px;color:#77828f;letter-spacing:.4px}
+.pcard .ft{display:flex;justify-content:space-between;align-items:flex-end;margin-top:11px;gap:6px;flex-wrap:wrap}
+.pcard .mv{font-size:9.5px;color:#8b96a5;background:#20262f;border-radius:5px;padding:2.5px 6px;letter-spacing:.3px}
+.pcard .sym{font-size:9.5px;color:#a98b4f;letter-spacing:.3px;text-align:right;margin-left:auto}
+.pcard.dan{border-color:#3a3527;background:linear-gradient(165deg,#1c1a15,#111419)}
+.pcard.dan .nm{color:#f0e3c9}
+.pcard.dan::before{content:"";position:absolute;left:0;top:0;bottom:0;width:2.5px;background:linear-gradient(180deg,#d9b26a,#8a6a2f)}
+
+/* ---------- competition ---------- */
+.ccard{border:1px solid var(--line);border-radius:16px;background:linear-gradient(170deg,#151a21,#101318);padding:13px 14px;margin-bottom:10px;cursor:pointer;transition:.18s;position:relative;overflow:hidden}
+.ccard:active{transform:scale(.985);border-color:#3b4553}
+.ccard .top{display:flex;align-items:center;gap:6px;margin-bottom:9px;flex-wrap:wrap}
+.st{font-size:9.5px;font-weight:700;padding:3px 7px;border-radius:5px;letter-spacing:.5px}
+.st.open{background:rgba(232,69,90,.16);color:#ff8b98;border:1px solid rgba(232,69,90,.35)}
+.st.live{background:rgba(63,178,127,.14);color:#5fd3a4;border:1px solid rgba(63,178,127,.3)}
+.st.soon{background:rgba(61,139,212,.15);color:#7cb6e8;border:1px solid rgba(61,139,212,.32)}
+.st.done{background:#1b2028;color:#78838f;border:1px solid #2a3039}
+.st.tbd{background:rgba(217,178,106,.12);color:#d9b26a;border:1px solid rgba(217,178,106,.3)}
+.tagx{font-size:9.5px;color:#8b96a5;border:1px solid #262d37;padding:2.5px 6px;border-radius:5px;letter-spacing:.3px}
+.ccard h3{margin:0 0 9px;font-size:14.5px;font-weight:600;line-height:1.45;letter-spacing:.2px;padding-right:30px}
+.ccard .rows{display:flex;flex-direction:column;gap:5px;font-size:11px;color:#8d98a7}
+.ccard .rows span{display:flex;align-items:center;gap:6px}
+.ccard .rows i{font-style:normal;opacity:.55;font-size:10px;width:12px;text-align:center}
+.ccard .fav{position:absolute;right:12px;top:13px;width:26px;height:26px;border-radius:8px;display:grid;place-items:center;color:#5d6877;cursor:pointer}
+.ccard .fav.on{color:var(--gold)}
+.ccard .fav svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.8}
+.ccard .fav.on svg{fill:currentColor;stroke:currentColor}
+
+.followbar{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:11px;color:#8b96a5;padding:2px 2px 8px}
+.followbar b{color:#dbe3ec;font-weight:600}
+.fbtn{font-size:10.5px;padding:5px 10px;border-radius:8px;border:1px solid #37414f;background:#171c24;color:#a8b3c1;cursor:pointer;white-space:nowrap;font-family:inherit}
+.fbtn.on{border-color:rgba(217,178,106,.5);background:rgba(217,178,106,.12);color:#e0be7c}
+
+/* ---------- calendar ---------- */
+.cal{border:1px solid var(--line);border-radius:18px;background:#12151b;padding:12px 12px 10px}
+.calhead{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;padding:0 2px}
+.calhead .m{font-size:14px;font-weight:600;letter-spacing:.8px}
+.calhead .m span{font-size:10px;color:#78838f;margin-left:5px;letter-spacing:.4px}
+.calnav{display:flex;gap:6px}
+.calnav button{width:26px;height:26px;border-radius:8px;border:1px solid #2a3039;background:#171c24;color:#9aa5b4;font-size:12px;cursor:pointer;display:grid;place-items:center;font-family:inherit}
+.calnav button:active{background:#242c37}
+.calgrid{display:grid;grid-template-columns:repeat(7,1fr);gap:3px}
+.wd{font-size:9.5px;color:#5e6a7a;text-align:center;padding:4px 0 6px;letter-spacing:.5px}
+.day{aspect-ratio:1/1.02;display:flex;flex-direction:column;align-items:center;justify-content:center;border-radius:9px;font-size:11.5px;color:#c3ccd7;position:relative;cursor:pointer;transition:.15s;gap:3px}
+.day.dim{color:#39414d;cursor:default}
+.day.td{color:#ff8b98;font-weight:700;box-shadow:inset 0 0 0 1px rgba(232,69,90,.35)}
+.day.sel{background:#2b3340}
+.day.range{background:rgba(61,139,212,.10);color:#9fc6ea}
+.day .dt{width:4px;height:4px;border-radius:50%;background:var(--red)}
+.day.range .dt{background:var(--blue)}
+.day.range.td .dt{background:var(--red)}
+.callegend{display:flex;gap:12px;font-size:9.5px;color:#6b7686;padding:9px 2px 2px;border-top:1px solid #1f252e;margin-top:8px}
+.callegend i{width:4px;height:4px;border-radius:50%;display:inline-block;margin-right:4px;vertical-align:1px}
+
+/* ---------- news ---------- */
+.nfeat{border-radius:18px;overflow:hidden;border:1px solid #2b323d;background:linear-gradient(150deg,#1d222c,#111419);padding:16px;margin-bottom:6px;cursor:pointer;position:relative}
+.nfeat .cat{font-size:9px;letter-spacing:1.6px;color:#ff9aa5;font-weight:700}
+.nfeat h3{margin:9px 0 8px;font-size:16.5px;line-height:1.5;font-weight:700;letter-spacing:.2px}
+.nfeat p{margin:0;font-size:11.5px;color:#93a0af;line-height:1.7}
+.nfeat .foot{display:flex;justify-content:space-between;align-items:center;margin-top:13px;font-size:10px;color:#6b7686}
+.ncard{padding:14px 2px;border-bottom:1px solid #1e242c;cursor:pointer;display:block}
+.ncard .l1{display:flex;align-items:center;gap:8px;margin-bottom:7px}
+.ncard .l1 .d{font-size:9.5px;color:#5e6a7a;margin-left:auto;letter-spacing:.4px}
+.ncard h4{margin:0 0 6px;font-size:13.5px;font-weight:600;line-height:1.55;color:#e6ebf2;letter-spacing:.2px}
+.ncard p{margin:0;font-size:11px;color:#8b96a5;line-height:1.65;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.src{font-size:9px;padding:2.5px 6px;border-radius:4px;letter-spacing:.6px;font-weight:600}
+.src.wt{background:rgba(61,139,212,.14);color:#7cb6e8}
+.src.cta{background:rgba(232,69,90,.14);color:#ff8b98}
+.src.kkw{background:rgba(217,178,106,.14);color:#d9b26a}
+.src.intl{background:rgba(63,178,127,.13);color:#5fd3a4}
+.note{font-size:10.5px;color:#5e6a7a;line-height:1.8;padding:16px 4px 4px;letter-spacing:.2px}
+.note a{color:#8b96a5;text-decoration:none;border-bottom:1px dotted #3b4553}
+
+/* ---------- detail overlay ---------- */
+#detail{
+  position:absolute;inset:0;z-index:50;background:var(--bg);display:flex;flex-direction:column;
+  transform:translateY(100%);transition:transform .34s cubic-bezier(.32,.72,0,1);
+  will-change:transform;
+}
+#detail.open{transform:translateY(0)}
+.dhead{flex:0 0 auto;display:flex;align-items:center;gap:12px;padding:13px 15px;border-bottom:1px solid #1e242c;background:rgba(10,12,16,.92);backdrop-filter:blur(14px)}
+.dhead .bk{width:30px;height:30px;border-radius:50%;border:1px solid #2a3039;background:#161b22;display:grid;place-items:center;cursor:pointer;flex:0 0 auto}
+.dhead .bk svg{width:14px;height:14px;stroke:#c3ccd7;stroke-width:2;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.dhead .tt{font-size:13px;font-weight:600;letter-spacing:.4px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.dhead .tt small{display:block;font-size:9.5px;color:#6b7686;font-weight:400;letter-spacing:.8px;margin-top:2px}
+.dbody{flex:1;overflow-y:auto;padding:16px 16px 46px}
+.dbody::-webkit-scrollbar{width:0}
+
+.dhero{position:relative;border-radius:20px;padding:18px;overflow:hidden;border:1px solid #2b323d;
+  background:radial-gradient(110% 100% at 100% 0%,rgba(232,69,90,.22),transparent 60%),linear-gradient(160deg,#1b2029,#0f1218)}
+.dhero .krbig{font-size:11px;color:#8e9aab;letter-spacing:3px;font-weight:600}
+.dhero h2{margin:7px 0 2px;font-size:26px;letter-spacing:1px;font-weight:700}
+.dhero .en{font-size:10.5px;color:#6b7686;letter-spacing:1.6px;text-transform:uppercase}
+.dhero .meta{display:flex;gap:7px;margin-top:13px;flex-wrap:wrap}
+.dhero .meta span{font-size:10px;padding:3.5px 8px;border-radius:6px;background:rgba(255,255,255,.06);color:#b9c2cf;border:1px solid rgba(255,255,255,.08);letter-spacing:.2px}
+.dhero .meta span.g{color:#e0be7c;border-color:rgba(217,178,106,.3);background:rgba(217,178,106,.1)}
+
+.vcard{position:relative;margin-top:12px;border-radius:16px;overflow:hidden;aspect-ratio:16/9;border:1px solid #2a303b;cursor:pointer;
+  background:radial-gradient(80% 100% at 50% 110%,rgba(61,139,212,.28),transparent 65%),radial-gradient(60% 80% at 20% 0%,rgba(232,69,90,.22),transparent 60%),#0c0f14;
+  display:grid;place-items:center}
+.vcard::before{content:"";position:absolute;inset:0;background-image:repeating-linear-gradient(90deg,rgba(255,255,255,.03) 0 1px,transparent 1px 42px);opacity:.5}
+.vcard .play{width:52px;height:52px;border-radius:50%;background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.28);display:grid;place-items:center;backdrop-filter:blur(6px);transition:.2s}
+.vcard:active .play{transform:scale(.92);background:rgba(232,69,90,.85)}
+.vcard .play::after{content:"";border-left:15px solid #fff;border-top:9.5px solid transparent;border-bottom:9.5px solid transparent;margin-left:4px}
+.vcard .vl{position:absolute;left:13px;bottom:11px;font-size:10.5px;color:#d5dce5;letter-spacing:.3px}
+.vcard .vr{position:absolute;right:11px;top:11px;font-size:9px;padding:3px 7px;border-radius:5px;background:rgba(232,69,90,.92);font-weight:700;letter-spacing:.6px}
+
+.okcard{border:1px solid #2b323d;border-radius:14px;background:#12161d;padding:12px 13px;margin-top:10px;font-size:11.5px;color:#9aa5b4;line-height:1.75}
+.okcard b{color:#e0be7c;font-weight:600}
+
+.blk{margin-top:22px}
+.blk h3{margin:0 0 11px;font-size:12px;color:#8e99a8;letter-spacing:1.6px;font-weight:600;display:flex;align-items:center;gap:8px}
+.blk h3::before{content:"";width:2px;height:11px;background:var(--red);border-radius:1px}
+.pts{display:flex;flex-direction:column;gap:11px}
+.pt{display:flex;gap:10px;font-size:12.5px;line-height:1.85;color:#c8d1dc}
+.pt i{flex:0 0 17px;height:17px;border-radius:5px;background:#212832;color:#ff8b98;font-size:9.5px;font-style:normal;display:grid;place-items:center;margin-top:4px;font-weight:700}
+.ptx{display:flex;gap:10px;font-size:12.5px;line-height:1.8;color:#c8d1dc}
+.ptx i{flex:0 0 17px;height:17px;border-radius:5px;background:rgba(232,69,90,.13);color:#ff8b98;font-size:9.5px;font-style:normal;display:grid;place-items:center;margin-top:4px;font-weight:700}
+.tick{display:flex;gap:9px;font-size:12.5px;line-height:1.75;color:#c8d1dc;align-items:flex-start}
+.tick em{flex:0 0 5px;height:5px;border-radius:50%;background:#3d8bd4;margin-top:8px;font-style:normal}
+.tick.warn em{background:var(--red)}
+.btnrow{display:flex;gap:9px;margin-top:14px}
+.btn{flex:1;text-align:center;font-size:12px;padding:12px;border-radius:12px;border:1px solid #37414f;background:#171c24;color:#dbe3ec;text-decoration:none;font-weight:600;letter-spacing:.4px;cursor:pointer;font-family:inherit;display:block}
+.btn.pri{background:linear-gradient(135deg,#e8455a,#c22b40);border-color:transparent;color:#fff;box-shadow:0 8px 20px -8px rgba(232,69,90,.85)}
+.btn:active{transform:scale(.98)}
+
+/* ---------- sheet ---------- */
+#bd{position:absolute;inset:0;background:rgba(0,0,0,.6);z-index:60;opacity:0;pointer-events:none;transition:opacity .25s;backdrop-filter:blur(2px)}
+#bd.on{opacity:1;pointer-events:auto}
+#sheet{position:absolute;left:0;right:0;bottom:0;z-index:61;background:#141920;border-radius:22px 22px 0 0;border-top:1px solid #2d3542;
+  padding:10px 18px calc(26px + env(safe-area-inset-bottom));transform:translateY(110%);transition:transform .3s cubic-bezier(.32,.72,0,1)}
+#sheet.on{transform:translateY(0)}
+#sheet .hnd{width:36px;height:4px;border-radius:2px;background:#39414d;margin:0 auto 16px}
+#sheet h4{margin:0 0 6px;font-size:15px;letter-spacing:.4px}
+#sheet p{margin:0 0 16px;font-size:11.5px;color:#8b96a5;line-height:1.8}
+#sheet .sbtn{display:flex;align-items:center;gap:10px;padding:13px 14px;border-radius:12px;border:1px solid #2d3542;background:#1a2029;margin-bottom:9px;text-decoration:none;color:#dbe3ec;font-size:12.5px;font-weight:500}
+#sheet .sbtn span{font-size:9.5px;color:#6b7686;margin-left:auto;letter-spacing:.6px}
+#sheet .sbtn svg{width:16px;height:16px;stroke:#ff8b98;fill:none;stroke-width:1.7;flex:0 0 auto}
+#sheet .sbtn:active{background:#222a35}
+
+/* ---------- 扣分标准双栏 ---------- */
+.rulegrid{display:flex;flex-direction:column;gap:11px}
+.rulecard{border:1px solid #2b323d;border-radius:15px;background:linear-gradient(170deg,#141922,#101318);padding:13px 14px 12px;position:relative;overflow:hidden}
+.rulecard::before{content:"";position:absolute;left:0;top:0;bottom:0;width:2.5px}
+.rulecard.cta::before{background:linear-gradient(180deg,#e8455a,#7d1a26)}
+.rulecard.kkw::before{background:linear-gradient(180deg,#e0be7c,#7d6029)}
+.rulecard .rh{display:flex;align-items:center;gap:7px;margin-bottom:3px;flex-wrap:wrap}
+.rulecard .org{font-size:9.5px;font-weight:700;letter-spacing:1.1px;padding:2.5px 7px;border-radius:5px;flex:0 0 auto}
+.rulecard.cta .org{background:rgba(232,69,90,.15);color:#ff8b98;border:1px solid rgba(232,69,90,.35)}
+.rulecard.kkw .org{background:rgba(217,178,106,.13);color:#e0be7c;border:1px solid rgba(217,178,106,.3)}
+.rulecard .rn{font-size:12.5px;color:#e2e8f0;font-weight:600;letter-spacing:.2px}
+.rulecard .rm{font-size:9.5px;color:#6b7686;margin-left:auto;letter-spacing:.3px;white-space:nowrap}
+.rulecard .split{display:flex;gap:5px;margin:9px 0 10px;flex-wrap:wrap}
+.rulecard .split span{font-size:9.5px;padding:3px 7px;border-radius:5px;background:#1b212a;border:1px solid #2a313b;color:#93a0b0;letter-spacing:.2px}
+.rulecard .split b{color:#e7ecf3;font-weight:700}
+.rulecard .li{display:flex;gap:7px;font-size:11.5px;line-height:1.72;color:#b6c0cd;margin-bottom:7px;align-items:flex-start}
+.rulecard .li:last-of-type{margin-bottom:0}
+.rulecard .li i{font-style:normal;flex:0 0 auto;font-size:9px;font-weight:700;padding:1.5px 4.5px;border-radius:4px;margin-top:3px;letter-spacing:.2px;white-space:nowrap}
+.rulecard.cta .li i{background:rgba(232,69,90,.14);color:#ff9aa5}
+.rulecard.kkw .li i{background:rgba(217,178,106,.13);color:#e0be7c}
+.rulecard .li i.n{background:#20262f;color:#8b96a5}
+.rulecard .foot{font-size:10px;color:#6b7686;line-height:1.72;border-top:1px solid #232a34;padding-top:8px;margin-top:10px}
+
+/* ---------- 标准变化时间线 ---------- */
+.tl{position:relative;padding-left:23px;margin:12px 0 0}
+.tl::before{content:"";position:absolute;left:3.9px;top:10px;bottom:14px;width:1.5px;border-radius:1px;
+  background:linear-gradient(180deg,rgba(232,69,90,.78),rgba(217,178,106,.55) 46%,rgba(84,95,110,.55))}
+.tli{position:relative;margin-bottom:21px}
+.tli:last-child{margin-bottom:2px}
+.tli::before{content:"";position:absolute;left:-22.5px;top:5px;width:7px;height:7px;border-radius:50%;
+  background:#0a0c10;border:1.6px solid #47515f}
+.tli.hot::before{border-color:#e8455a;box-shadow:0 0 0 3px rgba(232,69,90,.13)}
+.tli.kw::before{border-color:#d9b26a;box-shadow:0 0 0 3px rgba(217,178,106,.12)}
+.tli.ct::before{border-color:#3d8bd4;box-shadow:0 0 0 3px rgba(61,139,212,.12)}
+.tli .ty{display:flex;align-items:center;gap:7px;font-size:9.5px;color:#6b7686;letter-spacing:1.1px;font-weight:600}
+.tli .ty b{font-size:9px;padding:2px 6px;border-radius:4px;letter-spacing:.6px;font-weight:700}
+.tli .ty b.wt{background:rgba(232,69,90,.14);color:#ff8b98}
+.tli .ty b.kw{background:rgba(217,178,106,.13);color:#e0be7c}
+.tli .ty b.cta{background:rgba(61,139,212,.14);color:#7cb6e8}
+.tli h4{margin:5px 0 6px;font-size:13px;font-weight:600;color:#e6ecf3;line-height:1.45;letter-spacing:.2px}
+.tli p{margin:0;font-size:11.5px;color:#98a2b3;line-height:1.78}
+.tli .chg{border:1px solid #262d37;border-radius:10px;background:#11151b;padding:9px 11px;margin-top:8px}
+.tli .chg div{display:flex;gap:7px;font-size:11px;color:#b6c0cd;line-height:1.7;margin-bottom:4px}
+.tli .chg div:last-child{margin-bottom:0}
+.tli .chg em{font-style:normal;color:#5e6a7a;flex:0 0 auto;letter-spacing:.2px}
+
+.syncline{display:flex;align-items:center;gap:7px;margin:2px 0 12px;padding:9px 12px;border-radius:9px;
+  background:rgba(255,255,255,.028);border:1px solid rgba(255,255,255,.055);font-size:10.5px;color:#7d8a9a;cursor:pointer}
+.syncline i{width:5px;height:5px;border-radius:50%;background:#3fbf8f;flex:none;box-shadow:0 0 7px rgba(63,191,143,.75)}
+.syncline.stale i{background:#d9b26a;box-shadow:0 0 7px rgba(217,178,106,.65)}
+.syncline.off i{background:#5b6b80;box-shadow:none}
+.syncline .t{flex:1;line-height:1.5}
+.syncline .go{color:#5e6a7a;font-size:10px;flex:none}
+.empty{text-align:center;padding:46px 20px;color:#5e6a7a;font-size:12px;line-height:2}
+.empty b{display:block;font-size:13px;color:#8b96a5;margin-bottom:4px;font-weight:500}
+</style>
+</head>
+<body>
+<div id="phone">
+  <header class="appbar" id="appbar"></header>
+  <main id="view"></main>
+  <nav class="tabbar" id="tabbar"></nav>
+
+  <div id="detail">
+    <div class="dhead" id="dhead"></div>
+    <div class="dbody" id="dbody"></div>
+  </div>
+
+  <div id="bd"></div>
+  <div id="sheet"></div>
+</div>
+
+<script id="build-info" type="application/json">{"mode":"standalone","builtAt":"2026-12-01T07:55:55.917Z","counts":{"COMPS":13,"NEWS":8,"CERTS":15,"JUDGES":5,"RULE_TL":9}}</script>
+<script>
+/* ============ 数据层：可替换为接口返回 ============ */
+const BUILD = (function(){
+  try{ return JSON.parse(document.getElementById('build-info').textContent); }
+  catch(e){ return { mode:'online' }; }
+})();
+const LINKS = {
+  cta: 'https://www.taekwondo.org.cn',
+  reg: 'https://events.taekwondo.org.cn/',
+  kkw: 'https://www.kukkiwon.or.kr',
+  han: 'https://hanmadang.kukkiwon.or.kr',
+  wt: 'https://www.worldtaekwondo.org',
+  kkwYt: 'https://www.youtube.com/kukkiwonpr'
+};
+
+const POOMSAE = [
+  { id:'t1', no:'01', name:'太极一章', kr:'태극 1장', en:'Taeguk Il Jang', tier:'级位', grade:'8 级', moves:18, sym:'乾 · 天',
+    brief:'取八卦之乾，象征“天”与万物之始。全套只有弓步、下格挡、正拳、前踢四个零件，却是所有品势的地基——站不稳、拳不直，后面八章都会跟着塌。',
+    techs:['弓步下格挡（前、左、右三个方向）','弓步正拳中段攻击','前踢接正拳','内格挡','上段格挡'],
+    tips:['转体时先转头与视线，再腰带身、脚落位，格挡与落步同一拍完成。','弓步前膝弯曲约 90°、后腿蹬直，两脚宽约一脚半，重心 6:4。','正拳拳心在发力瞬间才翻转，拳面走直线，肩不耸、肘不外张。','起势、收势必须回到原点；最后一声“嘿”与收势同步，收完即定住。'],
+    errors:['先挥手再转体，动作与步法脱节','弓步两脚过窄，前膝超过脚尖','正拳耸肩，力点停在手臂上','收势位置前移或错开半步'],
+    pen:{cta:['弓步过窄、前膝超脚尖 → −0.1/次，全章 6 次以上累计常超 −0.6','正拳耸肩、拳面不走直线 → −0.1/次；拳心翻转过早按大失误 −0.3','收势未回原点 → 大失误 −0.3，表现力同步下调'], kkw:['基本动作不成立（弓步宽度 / 拳心翻转）→ 正确性整档下调，不按次计','起势点与收势点分离 → 演武线错误，正确性重扣','最后一个动作与气合不同步 → 表现性「气魄」降档']},
+    drill:'把一套拆成“转体—落步—格挡”三拍，同一速度重复 5 遍；先求每一步落点一致，再加速度。' },
+
+  { id:'t2', no:'02', name:'太极二章', kr:'태극 2장', en:'Taeguk I Jang', tier:'级位', grade:'7 级', moves:18, sym:'兑 · 泽',
+    brief:'取八卦之兑，象征“泽”。第一次出现前踢与上段格挡，攻防开始转换：脚不落地就出不了拳，节奏由平缓转为短促。',
+    techs:['弓步下格挡','前踢接正拳','上段格挡','内格挡','弓步正拳'],
+    tips:['前踢的支撑脚随踢腿方向转动约 45°，脚掌不抬起。','踢腿按“提膝—弹腿—收腿”三段走，膝盖最后伸直，不甩小腿。','上段格挡手腕距前额约一拳，肘角 90°，护住眉心斜上方。','落步与出拳同时发生，不是“先落地、再打拳”。'],
+    errors:['用抬大腿代替弹踢，膝盖不伸直','上段格挡架在头顶正上方','落步偏前，回程走不回原位','前踢时身体后仰找平衡'],
+    pen:{cta:['抬大腿代替弹踢、膝不伸直 → −0.1/次，累计 3 次以上按大失误 −0.3','上段格挡架在头顶正上方（应距前额一拳）→ −0.1/次','落步与出拳不同步 → 表现力「速度与力量」下调，不单独计分'], kkw:['前踢未走完提膝—弹腿—收腿 → 技术不成立，正确性降档','全章格挡高度不一致 → 视为基本动作不统一，正确性降档','动作之间留死点、等拍 → 表现性「强弱缓急」低分']},
+    drill:'单抽“前踢—收腿—落步—正拳”，连做 20 次，要求落步声与出拳声同一下。' },
+
+  { id:'t3', no:'03', name:'太极三章', kr:'태극 3장', en:'Taeguk Sam Jang', tier:'级位', grade:'6 级', moves:20, sym:'离 · 火',
+    brief:'取八卦之离，象征“火”。手刀技术在这里登场，动作第一次有了快慢之分：手刀要沉、前踢要脆，两者不能同一个速度。',
+    techs:['手刀中段格挡','手刀颈部外侧攻击','前踢接正拳','弓步下格挡','上段格挡'],
+    tips:['手刀以小指侧为力点，手腕不可塌、四指并紧。','手刀格挡高度在胸口至颈部之间，前臂与地面约 30°。','手刀攻击走“肩到目标”的一条直线，不画弧。','手刀类动作起手慢、发力短，与前踢的“脆”形成对比。'],
+    errors:['手刀手指张开、手腕下塌','手刀攻击变成“抡手臂”','前踢与手刀同一速度，整套没有层次','换步时身体上下起伏过大'],
+    pen:{cta:['手刀手指张开、手腕下塌 → −0.1/次，本章手刀密集，是最重失分区','手刀攻击抡手臂、走弧线 → 大失误 −0.3','前踢与手刀同速、无快慢之分 → 表现力「强弱缓急」失分'], kkw:['手刀力点不在小指侧 → 手型不成立，正确性降档','手刀高度在胸 / 颈之间漂移 → 正确性降档','换步上下起伏过大 → 表现性「重心与气」降档']},
+    drill:'慢练手刀 10 次找力点，再快速做 10 次；体会“慢起—短爆—定住”的手感。' },
+
+  { id:'t4', no:'04', name:'太极四章', kr:'태극 4장', en:'Taeguk Sa Jang', tier:'级位', grade:'5 级', moves:20, sym:'震 · 雷',
+    brief:'取八卦之震，象征“雷”。手刀上段格挡、肘击、侧踢同时出现，动作开始有爆发的性格，也是最容易做散的一章。',
+    techs:['手刀上段格挡','肘击（横肘 / 上肘）','侧踢','手刀攻击','背拳'],
+    tips:['侧踢先提膝至胸口高度，再直线蹬出，脚刀（足刀）为力点。','肘击以腰带动，肘尖指向目标，另一手护住中线。','手刀上段格挡时前臂贴近耳侧，护住头部外侧。','爆发动作前必须有 1 拍“蓄”，否则只是快，不是有力。'],
+    errors:['侧踢踢成“摆腿”，力点跑到脚背','肘击只动胳膊不动腰','背拳打完手臂停在半空没有收回','动作之间缺少“定”，整套像赶时间'],
+    pen:{cta:['侧踢踢成摆腿、力点落到脚背 → 大失误 −0.3','肘击只动胳膊不动腰 → −0.1/次，连续出现按 −0.3','背拳打完手臂停在半空 → −0.1/次'], kkw:['侧踢提膝高度不足、脚刀方向错 → 技术不成立，正确性降档','肘击力点偏移、无腰力 → 正确性降档','爆发动作前无「蓄」→ 表现性「速度与力量」降档']},
+    drill:'侧踢扶墙单练 3 组 × 10 次，重点在提膝高度与脚刀方向，再进套路。' },
+
+  { id:'t5', no:'05', name:'太极五章', kr:'태극 5장', en:'Taeguk O Jang', tier:'级位', grade:'4 级', moves:20, sym:'巽 · 风',
+    brief:'取八卦之巽，象征“风”。锤拳与肘击让力量从“直线”转向“下沉”，这一章练的是把力砸下去，而不是推出去。',
+    techs:['锤拳（下砸）','肘击','侧踢','弓步下格挡接正拳','前踢'],
+    tips:['锤拳以拳轮为力点，发力时肘先沉、拳再落。','锤拳落点在自己中线前方，不高过胸口。','侧踢与锤拳衔接时落步要稳，不能借落地的冲力砸拳。','整套节奏是“缓—沉—爆”，不要一路平推。'],
+    errors:['锤拳用手臂抡，腰没有参与','锤拳落点偏高，变成“拍”','侧踢落地后重心还在前脚，下一动站不住','眼神停留在上一个动作的方向'],
+    pen:{cta:['锤拳抡臂、腰未参与 → −0.1/次','锤拳落点高过胸口（变成拍）→ −0.1/次','侧踢落地重心仍在前脚、站不住 → 失衡 −0.3'], kkw:['锤拳力点不在拳轮 → 正确性降档','落拳与踩地不同时 → 「力的一致」不成立，正确性降档','全章平推、无「缓—沉—爆」→ 表现性两项同时降档']},
+    drill:'空击锤拳 15 次，要求每次落拳时脚掌同时踩实地面，感受“脚—腰—拳”一条线。' },
+
+  { id:'t6', no:'06', name:'太极六章', kr:'태극 6장', en:'Taeguk Yuk Jang', tier:'级位', grade:'3 级', moves:23, sym:'坎 · 水',
+    brief:'取八卦之坎，象征“水”。旋踢（돌려차기）第一次进入品势，难点从“站得稳”变成“转得顺”。',
+    techs:['手刀上段格挡','旋踢（横踢）','前踢','弓步下格挡','正拳'],
+    tips:['旋踢以支撑脚前掌为轴转动 90° 以上，髋部先转、腿再出。','踢腿走横向弧线，脚背为力点，收腿与转体同步。','手刀上段格挡接旋踢最容易掉速度，要单独串。','这一章讲究“连绵”，动作之间不留死点。'],
+    errors:['旋踢只转腿不转髋，踢得像侧踢','支撑脚全脚掌死钉在地上，膝盖被拧','踢完落地位置偏移，后面的方向全乱','手刀与踢击之间停顿过长'],
+    pen:{cta:['旋踢只转腿不转髋 → 大失误 −0.3','支撑脚全掌死钉、膝被拧 → −0.1/次，严重者按失衡 −0.3','落地位置偏移致后续方向错乱 → 越出比赛区另扣 −0.3'], kkw:['旋踢走成侧踢轨迹 → 技术替代，正确性重扣','落脚点偏移、演武线走形 → 正确性重扣','手刀接旋踢掉速 → 表现性「速度与力量」降档']},
+    drill:'原地扶墙旋踢 3 组 × 12 次（左右各半），再嵌进套路里连做 5 遍。' },
+
+  { id:'t7', no:'07', name:'太极七章', kr:'태극 7장', en:'Taeguk Chil Jang', tier:'级位', grade:'2 级', moves:25, sym:'艮 · 山',
+    brief:'取八卦之艮，象征“山”。膝击、剪刀格挡、双拳同时攻击——这是级位品势里唯一大量使用“双手同时动作”的一章，协调性不好会非常明显。',
+    techs:['膝击','剪刀格挡','双拳同时攻击','侧踢','手刀格挡'],
+    tips:['膝击时双手扣住对方颈部位置下压，膝与手同时发力。','剪刀格挡一手上、一手下，两臂交叉角度保持稳定。','双拳同时攻击走两条平行线，两拳同高、同速。','双手动作最怕“一只手先到”，练时要听声音是否同时。'],
+    errors:['膝击只抬腿不收手','剪刀格挡两臂一高一低不对称','双拳一先一后，看着像两拍','侧踢后接双手动作，重心还在飘'],
+    pen:{cta:['双拳一先一后 → −0.1/次，本章四组双手动作最易累计','剪刀格挡两臂一高一低不对称 → −0.1/次','膝击只抬腿、双手不收 → −0.1/次'], kkw:['双手动作不能同时到位 → 「同时性」不成立，正确性降档','剪刀格挡上下不对称 → 正确性降档','侧踢后接双手动作重心浮动 → 表现性「重心」降档']},
+    drill:'闭眼做双拳 / 剪刀格挡各 20 次，用本体感觉校准“同时”与“对称”。' },
+
+  { id:'t8', no:'08', name:'太极八章', kr:'태극 8장', en:'Taeguk Pal Jang', tier:'级位', grade:'1 级', moves:27, sym:'坤 · 地',
+    brief:'取八卦之坤，象征“地”，是级位品势的收官。跳跃、双前踢、连续转身都集中在这里，考的是“落地之后还能不能站住”。',
+    techs:['腾空 / 跳跃动作','双前踢','连续转身','手刀格挡','背拳'],
+    tips:['跳跃前屈膝要深，起跳够高、落地才稳。','双前踢第一腿收回的瞬间起第二腿，中间不落地。','落地时前脚掌先着地、膝盖缓冲，再定格。','转身方向多，心里要有一张“方位图”，别跟着身体转。'],
+    errors:['起跳高度不够，落地砸地','双前踢两腿之间停顿，变成两个动作','转身角度不足，收势回不到原点','为了跳得高而丢掉手部动作'],
+    pen:{cta:['双前踢两腿之间停顿，变成两个动作 → 大失误 −0.3','起跳高度不足、落地砸地 → −0.1/次；失衡 −0.3','转身角度不足，收势回不到原点 → −0.3'], kkw:['腾空动作未真正离地 / 落地不稳 → 技术不成立，正确性降档','收势偏离起点 → 演武线错误，重扣','为跳高丢掉手部动作 → 正确性与表现性双降']},
+    drill:'先不跳，把落地后的定式站满 3 秒；能稳住，再加跳跃。' },
+
+  { id:'k1', no:'1 段', name:'高丽', kr:'고려', en:'Koryo', tier:'段位', grade:'1 段', moves:30, sym:'士 · 气节',
+    brief:'段位品势的第一套，取材高丽王朝的尚武气节与“士”的精神。到这里不再是“做对动作”，而是“做出气势”：手刀要沉、锤拳要断，起伏是它的灵魂。',
+    techs:['手刀中段 / 上段格挡','鹤足步（학다리）','锤拳','辅助手刀','背拳','前踢'],
+    tips:['手刀以小指侧发力，手腕平直，高度在颈 / 胸之间保持一致。','鹤足步重心落在后腿，前脚掌轻点地面，随时能起。','每段动作遵循“沉—爆—定”：起手慢、发力短、定住 1 拍。','整套要有明显起伏；收势回到原点，最后一声要有收束感。'],
+    errors:['全程一个速度，没有起伏','手刀高度忽高忽低','鹤足步前脚承重，重心前倾','发力后身体继续前冲，定不住'],
+    pen:{cta:['手刀高度忽高忽低 → −0.1/次，本章手刀 8 次以上，累计最重','鹤足步前脚承重（应后腿承重）→ −0.1/次','发力后身体继续前冲、定不住 → 失衡 −0.3'], kkw:['鹤足步承重关系不成立 → 基本步法错误，正确性重扣','「沉—爆—定」无起伏、全程同速 → 表现性降档','手刀手腕塌、力点散 → 正确性降档']},
+    drill:'把一套分成 4 段，用 60bpm 节拍器练：慢起、快发、定 1 秒。起伏做出来之后再提速。' },
+
+  { id:'k2', no:'2 段', name:'金刚', kr:'금강', en:'Keumgang', tier:'段位', grade:'2 段', moves:27, sym:'金刚山 · 坚不可摧',
+    brief:'象征金刚山，取“坚不可摧”之意。动作以刚为主，发力短促、停顿明确，是九套段位品势里最讲究“静定”的一套。',
+    techs:['金刚格挡（山形格挡）','正拳','肘击','手刀'],
+    tips:['金刚格挡双手一上一下，形成“山”形，两臂夹角全程不变。','发力点极短，做完立刻定住，定住的时间比动作本身更长。','呼吸沉到丹田，动作之间不抢拍，也不拖拍。','站姿要沉，脚像钉进地里，上身松而不垮。'],
+    errors:['金刚格挡两臂松散、高度不统一','动作做完还在晃，定不住','整套过柔，缺少刚性','为了停顿而停顿，节奏变成一顿一顿'],
+    pen:{cta:['金刚格挡两臂夹角变化、高度不统一 → −0.1/次','动作做完仍在晃、定不住 → −0.1/次，连续出现按 −0.3','为停顿而停顿、节奏断裂 → 表现力「强弱缓急」失分'], kkw:['金刚格挡「山形」不成立 → 正确性整档下调','静定不足（定式短于动作）→ 表现性「气」降档','上身前倾、塌腰 → 正确性降档']},
+    drill:'每个金刚格挡单独做 10 次，中间强制定 3 秒，练“停得住”。' },
+
+  { id:'k3', no:'3 段', name:'太白', kr:'태백', en:'Taebaek', tier:'段位', grade:'3 段', moves:26, sym:'太白山 · 开天辟地',
+    brief:'象征太白山，取自檀君开国的传说，是“开端”的意思。手刀接背拳的连贯，是这一套的技术核心。',
+    techs:['手刀格挡','背拳','前踢','弓步 / 鹤足步'],
+    tips:['手刀接背拳一气呵成，靠转腰把两个动作连起来，中间不“断”。','转体幅度大，但肩要平、上身不歪。','动作舒展，像山脊线一样有高低起伏。','每个方向的定式都要站住，不要急着走下一步。'],
+    errors:['手刀与背拳之间有明显停顿','转体时塌腰、歪肩','前踢高度不足，为了踢高而后仰','定式时后腿弯曲，站姿散'],
+    pen:{cta:['手刀接背拳中途断开 → 表现力失分；整动漏做 −0.3','转体塌腰、歪肩 → −0.1/次','前踢高度不足而后仰 → −0.1/次，失衡 −0.3'], kkw:['手刀—背拳连接不成立（断劲）→ 正确性降档','转体时肩线不平 → 正确性降档','定式后腿弯曲、站姿散 → 步法不成立，正确性降档']},
+    drill:'把“手刀—背拳”作为一组，左右各 15 次，再放回套路里检验衔接。' },
+
+  { id:'k4', no:'4 段', name:'平原', kr:'평원', en:'Pyongwon', tier:'段位', grade:'4 段', moves:21, sym:'平原 · 大地',
+    brief:'象征大地的辽阔。动作数量不多，但幅度最大，练的是“把动作铺开”的能力——小而快的打法在这一套里会显得局促。',
+    techs:['金刚格挡','手刀','肘击','正拳'],
+    tips:['动作要“开”，手臂伸展到位，别提前收。','重心转换要沉，像把重量交给地面。','幅度大不等于慢，发力仍然短促。','视线领先于动作，眼睛先到，身体再到。'],
+    errors:['动作幅度不够，整套显得小气','为了做大而失去重心','重心转换“飘”，脚下不实','每个动作同样力度，没有轻重'],
+    pen:{cta:['动作幅度不足、手臂提前收 → −0.1/次，本章几乎每动都判','重心转换「飘」、脚下不实 → −0.1/次','每个动作同力度、无轻重 → 表现力「强弱缓急」失分'], kkw:['动作未「铺开」、伸展不到位 → 正确性降档','重心转换不沉 → 表现性「重心与气」降档','视线未领先于动作 → 表现性「气魄」降档']},
+    drill:'对着镜子做单手定式，检查手臂是否真的伸展到位，再进套路。' },
+
+  { id:'k5', no:'5 段', name:'十进', kr:'십진', en:'Sipjin', tier:'段位', grade:'5 段', moves:28, sym:'十种长寿之物',
+    brief:'取“十”之意，象征长寿与绵长。动作最多、方向最杂，是段位品势里最考验记忆力的一套。',
+    techs:['双手刀','锤拳','肘击','侧踢'],
+    tips:['先把“方位图”背下来再练动作；方向错了，动作再漂亮也没用。','双手刀同时发力，两臂保持平行，不能一前一后。','28 个动作按“段”分组记忆，不要一个一个背。','节奏上“长中有短”，连续组合里要有呼吸点。'],
+    errors:['方位记错，整套走形','双手刀两臂不平行','动作多就赶，越赶越乱','忘记呼吸，做到后面憋气'],
+    pen:{cta:['方位记错、动作顺序错 → 每处按大失误 −0.3','双手刀两臂不平行 → −0.1/次','动作多就赶、越赶越乱 → 表现力整体下调；超时 −0.3'], kkw:['演武线走错（十进路线最复杂）→ 正确性重扣','双手刀不同时、不平行 → 正确性降档','呼吸断裂、后段憋气 → 表现性「气」降档']},
+    drill:'在地上用胶带标出八个方向，先走位不走手，走顺了再加动作。' },
+
+  { id:'k6', no:'6 段', name:'地跆', kr:'지태', en:'Jitae', tier:'段位', grade:'6 段', moves:28, sym:'大地 · 万物根基',
+    brief:'象征大地，万物生长的根基。动作沉稳，力量从地面经腿、腰传到手，是“整劲”的典型。',
+    techs:['手刀','金刚格挡','拳法组合'],
+    tips:['脚踩实、腿蹬地，力量由下往上走，不是只用手臂。','沉稳但不迟钝，仍有明确的发力点。','躯干保持中正，转体靠腰胯，不靠扭肩。','呼吸深长，与动作的“沉”配合。'],
+    errors:['只用手臂发力，脚下是“空”的','动作沉到变成慢，没有爆发','转体扭肩不转胯','定式时膝盖内扣'],
+    pen:{cta:['只用手臂发力、脚下是空的 → −0.1/次（整劲不成立）','转体扭肩不转胯 → −0.1/次','沉到变成慢、无爆发点 → 表现力「速度与力量」失分'], kkw:['力量未由地而起、上下脱节 → 正确性降档','定式膝盖内扣 → 关节与步法不成立，正确性降档','呼吸浅、与动作不合 → 表现性降档']},
+    drill:'光脚练，感受脚掌抓地；每个动作前先“踩一下”，再发力。' },
+
+  { id:'k7', no:'7 段', name:'天拳', kr:'천권', en:'Cheonkwon', tier:'段位', grade:'7 段', moves:27, sym:'天',
+    brief:'象征“天”。意念向上，动作收得高、落得稳，是九套段位品势里最讲“气势向上”的一套。',
+    techs:['手刀','双拳','肘击','前踢'],
+    tips:['意念向上，出手的方向感要“高”，不能往下掉。','起落之间保持脊柱正直，仰头会显得散。','高位的动作做完要有“落”的过程，不能悬在半空。','节奏大气，不要碎。'],
+    errors:['出手方向偏低，气势出不来','为了高而后仰','动作零碎，缺少连贯','定式时上身晃'],
+    pen:{cta:['出手方向偏低、气势下坠 → 规格偏差 −0.1，表现力另失分','为求高而后仰 → 失衡 −0.3','动作零碎、不连贯 → 表现力两项同时下调'], kkw:['意念向上不成立（动作收得低）→ 表现性「气魄」重扣','脊柱不直、仰头 → 正确性降档','高位动作悬空、没有「落」→ 表现性降档']},
+    drill:'头顶放一本书做定式 30 秒，练“上下一条线”，再进动作。' },
+
+  { id:'k8', no:'8 段', name:'汉水', kr:'한수', en:'Hansoo', tier:'段位', grade:'8 段', moves:26, sym:'水',
+    brief:'象征水，取汉江之意。水无常形，这一套的要点是“连绵”——动作之间不留死点，像水流一样接下去。',
+    techs:['手刀','肘击','连续组合'],
+    tips:['上一动的收就是下一动的起，过渡要“不断”。','力度像水：看似柔，落点极硬。','呼吸连贯，不在动作之间憋气。','整体速度可偏中慢，但不能有停顿感。'],
+    errors:['动作之间明显卡顿','为了连贯而丢掉发力点','呼吸乱，越做越急','身体“飘”着走，脚下不实'],
+    pen:{cta:['动作之间明显卡顿 → 表现力「连贯」失分，不单独计分','为连贯而丢发力点 → −0.1/次','呼吸乱、越做越急 → 收势拖过 90 秒按超时 −0.3'], kkw:['「连绵」不成立、有明显死点 → 表现性降档','力点虚（看似柔实则散）→ 正确性降档','脚下不实、身体飘着走 → 正确性降档']},
+    drill:'用一条连续的呼吸串完整套，中途不换气；做不到就放慢，直到能一口气走完。' },
+
+  { id:'k9', no:'9 段', name:'一如', kr:'일여', en:'Ilyeo', tier:'段位', grade:'9 段', moves:23, sym:'万法归一',
+    brief:'取“万法归一”之意，是国技院品势体系的最后一套。动作不多，但要求“圆”：起于无、归于无，收势极慢，是九段的心境。',
+    techs:['手刀','金刚格挡','缓慢收势'],
+    tips:['以“圆”的意念引导：路线圆、转身圆、呼吸圆。','收势极慢，最后一动完成时，呼吸刚好走完一个循环。','力量内敛，不外放；越到后面越静。','结束时定住，不要急着礼毕。'],
+    errors:['把“慢”做成“拖”','收势太快，意境全失','动作圆但力点散','结束就放松，最后一秒垮掉'],
+    pen:{cta:['收势太快、意境尽失 → 表现力「气魄」重失分','把「慢」做成「拖」、超时 → −0.3','最后一秒放松垮掉 → −0.1/次，收势不完整按 −0.3'], kkw:['收势未与呼吸同步完成 → 表现性「气」重扣','「圆」不成立、路线有折角 → 正确性降档','结束即松、礼毕潦草 → 礼仪项扣分']},
+    drill:'只练起势与收势，各 10 次，用秒表控制在同样时长，练“慢得稳”。' }
+];
+
+/* ============ 品势标准变化时间线 ============ */
+let RULE_TL = [{"d":"2024.09.30","org":"WT","cls":"hot","t":"世跆联品势竞赛规则现行版生效","p":"国际赛与全国品势锦标赛共同执行的底本，中跆协全国赛规则即据此制定。","chg":[["分制","准确度 4.0 + 表现力 6.0，表现力再拆为速度与力量 / 强弱缓急 / 气魄各 2.0"],["准确度","小失误 −0.1 ／ 大失误 −0.3 ／ 中断重开 −0.6"],["通用","超时 −0.3、越出比赛区 −0.3"]]},{"d":"2024.06.14","org":"WT","t":"理事会通过品势规则修订稿","p":"自由品势定型为技术 6.0（腿法难度 5.0 + 基本动作实用性 1.0）、表现 4.0；公认品势维持 4.0 / 6.0 不变，两套分制彻底分开。","chg":[["自由品势","技术 6.0 ／ 表现 4.0，不再与公认品势共用一张表"],["计算","去掉最高分与最低分后取平均；同分先比表现力"]]},{"d":"2023.09","org":"WT","t":"杭州亚运会品势：公认 + 自由双项计分","p":"亚运品势要求同一场比赛里先打一套公认品势、再打一套自由品势，两项合并排名。2026 爱知·名古屋亚运延续双项结构，但晋级改为按分数切线，男女各 8 人进决赛。","chg":[["赛制","双项平均分决定名次，只练公认品势已不够"],["参考","2026 亚运女子个人冠军公认 9.320 + 自由 9.400，平均 9.310"]]},{"d":"2019.06","org":"国技院","cls":"kw","t":"高段审查评分方式改革","p":"6–9 段审查从「每场 4 小时一次性评完」改为周五评 8–9 段、周六评 6–7 段；由 5 名评审委员评分，8–9 段每组 1 人、6–7 段每组 3 人，评审席之间加隔板。","chg":[["结果","单场受审人数下降，每人被看得更细，动作规格的容错变小"],["性质","不是电子逐动作扣分，而是 5 名委员各自给档次分"]]},{"d":"2018 前后","org":"中跆协","cls":"ct","t":"国内赛制向 4.0 / 6.0 接轨，但未完全统一","p":"中跆协早期规则是准确度 5 + 熟练度 3 + 表现力 2 的结构：细小失误扣 0.1、明显错误扣 0.5、超时或越线扣 0.5。全国品势锦标赛、冠军赛陆续改用 WT 的 4.0 / 6.0，但省市赛与大众赛仍大量沿用旧分值——这就是同一套品势在不同赛场「扣分感觉不一样」的根源。","chg":[["旧版 · 省市赛","准确度 5.0 ／ 熟练度 3.0 ／ 表现力 2.0；0.1 与 0.5 两档"],["新版 · 全国赛","准确度 4.0 ／ 表现力 6.0；0.1 ／ 0.3 ／ 0.6 三档"]]},{"d":"2018.08","org":"WT","t":"品势成为亚运会正式项目（雅加达）","p":"品势从世锦赛专项赛事走进综合性运动会，设男子个人、女子个人、男子团体，各国开始按「竞技品势」而不是「道场品势」培养选手。"},{"d":"2016","org":"WT","t":"自由品势进入世锦赛正式项目","p":"自由品势从表演项目转为竞赛项目，技术 6.0 / 表现 4.0 的结构此后固定，并催生「传统 + 自由」双修的选手结构。"},{"d":"2006.09","org":"WT","t":"首届世界品势锦标赛（首尔）","p":"品势第一次作为独立竞技项目办世界锦标赛，评分从「道场审查」转向「竞赛打分」，为后来的 10 分制、电子计分与职业化铺路。"},{"d":"1972–75","org":"国技院","cls":"kw","t":"国技院统合各馆品势，确立 17 套体系","p":"国技院成立后整合原各馆（青涛馆、松武馆等）的不同套路，统一为太极 1–8 章（级位）与高丽、金刚、太白、平原、十进、地跆、天拳、汉水、一如（段位）共 17 套，并配套演武线与动作规格，成为今天全世界公认品势的共同底本。"}];;
+
+const REGIONS = ['全国','北京','上海','江苏','广东','山东','四川','浙江','河南','湖北','河北'];
+
+let COMPS = [{"id":"c1","name":"2026 世界跆拳道大满贯挑战赛（无锡）","s":"2026-12-05","e":"2026-12-12","dl":null,"region":"江苏","city":"无锡","level":"国际","type":"竞技","venue":"世界跆拳道（无锡）中心馆","org":"世界跆拳道联盟 · 新跆联无锡赛事管理","note":"世跆联年度收官系列赛落地无锡，奥运积分 G 级赛事，采用三局两胜制与电子护具。江苏省体育局已列入 12 月“跟着赛事去旅行”国际重大比赛清单。","url":"https://www.worldtaekwondo.org","tags":["奥运积分","国际大赛"]},{"id":"c2","name":"2026 世界跆拳道大满贯冠军系列赛（无锡）","s":"2026-12-11","e":"2026-12-14","dl":null,"region":"江苏","city":"无锡","level":"国际","type":"竞技","venue":"世界跆拳道（无锡）中心馆","org":"世界跆拳道联盟 · 新跆联无锡赛事管理","note":"挑战赛突围选手与年度排名选手同场，决出大满贯年度总冠军。与挑战赛共用同一场馆，可连看两周。","url":"https://www.worldtaekwondo.org","tags":["奥运积分","国际大赛"]},{"id":"c3","name":"2026 北京市“跆协杯”跆拳道精英赛暨年终总决赛","s":"2027-01-02","e":"2027-01-03","dl":"2026-12-21","region":"北京","city":"北京","level":"市级","type":"综合","venue":"地坛体育馆","org":"北京市跆拳道协会","note":"网络报名 11/27–12/21，12/22–23 现场提交材料，12/28 领队会。参赛资格限 2026 年北京市冠军赛、锦标赛、市运会、传统校比赛前三名。设竞技、品势（个人 / 混双 / 团体）、跆拳道舞与 2v2 团体竞技。","url":"http://mp.weixin.qq.com/s?__biz=MzI3NTM2NTQ4Nw==&mid=2247502480&idx=1&sn=233ff5d047de531b278b3a2c8f45ab01","tags":["报名中","品势","竞技","跆拳道舞"]},{"id":"c4","name":"2026 年全国跆拳道品势锦标赛（第二站）","s":"2026-07-27","e":"2026-07-29","dl":"2026-07-10","region":"湖北","city":"黄冈","level":"全国","type":"品势","venue":"黄冈师范学院体育馆","org":"中国跆拳道协会","note":"以省级行政区组队，每省最多 6 支队伍，不接受个人报名。设大众组、精英组与自由品势，公认品势内容现场抽选。","url":"https://www.taekwondo.org.cn","tags":["已结束","品势","省级组队"]},{"id":"c5","name":"2026 年全国少年跆拳道锦标赛","s":"2026-07-25","e":"2026-07-31","dl":"2026-06-11","region":"山东","city":"菏泽 · 郓城","level":"全国","type":"竞技","venue":"宋江武校 · 郓城会盟武术中心","org":"中国跆拳道协会","note":"12–14 周岁组，男女各 10 个级别；每队每级别限报 2 人，报名不足 8 人的级别取消。","url":"https://www.taekwondo.org.cn","tags":["已结束","竞技","青少年"]},{"id":"c6","name":"2026 年全国跆拳道锦标系列赛（第一站）","s":"2026-04-09","e":"2026-04-15","dl":"2026-03-27","region":"河南","city":"漯河","level":"全国","type":"竞技","venue":"漯河市体育中心体育馆","org":"中国跆拳道协会","note":"成年组奥运级别，各级别前 3 名颁发奖金（3000 / 2000 / 1000 元）与奖牌；报名通过中跆协竞赛报名系统。","url":"https://events.taekwondo.org.cn/","tags":["已结束","竞技","奖金赛"]},{"id":"c7","name":"2026 年全国少年跆拳道锦标赛（预赛）","s":"2026-05-11","e":"2026-05-17","dl":"2026-04-20","region":"河北","city":"秦皇岛","level":"全国","type":"竞技","venue":"国家体育总局秦皇岛训练基地","org":"中国跆拳道协会","note":"各级别前 3 名获得全国少年锦标赛资格，冠军为 1 号种子，亚军 2 号种子。","url":"https://www.taekwondo.org.cn","tags":["已结束","竞技","资格赛"]},{"id":"c8","name":"2027 年全国跆拳道锦标赛（竞技）","s":null,"e":null,"dl":null,"tbd":true,"region":"全国","city":"待定","level":"全国","type":"竞技","venue":"待公布","org":"中国跆拳道协会","note":"2027 年全国竞赛计划通常于次年 2 月公布（分 A、B 两类）。届时可在中跆协官网查看通知，并在竞赛报名系统完成注册报名。","url":"https://www.taekwondo.org.cn","tags":["待公布","竞技"]},{"id":"c9","name":"2027 年全国跆拳道品势锦标赛","s":null,"e":null,"dl":null,"tbd":true,"region":"全国","city":"待定","level":"全国","type":"品势","venue":"待公布","org":"中国跆拳道协会","note":"近两年均分站举办（第一站、第二站），以省级协会组队。2027 年站次与组别设置待规程公布。","url":"https://www.taekwondo.org.cn","tags":["待公布","品势"]},{"id":"c10","name":"2027 年北京市青少年跆拳道冠军赛","s":null,"e":null,"dl":null,"tbd":true,"region":"北京","city":"北京","level":"市级","type":"综合","venue":"待公布","org":"北京市跆拳道协会","note":"北京市年度常规赛事，冠军赛成绩是“跆协杯”精英赛的参赛资格来源之一。赛程一般在赛前 1–2 个月公布。","url":"https://www.taekwondo.org.cn","tags":["待公布","青少年"]},{"id":"c11","name":"2027 年上海市跆拳道锦标赛","s":null,"e":null,"dl":null,"tbd":true,"region":"上海","city":"上海","level":"省级","type":"综合","venue":"待公布","org":"上海市跆拳道协会","note":"面向注册团体会员与在册运动员，含竞技与品势。具体组别、级别以当年竞赛规程为准。","url":"https://www.taekwondo.org.cn","tags":["待公布"]},{"id":"c12","name":"2027 年广东省跆拳道锦标赛","s":null,"e":null,"dl":null,"tbd":true,"region":"广东","city":"待定","level":"省级","type":"综合","venue":"待公布","org":"广东省跆拳道协会","note":"广东省年度最高级别计划内赛事，成绩与省队选拔、二级运动员等级申报挂钩。","url":"https://www.taekwondo.org.cn","tags":["待公布"]},{"id":"c13","name":"2027 年四川省跆拳道锦标赛","s":null,"e":null,"dl":null,"tbd":true,"region":"四川","city":"待定","level":"省级","type":"综合","venue":"待公布","org":"四川省跆拳道协会","note":"四川省同时设有 U 系列超级联赛，锦标赛名次是组队参加全国少年锦标赛的重要选拔依据。","url":"https://www.taekwondo.org.cn","tags":["待公布"]}];;
+
+const KKW = [
+  { id:'h1', name:'2026 世界跆拳道汉马当', kr:'2026 세계태권도한마당', s:'2026-08-01', e:'2026-08-05',
+    city:'韩国 · 首尔', venue:'国技院（Kukkiwon）',
+    note:'61 个国家、4,261 名选手，15 个大项 170 个级别。首次设立 3,500 万韩元总奖金；开幕日下午举行 1.21 公里江南大道游行，乌干达、斐济首次参赛。',
+    url:'https://www.kukkiwon.or.kr/eng/board/read?boardManagementNo=49&boardNo=4026&menuLevel=2&menuNo=91',
+    kind:'国技院主办', stats:[['4,261','参赛人数'],['61','国家 / 地区'],['170','竞赛级别']] },
+  { id:'h2', name:'2027 世界跆拳道汉马当', kr:'2027 세계태권도한마당', s:null, e:null, tbd:true,
+    city:'韩国 · 首尔', venue:'国技院（Kukkiwon）',
+    note:'每年 8 月初举办。2026 年报名期为 6/4–6/30，7/1–7/5 刷卡缴费；持国技院品 / 段证书者均可报名。2027 年日程与级别设置待国技院公告。',
+    url:LINKS.han, kind:'国技院主办', stats:[['8 月','预计档期'],['6 月','预计报名']] },
+  { id:'h3', name:'第 2 届德州国技院杯（Kukkiwon Cup）', kr:'2nd Texas Kukkiwon Cup', s:'2026-11-14', e:'2026-11-15',
+    city:'美国 · 得州福尼', venue:'Forney',
+    note:'1,061 名选手、12 家俱乐部参赛，设传统竞技、世跆联竞技、个人品势、击破、跳高踢等 8 个大项，共颁出 1,770 枚奖牌。',
+    url:'https://fitofan.org/uk/recaps/12538-2nd-texas-kukkiwon-cup',
+    kind:'国技院杯系列', stats:[['1,061','参赛人数'],['12','俱乐部'],['8','大项']] },
+  { id:'h4', name:'国技院杯（Kukkiwon Cup）· 各国申办', kr:'국기원컵', s:null, e:null, tbd:true,
+    city:'全球', venue:'由各国会员协会承办',
+    note:'国技院授权各国协会举办的国际性大众赛事，以品势、击破、跆拳道体操为主，是汉马当之外参与门槛最低的国技院体系赛事。',
+    url:LINKS.kkw, kind:'国技院杯系列', stats:[['常年','举办周期']] },
+  { id:'h5', name:'国技院 段 · 品 审查', kr:'국기원 단·품 심사', s:null, e:null, tbd:true,
+    city:'韩国 · 首尔 / 各国考点', venue:'国技院及授权考点',
+    note:'1–9 段（15 岁以下为“品”）审查，含品势、击破、理论等科目。中国境内由中跆协统一组织申报，具体批次与材料以协会通知为准。',
+    url:LINKS.kkw, kind:'段位体系', stats:[['1–9','段 / 品']] },
+  { id:'h6', name:'国技院国际教练课程（IIC）', kr:'국기원 국제지도자과정', s:null, e:null, tbd:true,
+    city:'韩国 · 首尔', venue:'国技院',
+    note:'面向各国教练员的技术与教学法研修，分品势、竞技方向，结业可获国技院认证。每年多期，需通过所属协会推荐报名。',
+    url:LINKS.kkw, kind:'教练教育', stats:[['每年','多期开班']] }
+];
+
+let NEWS = [{"id":"n1","cat":"国际","src":"世跆联","date":"2026-09-20","title":"春川品势世锦赛收官：中国队 2 金 4 银 1 铜，林思彤获唯一女子 MVP","sum":"83 个国家与地区、1,417 名选手、42 个小项，规模创赛事历史新高。朱宇祥卫冕公认品势男子 40 岁以下组；张韬 / 林思彤夺自由品势 17 岁以上混双金牌。下届 2028 年在土耳其安塔利亚举行。","url":"https://www.sport.gov.cn/n20001280/n20067662/n20067613/c30135848/content.html","hot":true},{"id":"n2","cat":"世跆联","src":"WT","date":"2026-11-28","title":"大奖赛总决赛首次落户阿斯塔纳：128 人、36 国，洛杉矶周期积分收官","sum":"11/28–29 在 Zhaksylyk Ushkempirov 武术宫举行，8 个奥运级别各 16 人，G10 级别，金牌 100 分。朴泰俊、金宥珍、萨利米等 6 位奥运冠军出战，赛季前三站分别为罗马、茂朱、巴黎。","url":"https://qazinform.com/news/kazakhstan-to-host-world-taekwondo-grand-prix-final-for-first-time-8202df","hot":true},{"id":"n3","cat":"国际","src":"MASTKD","date":"2026-11-22","title":"第 11 届世界残疾人跆拳道锦标赛茂朱落幕，中国女队团体第三","sum":"245 名选手、62 个国家及难民队参赛，设 10 个 K44 级别。伊朗列女子团体第一，俄罗斯列男子团体第一，中国女队第三。伊朗 Abdollahpour 与土耳其 Bozteke 当选最佳运动员。","url":"https://www.mastkd.com/2026/11/abdollahpour-and-bozteke-named-best-athletes-at-muju-2026"},{"id":"n4","cat":"国技院","src":"国技院","date":"2026-08-01","title":"2026 世界跆拳道汉马当开幕：61 国 4,261 人，首设 3,500 万韩元奖金","sum":"8/1–8/5 在国技院举行，15 个大项 170 个级别。开幕日 1.21 公里江南大道游行，开幕式上国技院示范团带来以“传承”为主题的公演。","url":"https://www.kukkiwon.or.kr/eng/board/read?boardManagementNo=49&boardNo=4026&menuLevel=2&menuNo=91"},{"id":"n5","cat":"国技院","src":"国技院","date":"2026-06-04","title":"汉马当报名开放：新增色带品势示范，老年组分设 Master I / II","sum":"报名期 6/4–6/30，7/1–7/5 完成缴费。本届新增无需段证的色带品势示范项目，公认品势与击破按 69 岁以下、70 岁以上分组，另增击破品势（团体）示范项目。","url":"https://www.kukkiwon.or.kr/eng/board/read?boardManagementNo=49&boardNo=3986&menuLevel=2&menuNo=91"},{"id":"n6","cat":"中跆协","src":"中跆协","date":"2026-02-09","title":"中跆协公布 2026 年全国竞赛计划（A、B 类）","sum":"经公开申办与评审，全年 A、B 类赛事确定。协会提示：赛事具体报名信息以竞赛规程、补充通知为准，可通过官网与竞赛报名系统跟踪。","url":"https://www.taekwondo.org.cn/#/news/detail/2020698670867873794?bType=2"},{"id":"n7","cat":"中跆协","src":"江苏体育局","date":"2026-11-25","title":"无锡 12 月连办两场世跆联大满贯，列入省级国际重大比赛清单","sum":"12/5–12 世界跆拳道大满贯挑战赛、12/11–14 冠军系列赛，均在世界跆拳道（无锡）中心馆举行，为本年度国内最高级别跆拳道赛事。","url":"https://www.toutiao.com/w/1882830213283992/"},{"id":"n8","cat":"国际","src":"体育总局","date":"2026-10-05","title":"亚运会跆拳道：中国队 1 金 2 银，马静月女子 49 公斤级夺冠","sum":"爱知·名古屋亚运会，中国队以新生代阵容出战，马静月摘金，张楚玲、穆文喆分获女子 57 公斤级、67 公斤以上级银牌。","url":"https://www.sport.gov.cn/n20001280/n20067662/n20067613/c30135848/content.html"}];;
+
+/* ---- 教练与裁判：认证培训 ---- */
+let CERTS = [{"id":"ce1","name":"2026 年中国跆拳道大众一级裁判员、中级教练员晋升 / 复训培训班","type":"综合","grade":"大众一级裁判 / 中级教练","region":"广东","city":"广州","s":"2026-12-28","e":"2026-12-30","dl":"2026-12-13","fee":"晋升 1600 元 · 复训 500 元（团体会员推荐减 100，两项同报各减 200）","host":"中国跆拳道协会 主办 · 广东省跆拳道协会 承办","venue":"广州市（具体场地另行通知）","quals":["大众一级裁判员晋升：中跆协个人会员；持中跆协二段及以上段位；任大众二级裁判员满 1 年，且至少 3 次担任省级比赛裁判工作。","大众一级裁判员复训：广东省在册大众一级裁判员。","中级教练员晋升：中跆协个人会员；二段及以上；取得初级教练员资格满 2 年；年满 21 周岁；熟悉竞技实战与品势。","中级教练员复训：持中级教练员资格、两年内未参加复训者。"],"exam":["裁判员：理论 40% + 体能 10% + 实操 50%，合格颁发《大众跆拳道裁判员证》电子证书。","教练员：理论 30% + 技术 70%，合格颁发《大众跆拳道教练员证》电子证书。","大众二级裁判资格是晋升一级的前提，初级教练资格是晋升中级的前提。"],"how":"12 月 13 日 18:00 前，将报名表、身份证照片、中国段位证照片、电子免冠照、现有教练员 / 裁判员证图片发送至 981816024@qq.com，邮件注明“单位—姓名—培训类型”。联系人：黄老师 020-87066397。","url":"http://mp.weixin.qq.com/s?__biz=MzI3NTA5NDIxOQ==&mid=2654552306&idx=1&sn=4f7f838c1f79059a3e5faee17d0cbac6"},{"id":"ce2","name":"2026 年全国校园跆拳道教练员、裁判员培训班（大学）","type":"综合","grade":"校园教练员 / 裁判员","region":"重庆","city":"重庆 · 北碚","s":"2026-12-27","e":"2026-12-30","dl":"2026-12-21","fee":"培训费 1500 元 · 食宿 350 元/天（标间含三餐）","host":"中国学生体育联合会 主办 · 大学跆拳道分会 执行","venue":"重庆市北碚职业教育中心城南校区","quals":["面向全国高校跆拳道教练员、裁判员及在校大学生，不要求先有等级证书。","须自行购买覆盖培训期间的人身意外险：意外身故 / 残疾不低于 30 万，意外医疗不低于 10 万。"],"exam":["四天课程：竞技与品势的教练员教学方法、裁判规则理论与实操、比赛模拟。","考核结果在中国学生体育联合会官网公示，无异议后颁发培训证书（含学时）。"],"how":"线上扫码报名，截止 12 月 21 日。联系人：郑湫 19112101192 / 郑红 13068332667。报到时提交《自愿参培责任及风险告知书》《安全纪律承诺书》纸质原件。","url":"http://mp.weixin.qq.com/s?__biz=MzAxMTE0NDAxOQ==&mid=2650937549&idx=3&sn=0d724c0b33c06bbc3fd92816316f6ee1"},{"id":"ce3","name":"中国香港跆拳道协会 2026–27 年度裁判班","type":"裁判员","grade":"协会裁判（新班）","region":"香港","city":"中国香港","s":"2026-12-08","e":"2026-12-20","dl":null,"regOpen":true,"fee":"报名费以协会通告为准","host":"中国香港跆拳道协会","venue":"世界龙冈学校刘皇发中学（活动室 / 礼堂）","quals":["年满 16 岁（2010 年 12 月 8 日或之前出生）。","持中国香港跆拳道协会黑带一段或以上。"],"exam":["共 6 节课：12/8、12/14、12/15、12/17 晚 19:00–22:00；12/19、12/20 全天 9:00–18:00。","缺席课程将导致不合格，报名前须确认时间。全期名额 160 人。"],"how":"由属会统一通过 Google Form 报名：每属会首轮 5 个名额，其余以电脑抽签分配；缴费后视为报名成功。","url":"http://www.hktkda.com/module/view.php?aid=1154"},{"id":"ce4","name":"中国香港跆拳道协会 2026–27 年度品势裁判班","type":"裁判员","grade":"品势裁判","region":"香港","city":"中国香港","s":"2027-01-17","e":"2027-01-25","dl":null,"regOpen":true,"fee":"报名费以协会通告为准","host":"中国香港跆拳道协会","venue":"青年会书院活动室 / 铜锣湾奥运大楼赛马会演讲厅","quals":["年满 16 岁（2011 年 1 月 17 日或之前出生）。","持中国香港跆拳道协会黑带一段或以上。"],"exam":["1/17、1/24 全天 10:00–16:00；1/18、1/20、1/25 晚 19:00–21:30。","名额 160 人，属会首轮 5 名，其余抽签。"],"how":"由属会统一通过 Google Form 报名，提交报名表、相片、有效黑带细证副本，收到报名费后视为成功。","url":"http://www.hktkda.com/module/view.php?aid=1157"},{"id":"ce5","name":"2026 年交手类项目裁判员能力提升培训班（跆拳道）","type":"裁判员","grade":"国家级 / 国际级","region":"全国","city":"北京","s":"2026-08-24","e":"2026-08-28","dl":"2026-08-13","done":true,"fee":"培训费、食宿费由体育总局负担，往返交通自理","host":"中国跆拳道协会 · 体育总局教练员学院","venue":"北京体育大学","quals":["培训对象：跆拳道一级及以上等级裁判员，共 24 人，由中跆协与教练员学院择优推荐。","国际级裁判员，原则上不超过 45 周岁。","国家级裁判员，原则上不超过 40 周岁，近 2 年执裁过全国及以上比赛，有一定英语基础。","一级裁判员，原则上不超过 35 周岁，近 2 年执裁省级以上比赛不少于 3 场，英语水平良好。","受禁赛等处分且仍在处分期内者不得报名。"],"exam":["开班当天英文客观题闭卷考试（跆拳道英文规则）；离会当天中文开卷结业考试。","缺席开班或结业考试、缺课两次以上者不颁发结业证书，并取消后续培训资格。"],"how":"报名表、不少于 600 字自荐信、裁判等级证书与执裁证明、英语水平证明，发送至 2235@bsu.edu.cn，邮件命名“姓名+执裁项目+报名 2026 年交手类裁判员培训”。录取名单 8 月 18 日前在官网公布。","url":"https://www.taekwondo.org.cn/#/news/detail/2084967262752575490?bType=2"},{"id":"ce6","name":"2026 年全国跆拳道 A、B 类赛事（竞技）教练员执教资格培训班","type":"教练员","grade":"全国赛执教资格","region":"全国","city":"北京","s":"2026-03-28","e":"2026-03-30","dl":"2026-03-23","fee":"不收培训费；食宿 280–350 元/人/天","host":"中国跆拳道协会","venue":"北体大二七国家冰雪运动训练科研基地（北京丰台）","quals":["各省（区、市）训练参赛单位、体育院校、行业体协专业队中，准备参加全国 A、B 类赛事的教练员（含助理教练）。","本次培训是 2026 年全国 A、B 类赛事教练员执教资格的准入要求。"],"exam":["理论培训 + 业务培训，共 3 天。","未取得执教资格者，不能在全国 A、B 类赛事中担任临场指导。"],"how":"在中跆协竞赛系统报名（events.taekwondo.org.cn），报名时间 3 月 20–23 日。报名联系人：高展 010-67192561。","url":"https://www.taekwondo.org.cn/#/news/detail/2035987200011599873?bType=2"},{"id":"ce7","name":"2026 年全国跆拳道高级、中级教练员岗位培训","type":"教练员","grade":"高级 / 中级职称","region":"全国","city":"待定","s":null,"e":null,"dl":"2026-08-24","done":true,"fee":"按总局岗位培训标准执行","host":"中国跆拳道协会","venue":"以《补充通知》为准","quals":["高级：具中级教练员职称，或取得中级岗位培训合格证后继续从事训练竞赛教学满 4 年。","中级：具初级教练员职称，或取得初级岗位培训合格证后继续从事训练竞赛教学满 4 年。"],"exam":["60 学时，含训练理论与专项技能考核，合格获“教练员岗位培训合格证”。","学习期满计入年度继续教育学时。"],"how":"8 月 24 日前将报名表与职称 / 岗培证明发至 sport@chinacta.org.cn；同时于 8 月 18–24 日在体育总局教练员岗位培训管理系统（ydypx.univsport.com）或“体教联盟”APP 完成网上报名。","url":"https://www.taekwondo.org.cn/#/news/detail/2089259265992658946"},{"id":"ce8","name":"2026 年基层教练员培训大讲堂（第三期）","type":"教练员","grade":"基层教练","region":"湖南","city":"长沙","s":"2026-08-22","e":"2026-08-24","dl":"2026-08-15","fee":"不收费，食宿由协会拨付经费","host":"中国跆拳道协会 青少部","venue":"维也纳国际酒店（长沙高铁南站体育新城店）","quals":["省级训练单位推荐教练员，以及全国比赛参赛队伍基层教练。","每省原则上推荐 1–2 人，最多不超过 3 人（第 3 人视为超编）。"],"exam":["三天课程，含青少年灵敏能力评估、天赋识别与科学训练等专题。","计划参训不超过 60 人。"],"how":"8 月 15 日前将报名表（Word）与盖章扫描件（PDF）发至 youth@chinacta.org.cn，备注“大讲堂+训练单位”。","url":"https://www.taekwondo.org.cn/#/news/detail/2084837020557873153"},{"id":"ce9","name":"2026 年广西全区跆拳道（竞技）一级、二级裁判员晋升（复训）班","type":"裁判员","grade":"一级 / 二级","region":"广西","city":"贵港","s":"2026-07-26","e":"2026-07-27","dl":"2026-07-23","done":true,"fee":"以协会通知为准","host":"广西跆拳道协会","venue":"贵港市体育中心体育馆（报到：维也纳国际酒店万达店）","quals":["抽调执裁 2026 年广西青少年锦标赛的裁判员。","各参赛队必须选派 1–2 名教练员参加规则学习班。","各市推荐的裁判员、退役及在训运动员、体育教师、爱好者，人数不限。"],"exam":["理论 + 实操考核，成绩作为晋升等级依据。","破格授予：全运会前三名、全国 A 类赛冠军可授一级；全运会 4–8 名、全国 A 类赛 2–3 名可授二级（须通过复训考核）。"],"how":"7 月 23 日 17:00 前，将报名表电子版及盖章扫描件发至 gxtkdact@163.com，命名“单位名称+跆拳道裁判员报名”。联系人：周玲玲 15578967702。","url":"http://mp.weixin.qq.com/s?__biz=MzI1MzAxMzU5NA==&mid=2648616650&idx=1&sn=d615ffdda0d8bf6fa377bb9c79054057"},{"id":"ce10","name":"2026 年云南省跆拳道国家一、二、三级裁判员晋升 / 复训班","type":"裁判员","grade":"国家一级 / 二级 / 三级","region":"云南","city":"昆明","s":"2026-10-04","e":"2026-10-07","dl":"2026-09-28","done":true,"fee":"一级 1200 元 · 二级 1000 元 · 三级 800 元 · 复训 500 元","host":"云南省体育局 主办 · 云南省跆拳道协会 承办","venue":"昆明市东风东路 99 号拓东游泳馆二楼","quals":["从事跆拳道裁判工作、拟晋升国家一 / 二 / 三级的人员；已获一级、二级称号者参加年度复训。","每个单位最多推荐 5 名裁判员。","须持中跆协一级红黑带以上，年龄 40 岁以下。"],"exam":["规则理论 30%、手势口令 10%、身体机能 10%、实战主裁 20%、实战边裁 20%、基本技术 10%。","晋升一级须任二级裁判两年并两次以上执裁省级比赛；晋升二级须任三级裁判并执裁过市级比赛。"],"how":"扫描通知内小程序码报名，上传《单位推荐表》《个人情况表》；等级申请表打印贴照片，报到时上交并交两张一寸照片。联系人：陈浩 0871-63169776。","url":"http://mp.weixin.qq.com/s?__biz=MzU4ODcwODQxOA==&mid=2247484831&idx=2&sn=cc576dcff5f944cd95b9e117e37590b4"},{"id":"ce11","name":"2026 年中国跆拳道协会教练员、裁判员、晋级官复训暨晋升培训班（邯郸站）","type":"综合","grade":"大众教练 / 一至三级裁判 / 晋级官","region":"河北","city":"邯郸","s":"2026-04-18","e":"2026-04-19","dl":"2026-04-13","done":true,"fee":"以承办单位通知为准","host":"中国跆拳道协会 主办 · 河北省跆拳道协会 承办 · 邯郸市跆拳道协会 执行","venue":"丛台区跆拳道队训练场","quals":["大众三级裁判：中跆协个人会员、一段、年满 18 周岁。","大众二级裁判：任三级满 1 年、一段。","大众一级裁判：任二级满 2 年、二段。","初级教练：18–50 岁、一段以上；中级教练：初级满 1 年、二段以上。","晋级考试官：二段以上、年满 20 周岁。"],"exam":["裁判员 / 教练员 / 晋级官均考理论 + 技术实操，各 100 分、60 分合格，一项不合格即不通过。","合格分别颁发《大众跆拳道裁判员等级证》《大众跆拳道教练员证》《晋级考试官资格证》。"],"how":"4 月 13 日 17:00 前将报名表发至 hdtqdxh@163.com，证件照为蓝底白道服、240×320 像素、小于 100KB。联系人：周长龙 15200140033。","url":"http://mp.weixin.qq.com/s?__biz=MzU4Njg0ODAzNg==&mid=2247488509&idx=2&sn=9d0bff0bba5cba22214f41008ed7fcc1"},{"id":"ce13","name":"2026 年北京市跆拳道项目裁判员培训班","type":"裁判员","grade":"一级（晋升 / 复训）","region":"北京","city":"北京","s":"2026-11-28","e":"2026-11-30","dl":"2026-11-16","done":true,"fee":"以主办单位通知为准","host":"北京市体育竞赛管理和国际交流中心 主办 · 北京市跆拳道协会 承办","venue":"北京市什刹海体育运动学校","quals":["已在市竞赛管理中心裁判员管理系统注册的一级（含）以上裁判员须参加本次培训。","晋升一级：18–60 周岁；持二级裁判员证书满 1 年，经区体育局推荐并完成系统注册。","破格：世锦赛 / 世界杯亚军、季军，全运会前三名、全国 A 类赛冠军，经培训考核合格可授一级。","所有报名人员须具北京市户籍，或持北京市居住证 / 工作居住证。"],"exam":["11/29 13:30–15:00 体能；15:30–17:00 理论；11/30 9:00–10:30 打分考核；10:30–17:00 实践考试。","内容含《北京市体育竞赛裁判员管理办法》、最新《跆拳道竞赛规则》、竞赛方法与裁判实践。","成绩合格者经市跆协审核，报市竞赛管理中心认证一级裁判员。"],"how":"11 月 16 日前线上报名：报名表（须盖区体育局公章，无章无效）、身份证与等级证书扫描件发至 bjstkda@163.com，注明“2026 裁判级别+姓名+所属区”。培训首日现场核验原件。联系人：冯晓晶 13810819230。","url":"https://news.qq.com/rain/a/20261105A0CSFE00"},{"id":"ce14","name":"2026 年北京市跆拳道品势裁判员公益培训班","type":"裁判员","grade":"品势裁判（公益）","region":"北京","city":"北京 · 石景山","s":"2026-07-20","e":"2026-07-20","dl":"2026-07-17","done":true,"fee":"公益培训，不收费","host":"北京市跆拳道协会","venue":"北京市京源学校（石景山鲁谷街道京原路 10 号）","quals":["北京市跆拳道协会裁判委员会注册裁判员（竞赛中心网站可查）。","须为北跆协注册个人会员。","会员单位可另推荐 1 名有一定品势水平的教练员参加。"],"exam":["中国跆协 2026 年最新公认品势与自由品势规则；细节动作判罚实操。","授课：颜红伟（中跆协讲师、国际级裁判）、左志远（品势国家级裁判、原国家品势队教练）。"],"how":"7 月 17 日前将报名表发至 bjstkda@163.com。联系人：左志远 18611446616。","url":"http://mp.weixin.qq.com/s?__biz=MzI3NTM2NTQ4Nw==&mid=2247500915&idx=1&sn=178fb91f708aa89bb6a4042ced502070"},{"id":"ce15","name":"2026 年北京市跆拳道裁判员年度复训暨教练员竞赛规则培训班","type":"综合","grade":"裁判员复训 / 教练员规则","region":"北京","city":"北京","s":"2026-03-21","e":"2026-03-21","dl":null,"done":true,"fee":"按协会年度培训安排执行","host":"北京市体育竞赛管理和国际交流中心 主办 · 北京市跆拳道协会 承办 · 什刹海体校 协办","venue":"北京市什刹海体育运动学校","quals":["全市各区裁判员与教练员，共 90 余名裁判员、140 余名教练员及 90 余名线上学员参加。","教练员须参加理论考核，成绩合格才具备当年市锦标赛、市运会上场执教资格。"],"exam":["裁判员：手势规范、实操技能、笔试与边裁打分考核，含青少年实战轮转执裁。","教练员：新版竞赛规则解读、赛风赛纪与反兴奋剂、实战教学课（准备活动 / 技术强化 / 反应趣味 / 实战对抗）。"],"how":"由各区体育局与会员单位统一组织报名，详见协会通知。协会电话：010-57369137。","url":"http://mp.weixin.qq.com/s?__biz=MzI3NTM2NTQ4Nw==&mid=2247499363&idx=1&sn=bdee77d4d038cbec8ce1faf5168296f9"},{"id":"ce12","name":"2027 年国家级裁判员晋级考试（预计）","type":"裁判员","grade":"国家级","region":"全国","city":"待定","tbd":true,"s":null,"e":null,"dl":null,"fee":"待公布","host":"中国跆拳道协会","venue":"待公布","quals":["通常要求：一级裁判员满一定年限、近两年执裁省级以上比赛达到规定场次、通过省级协会推荐、英语与体能达标。"],"exam":["规则理论、英语、体能与临场执裁综合考核，具体以当年通知为准。"],"how":"关注中跆协官网“培训”栏目与各省协会通知，一般在上半年发布。","url":"https://www.taekwondo.org.cn"}];;
+
+/* ---- 教练与裁判：选调通知 ---- */
+let JUDGES = [{"id":"jd1","name":"2026 年全国青年跆拳道锦标赛（乙组）技术官员选调通知","region":"浙江","city":"温州 · 龙港","when":"2026.08.08 – 08.14","date":"2026-07-24","quota":"辅助裁判 8–12 名（承办单位选调）","org":"中国跆拳道协会","perks":"食宿由组委会统一安排并支付劳务费；往返交通费由赛事承办方承担。","dress":"国家级裁判服 + 纯白色运动鞋，报到时携带本人有效身份证件。","how":"8 月 8 日 18:00 前到温州龙港雷迪森酒店报到。中跆协：顾天倢 010-67152731；赛区：董将贤 13777770553。","url":"https://www.taekwondo.org.cn/#/news/detail/2080844085998874626?bType=2"},{"id":"jd2","name":"2026 年全国跆拳道品势锦标赛（第二站）技术官员选调通知","region":"湖北","city":"黄冈","when":"2026.07.25 – 07.30","date":"2026-07-20","quota":"辅助裁判 8–15 名（承办单位选调）","org":"中国跆拳道协会","perks":"食宿、往返交通费由组委会承担，并支付劳务费。","dress":"国家级裁判服，另备白色品势道服。","how":"7 月 25 日 18:00 前到黄冈市枫梵酒店（万达广场店）报到。中跆协：杜琳 010-87101791；赛区：陈亮 18771633116。","url":"https://www.taekwondo.org.cn/#/news/detail/2079134480738512898"},{"id":"jd3","name":"山东省第 26 届省运会跆拳道决赛技术官员推荐选调","region":"山东","city":"山东","when":"2026 年省运会决赛阶段","date":"2026-06-11","quota":"每参赛单位最多推荐 3 名一级 / 预备国家级；国家级须代表地市推荐但不占名额","org":"山东省体育局 · 省拳跆中心","perks":"按省运会技术官员标准执行，执裁表现优秀者通报表扬或评定优秀裁判员。","dress":"按赛区技术官员着装要求统一着装、持证上岗。","how":"先经 3 月选拔考试（49 人通过）与预赛综合考察（40 人进入候选人名单），再由各地市在候选人名单中按属地原则推荐，省拳跆中心择优、回避、均衡、就近选派，名单报省体育局审核并网上公示。","url":"http://ty.shandong.gov.cn/sdqj/tzgg/202606/t20260611_4971547.html"},{"id":"jd4","name":"宁夏自治区第十七届运动会裁判员选调","region":"宁夏","city":"宁夏","when":"2026 年 4 月起","date":"2026-03-11","quota":"面向全区选调，跆拳道为 30 个选调项目之一","org":"宁夏回族自治区体育局","perks":"执裁期间食宿、交通、劳务由十七运组委会按政策统一承担。","dress":"统一着装、持证上岗，须参加赛前培训与考核。","how":"发文之日至 4 月 20 日 18:00，单位推荐或个人申请（提交裁判员证书 PDF、执裁经历证明），经初审复核、裁委会研究、网站公示后印发选调通知。条件：国家二级及以上、近三年无重大失误。","url":"http://sport.nx.gov.cn/xwzx/tzgg/202603/t20260311_5190529.html"},{"id":"jd5","name":"福建省第十八届省运会（青少年部）跆拳道项目技术官员选派","region":"福建","city":"福建","when":"2026.10 – 11","date":"2026-10-10","quota":"按项目竞委会需求选派（名单见附件）","org":"福建省体育局","perks":"按省运会技术官员标准执行。","dress":"按各赛区单项竞委会要求统一着装。","how":"在公示基础上正式选派，名单随通知附件下发至各设区市体育局与赛区竞委会。","url":"https://tyj.fujian.gov.cn/zwgk/zfxxgkzl/gkml/gzdt/202610/t20261010_7223374.htm"}];;
+
+
+/* ============ 基础工具 ============ */
+const $ = s => document.querySelector(s);
+const view = $('#view'), appbar = $('#appbar'), tabbar = $('#tabbar');
+const detail = $('#detail'), dhead = $('#dhead'), dbody = $('#dbody');
+const bd = $('#bd'), sheet = $('#sheet');
+
+const today = new Date(); today.setHours(0,0,0,0);
+const iso = d => d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0') + '-' + String(d.getDate()).padStart(2,'0');
+const pd = s => { if(!s) return null; const p = s.split('-').map(Number); return new Date(p[0], p[1]-1, p[2]); };
+const dot = s => s ? s.replace(/-/g,'.') : '待定';
+const dd = n => String(n).padStart(2,'0');
+
+let S = { tab:'poomsae', group:'级位', ruleOrg:'全部', compView:'list', region:'全部', status:'全部',
+          cat:'全部', calY:today.getFullYear(), calM:today.getMonth(), selDay:null,
+          coachView:'cert', certType:'全部', certStatus:'全部',
+          followed:['北京'], starred:[] };
+try { const raw = localStorage.getItem('twd_prefs'); if(raw) Object.assign(S, JSON.parse(raw)); } catch(e){}
+const savePrefs = () => { try { localStorage.setItem('twd_prefs', JSON.stringify({followed:S.followed, starred:S.starred})); } catch(e){} };
+
+const ST = { open:['报名中','open'], live:['进行中','live'], soon:['即将开赛','soon'], done:['已结束','done'], tbd:['待公布','tbd'] };
+const SORT = { open:0, live:1, soon:2, tbd:3, done:4 };
+
+function statusOf(c){
+  if(c.tbd || !c.s) return 'tbd';
+  const s = pd(c.s), e = pd(c.e), dl = pd(c.dl);
+  if(today < s) return (dl && today <= dl) ? 'open' : 'soon';
+  if(today >= s && today <= e) return 'live';
+  return 'done';
+}
+function fmtRange(c){
+  if(c.tbd || !c.s) return '时间待公布';
+  const a = pd(c.s), b = pd(c.e);
+  const f = d => d.getFullYear() + '.' + dd(d.getMonth()+1) + '.' + dd(d.getDate());
+  if(c.s === c.e) return f(a);
+  if(a.getFullYear() === b.getFullYear()) return f(a) + ' – ' + dd(b.getMonth()+1) + '.' + dd(b.getDate());
+  return f(a) + ' – ' + f(b);
+}
+const isFollowed = r => S.followed.indexOf(r) > -1;
+
+/* ============ 框架 ============ */
+const TABS = [
+  { k:'poomsae', n:'品势', icon:'<circle cx="12" cy="4.6" r="1.9"/><path d="M12 6.8v6.2m0 0-3.6 6.2M12 13l3.6 6.2M5.8 10.6 12 9l6.2 1.6"/>' },
+  { k:'comps', n:'比赛', icon:'<path d="M7.6 3.9h8.8v5.4a4.4 4.4 0 0 1-8.8 0V3.9Z"/><path d="M12 13.7v4.4M8.6 20.6h6.8"/>' },
+  { k:'kkw', n:'国技院', icon:'<path d="M3.8 20.4h16.4"/><path d="M6.4 20.4V9.6L12 5.4l5.6 4.2v10.8"/><path d="M10 20.4v-4.2h4v4.2"/>' },
+  { k:'coach', n:'教练裁判', icon:'<rect x="4" y="4.2" width="16" height="12" rx="2"/><path d="M7.6 8.2h6M7.6 11.2h4.4"/><circle cx="16.4" cy="16.8" r="3.4"/><path d="M16.4 15.2v3.2"/>' },
+  { k:'news', n:'新闻', icon:'<rect x="3.4" y="4.8" width="17.2" height="14.4" rx="2.2"/><path d="M6.8 9.2h6.4M6.8 12.8h10.4M6.8 16.4h5.2"/>' }
+];
+
+function renderTabbar(){
+  tabbar.innerHTML = TABS.map(t => '<div class="tab ' + (S.tab===t.k?'active':'') + '" data-act="tab" data-k="' + t.k + '"><svg viewBox="0 0 24 24">' + t.icon + '</svg><span>' + t.n + '</span></div>').join('');
+}
+
+const HEADS = {
+  poomsae: ['品势','国技院公认品势 · 太极 1–8 章 → 一如'],
+  comps:   ['中跆协赛事','全国 · 省级 · 报名与赛历'],
+  kkw:     ['国技院','KUKKIWON · 汉马当 · 段位体系'],
+  coach:   ['教练与裁判','认证培训 · 裁判选调 · 各省市'],
+  news:    ['新闻','世跆联 · 中跆协 · 国技院']
+};
+function renderAppbar(){
+  const h = HEADS[S.tab];
+  const t = new Date();
+  appbar.innerHTML =
+    '<div><div class="t1">' + h[0] + '<span class="en">TAEKWONDOIN</span></div><div class="t2">' + h[1] + '</div></div>' +
+    '<div class="datepill" data-act="sync" role="button" title="数据更新状态"><i class="' + (DATA.source==='云端'?'live':'') + '"></i>' + (t.getMonth()+1) + '/' + t.getDate() + '</div>';
+}
+
+/* ============ 品势 ============ */
+function segPoomsae(){
+  return '<div class="seg">' +
+    '<button data-act="group" data-v="级位" class="' + (S.group==='级位'?'on':'') + '">级位 · 1–8 章</button>' +
+    '<button data-act="group" data-v="段位" class="' + (S.group==='段位'?'on':'') + '">段位 · 高丽起</button>' +
+    '<button data-act="group" data-v="标准" class="' + (S.group==='标准'?'on':'') + '">标准变化</button></div>';
+}
+
+function ruleCard(kind, p){
+  const isC = kind === 'cta';
+  const FB = {
+    cta:['单个动作小失误（规格、高度、重心偏差）→ −0.1',
+         '大失误（做错 / 漏做 / 站错架势 / 失衡）→ −0.3',
+         '中断后重新开始 → −0.6，不论已做几个动作',
+         '超时、越出比赛区 → 各 −0.3'],
+    kkw:['正确性：基本动作、单动规格、平衡，按档给分',
+         '表现性：速度与力量、强弱缓急、气魄，按整体给分',
+         '礼仪：进出场、礼毕、道服，单列一项',
+         '演武线错误、气合错位、中断 → 影响最大，常整档下调']
+  };
+  const items = p ? (isC ? p.pen.cta : p.pen.kkw) : FB[kind];
+  const head = isC
+    ? '<div class="rh"><span class="org">中跆协</span><span class="rn">CTA 竞赛规则</span><span class="rm">逐动作扣分</span></div>' +
+      '<div class="split"><span>准确度 <b>4.0</b></span><span>表现力 <b>6.0</b></span><span>总分 <b>10</b></span></div>'
+    : '<div class="rh"><span class="org">国技院</span><span class="rn">KUKKIWON 段审评分</span><span class="rm">按档评定</span></div>' +
+      '<div class="split"><span>正确性</span><span>表现性</span><span>礼仪</span><span>100 分制</span></div>';
+  const body = items.map((t,i) => '<div class="li"><i>' + (i+1) + '</i><div>' + t + '</div></div>').join('');
+  const foot = isC
+    ? '档位：小失误 −0.1 ／ 大失误 −0.3 ／ 中断重开 −0.6 ／ 超时·越界 −0.3。7 名裁判去极值取平均，准确度逐动作累减。'
+    : '5 名评审委员各自给档、去极值取平均。品势只是段审 7 项之一（另有基本动作、腿法、对练、击破、礼仪、理论），单次小瑕疵不单独计分，但会拉低整档。';
+  return '<div class="rulecard ' + kind + '">' + head + body + '<div class="foot">' + foot + '</div></div>';
+}
+
+function viewPoomsae(){
+  if(S.group === '标准'){ viewRules(); return; }
+  const list = POOMSAE.filter(p => p.tier === S.group);
+  const hero =
+    '<div class="hero"><div class="wm">品勢</div>' +
+      '<div class="kicker">KUKKIWON POOMSAE</div>' +
+      '<h2>十七套，一条路</h2>' +
+      '<p>从太极一章到一如，国技院公认品势体系全览：技术构成、演练要点、两套扣分标准，以及官方示范视频入口。</p>' +
+      '<div class="stats"><div><b>8</b><span>级位品势</span></div><div><b>9</b><span>段位品势</span></div><div><b>17</b><span>套完整拆解</span></div></div>' +
+    '</div>';
+
+  const cards = '<div class="grid2">' + list.map(p =>
+    '<div class="pcard ' + (p.tier==='段位'?'dan':'') + '" data-act="poomsae" data-id="' + p.id + '">' +
+      '<div class="num">' + p.no + '</div>' +
+      '<div class="nm">' + p.name + '</div>' +
+      '<div class="kr">' + p.kr + '</div>' +
+      '<div class="ft"><span class="mv">' + p.moves + ' 动作</span><span class="sym">' + p.sym + '</span></div>' +
+    '</div>').join('') + '</div>';
+
+  const rule =
+    '<div class="blk"><h3>评分怎么给</h3>' +
+      '<div class="okcard"><b>中跆协（全国赛）</b>：准确度 4.0 + 表现力 6.0，小失误 −0.1、大失误 −0.3。<br>' +
+      '<b>国技院（段审）</b>：正确性 / 表现性 / 礼仪三大项按档评定，不逐动作扣分。<br>' +
+      '两套标准不通用——点开任一套，详情页会分开列出各自的扣分条款。</div>' +
+      '<button class="btn" data-act="group" data-v="标准" style="width:100%;margin-top:9px">看规则演变时间线 · ' + RULE_TL.length + ' 个节点</button>' +
+    '</div>' +
+    '<div class="blk"><h3>级位 → 段位路径</h3>' +
+      '<div class="chips" style="margin:0">' + POOMSAE.map(p =>
+        '<span class="chip" data-act="poomsae" data-id="' + p.id + '" style="' + (p.tier==='段位'?'border-color:#3a3527;color:#d9b26a':'') + '">' + p.grade + ' · ' + p.name + '</span>').join('') +
+      '</div></div>' +
+    '<div class="note">动作数与要领依国技院品势体系整理，不同教材计数略有差异，以国技院最新教材与竞赛规则为准。视频版权归国技院及原作者所有，本 App 仅提供官方频道入口，不做缓存与二次分发。</div>';
+
+  view.innerHTML = hero + segPoomsae() + cards + rule;
+}
+
+function viewRules(){
+  const hero =
+    '<div class="hero"><div class="wm">規</div>' +
+      '<div class="kicker">POOMSAE RULE TRACKER</div>' +
+      '<h2>标准在变，练法跟着变</h2>' +
+      '<p>世跆联、国技院、中跆协三套规则的关键改动：分制怎么调、扣分档怎么变、哪些动作从「不扣分」变成「重扣」。</p>' +
+      '<div class="stats"><div><b>' + RULE_TL.length + '</b><span>个关键节点</span></div><div><b>3</b><span>套并行标准</span></div><div><b>2024</b><span>现行版底本</span></div></div>' +
+    '</div>';
+
+  const chips = '<div class="chips">' + ['全部','WT','国技院','中跆协'].map(o =>
+    '<span class="chip ' + (S.ruleOrg===o?'on':'') + '" data-act="ruleorg" data-v="' + o + '">' + o + '</span>').join('') + '</div>';
+
+  const rows = RULE_TL.filter(r => S.ruleOrg==='全部' || r.org===S.ruleOrg);
+  const tl = '<div class="tl">' + rows.map(r => {
+    const oc = r.org==='WT' ? 'wt' : (r.org==='国技院' ? 'kw' : 'cta');
+    return '<div class="tli ' + (r.cls||'') + '">' +
+      '<div class="ty"><b class="' + oc + '">' + r.org + '</b>' + r.d + '</div>' +
+      '<h4>' + r.t + '</h4>' +
+      '<p>' + r.p + '</p>' +
+      (r.chg ? '<div class="chg">' + r.chg.map(c => '<div><em>' + c[0] + '</em><div>' + c[1] + '</div></div>').join('') + '</div>' : '') +
+    '</div>';
+  }).join('') + '</div>';
+
+  const diff = '<div class="blk"><h3>两套标准差在哪</h3>' +
+      '<div class="rulegrid">' + ruleCard('cta') + ruleCard('kkw') + '</div>' +
+      '<div class="okcard" style="margin-top:10px">同一个「弓步过窄」：<b>中跆协</b>扣 0.1，出现 6 次就是 0.6；<b>国技院</b>不按次算，直接判基本动作不成立，正确性掉一档。所以「这套动作扣几分」两边没法换算。</div>' +
+    '</div>';
+
+  const mean = '<div class="blk"><h3>对训练意味着什么</h3>' +
+      '<div class="okcard">' +
+      '<div style="margin-bottom:9px"><b>打国内赛，把 0.1 抠干净。</b><br>转身角度、格挡高度、拳心翻转时机、气合位置，每一项都是可量化的 0.1；一次 0.3 的大失误，等于三次规格失分。</div>' +
+      '<div style="margin-bottom:9px"><b>考国技院段位，别按 0.1 的思路准备。</b><br>评审看「动作成不成立」和整档印象，弓步宽度、手刀力点、演武线这类基础项一旦不稳，掉的是档不是分。</div>' +
+      '<div><b>参赛前先确认底本。</b><br>WT 现行规则、赛事技术手册、赛前裁判会议，三者优先级高于任何教程与旧视频。</div>' +
+      '</div></div>';
+
+  const note = '<div class="note">时间线依世跆联、国技院、中跆协公开规则与公告整理，节点日期为规则生效或公布时间。分制与扣分档以各机构最新正式文本为准——本页用于理解演变逻辑，不作为判罚依据。</div>';
+
+  view.innerHTML = hero + segPoomsae() + chips + tl + diff + mean + note;
+}
+
+function detailPoomsae(id){
+  const p = POOMSAE.find(x => x.id === id); if(!p) return;
+  const html =
+    '<div class="dhero"><div class="krbig">' + p.kr + ' · ' + p.tier + '</div>' +
+      '<h2>' + p.name + '</h2><div class="en">' + p.en + '</div>' +
+      '<div class="meta"><span class="g">' + p.grade + '</span><span>' + p.moves + ' 个动作</span><span>' + p.sym + '</span></div>' +
+    '</div>' +
+    '<div class="vcard" data-act="video" data-kr="' + p.kr + '" data-nm="' + p.name + '">' +
+      '<div class="vr">国技院官方</div><div class="play"></div>' +
+      '<div class="vl">' + p.name + ' · ' + p.kr + ' 示范</div>' +
+    '</div>' +
+    '<div class="okcard">国技院已在官方频道 <b>youtube.com/kukkiwonpr</b> 发布太极 1–8 章与高丽至一如的高清示范全集，建议以此为准；练熟后再看比赛录像，对照表现力。</div>' +
+    '<div class="blk"><h3>这套在练什么</h3><div class="pt"><i>·</i><div>' + p.brief + '</div></div></div>' +
+    '<div class="blk"><h3>技术构成</h3>' + p.techs.map(t =>
+      '<div class="tick"><em></em><div>' + t + '</div></div>').join('') + '</div>' +
+    '<div class="blk"><h3>演练要点</h3><div class="pts">' + p.tips.map((t,i) =>
+      '<div class="pt"><i>' + (i+1) + '</i><div>' + t + '</div></div>').join('') + '</div></div>' +
+    '<div class="blk"><h3>扣分标准 · 两套体系</h3>' +
+      '<div class="rulegrid">' + ruleCard('cta', p) + ruleCard('kkw', p) + '</div>' +
+      '<div class="note" style="padding:11px 2px 0;font-size:10px">同一套动作，国内赛按 0.1 / 0.3 逐动作累减（部分省市赛仍是 0.1 / 0.5），国技院段审按档次评定——两者不能直接换算。</div>' +
+    '</div>' +
+    '<div class="blk"><h3>训练处方</h3><div class="okcard">' + p.drill + '</div></div>' +
+    '<div class="btnrow"><button class="btn pri" data-act="video" data-kr="' + p.kr + '" data-nm="' + p.name + '">看国技院示范</button>' +
+      '<a class="btn" href="' + LINKS.kkw + '" target="_blank" rel="noopener">国技院官网</a></div>' +
+    '<div style="height:20px"></div>';
+  openDetail(html, p.name, p.kr + ' · ' + p.grade);
+}
+
+/* ============ 中跆协赛事 ============ */
+function compCard(c){
+  const st = statusOf(c), m = ST[st];
+  if(c.tbd){
+    return '<div class="ccard" data-act="comp" data-id="' + c.id + '">' +
+      '<div class="top"><span class="st tbd">待公布</span><span class="tagx">' + c.level + '</span><span class="tagx">' + c.region + '</span></div>' +
+      '<h3>' + c.name + '</h3>' +
+      '<div class="rows"><span><i>◷</i>赛历未公布 · 可先关注</span><span><i>◎</i>' + c.city + '</span></div></div>';
+  }
+  return '<div class="ccard" data-act="comp" data-id="' + c.id + '">' +
+    '<div class="top"><span class="st ' + m[1] + '">' + m[0] + '</span><span class="tagx">' + c.level + '</span><span class="tagx">' + c.type + '</span><span class="tagx">' + c.region + (c.city && c.city!==c.region ? ' · ' + c.city : '') + '</span></div>' +
+    '<h3>' + c.name + '</h3>' +
+    '<div class="rows"><span><i>◷</i>' + fmtRange(c) + '</span><span><i>◎</i>' + c.venue + '</span>' +
+      (c.dl ? '<span><i>✎</i>报名截止 ' + dot(c.dl) + '</span>' : '') + '</div>' +
+    '<div class="fav ' + (S.starred.indexOf(c.id)>-1?'on':'') + '" data-act="star" data-id="' + c.id + '"><svg viewBox="0 0 24 24"><path d="M12 3.6l2.6 5.4 5.9.8-4.3 4.1 1.1 5.9-5.3-2.9-5.3 2.9 1.1-5.9L3.5 9.8l5.9-.8z"/></svg></div>' +
+  '</div>';
+}
+
+function viewComps(){
+  const seg = '<div class="seg">' +
+    '<button data-act="cview" data-v="list" class="' + (S.compView==='list'?'on':'') + '">列表</button>' +
+    '<button data-act="cview" data-v="cal" class="' + (S.compView==='cal'?'on':'') + '">日程表</button></div>';
+
+  let regionChips = '<div class="chips">' +
+    '<span class="chip ' + (S.region==='全部'?'on':'') + '" data-act="region" data-v="全部">全部</span>' +
+    '<span class="chip star ' + (S.region==='★关注'?'on':'') + '" data-act="region" data-v="★关注">★ 我的关注</span>' +
+    REGIONS.map(r => '<span class="chip ' + (S.region===r?'on':'') + '" data-act="region" data-v="' + r + '">' + (isFollowed(r)?'★ ':'') + r + '</span>').join('') +
+    '</div>';
+
+  let followbar = '';
+  if(S.region !== '全部' && S.region !== '★关注'){
+    followbar = '<div class="followbar"><div>正在查看 <b>' + S.region + '</b> 的全部赛事</div>' +
+      '<button class="fbtn ' + (isFollowed(S.region)?'on':'') + '" data-act="follow" data-r="' + S.region + '">' +
+      (isFollowed(S.region) ? '★ 已关注' : '☆ 关注该地区') + '</button></div>';
+  } else if(S.region === '★关注'){
+    const names = S.followed.length ? S.followed.join(' / ') : '尚未关注任何地区';
+    followbar = '<div class="followbar"><div>已关注：<b>' + names + '</b></div>' +
+      '<button class="fbtn" data-act="region" data-v="全部">去添加</button></div>';
+  } else {
+    followbar = '<div class="followbar"><div>点开任意地区，可一键关注该地全部赛事</div></div>';
+  }
+
+  if(S.compView === 'cal'){
+    view.innerHTML = syncLine() + seg + regionChips + followbar + calBlock() + dataNote();
+    return;
+  }
+
+  const counts = { '全部':0,'报名中':0,'即将开赛':0,'已结束':0,'待公布':0 };
+  COMPS.forEach(c => {
+    if(S.region !== '全部' && S.region !== '★关注' && c.region !== S.region) return;
+    if(S.region === '★关注' && !isFollowed(c.region) && S.starred.indexOf(c.id)<0) return;
+    counts['全部']++;
+    const st = statusOf(c);
+    if(st==='open') counts['报名中']++;
+    if(st==='soon' || st==='live') counts['即将开赛']++;
+    if(st==='done') counts['已结束']++;
+    if(st==='tbd') counts['待公布']++;
+  });
+  const statusPills = '<div class="pills">' + ['全部','报名中','即将开赛','已结束','待公布'].map(k =>
+    '<span class="pill ' + (S.status===k?'on':'') + '" data-act="status" data-v="' + k + '">' + k + ' ' + counts[k] + '</span>').join('') + '</div>';
+
+  let list = COMPS.filter(c => {
+    if(S.region === '★关注'){ if(!isFollowed(c.region) && S.starred.indexOf(c.id)<0) return false; }
+    else if(S.region !== '全部' && c.region !== S.region) return false;
+    if(S.status !== '全部'){
+      const st = statusOf(c), map = { '报名中':'open','即将开赛':'soon','已结束':'done','待公布':'tbd' };
+      if(st !== map[S.status]) return false;
+    }
+    return true;
+  }).sort((a,b) => {
+    const sa = statusOf(a), sb = statusOf(b);
+    if(SORT[sa] !== SORT[sb]) return SORT[sa] - SORT[sb];
+    if(sa==='done') return (b.s||'').localeCompare(a.s||'');
+    return (a.s||'9999').localeCompare(b.s||'9999');
+  });
+
+  let body = '';
+  if(!list.length){
+    body = '<div class="empty"><b>这里还没有赛事</b>换个地区，或把关注范围放宽试试</div>';
+  } else {
+    let last = '';
+    list.forEach(c => {
+      const st = statusOf(c);
+      if(st !== last){ body += '<div class="sec">' + ST[st][0] + '<span class="cnt">' + list.filter(x=>statusOf(x)===st).length + ' 场</span></div>'; last = st; }
+      body += compCard(c);
+    });
+  }
+  view.innerHTML = syncLine() + seg + regionChips + followbar + statusPills + body + dataNote();
+}
+
+function syncLine(){
+  const up = DATA.updatedAt || BUILD.builtAt;
+  const ageH = up ? (Date.now() - new Date(up)) / 36e5 : null;
+  const offline = DATA.source === '内置快照';
+  let cls = '', txt;
+
+  if(offline && BUILD.mode === 'standalone'){
+    cls = ' off';
+    txt = '离线版 · 数据截至 ' + fmtWhen(BUILD.builtAt || up);
+  } else if(offline){
+    cls = ' stale';
+    txt = '内置快照 · 未连上云端数据';
+  } else {
+    const stale = ageH === null || ageH > 48;
+    cls = stale ? ' stale' : '';
+    txt = '数据更新于 ' + fmtWhen(up) + (stale ? ' · 已超 48 小时' : ' · 每日自动核对');
+  }
+  return '<div class="syncline' + cls + '" data-act="sync">' +
+    '<i></i><span class="t">' + txt + '</span><span class="go">状态</span></div>';
+}
+
+function dataNote(){
+  return
+    '<div class="note">数据整理自中国跆拳道协会官网（taekwondo.org.cn）与竞赛报名系统（events.taekwondo.org.cn）、各省市协会公众号。报名条件、组别与规程以官方原文为准；标注“待公布”的赛事为年度常态化赛事，赛历尚未发布。本页只跟踪报名起止时间，不含名额余量。</div>';
+}
+
+/* ---- 日历 ---- */
+function calBlock(){
+  const y = S.calY, m = S.calM;
+  const mark = {};
+  const monthStart = new Date(y, m, 1), monthEnd = new Date(y, m+1, 0);
+  const monthEvents = COMPS.filter(c => {
+    if(c.tbd || !c.s) return false;
+    if(S.region !== '全部' && S.region !== '★关注' && c.region !== S.region) return false;
+    if(S.region === '★关注' && !isFollowed(c.region) && S.starred.indexOf(c.id)<0) return false;
+    return pd(c.e) >= monthStart && pd(c.s) <= monthEnd;
+  });
+  monthEvents.forEach(c => {
+    let d = pd(c.s) < monthStart ? monthStart : pd(c.s);
+    const e = pd(c.e) > monthEnd ? monthEnd : pd(c.e);
+    while(d <= e){ const k = iso(d); (mark[k] = mark[k] || []).push(c.id); d = new Date(d.getTime() + 864e5); }
+  });
+
+  const off = (monthStart.getDay() + 6) % 7;
+  const days = monthEnd.getDate();
+  let cells = '';
+  for(let i=0;i<off;i++) cells += '<div class="day dim"></div>';
+  for(let d=1; d<=days; d++){
+    const key = y + '-' + dd(m+1) + '-' + dd(d);
+    const has = mark[key];
+    const cls = ['day'];
+    if(TODAY_ISO === key) cls.push('td');
+    if(has) cls.push('range');
+    if(S.selDay === key) cls.push('sel');
+    cells += '<div class="' + cls.join(' ') + '" data-act="day" data-k="' + key + '"><span>' + d + '</span>' + (has?'<span class="dt"></span>':'') + '</div>';
+  }
+
+  const wd = ['一','二','三','四','五','六','日'].map(w => '<div class="wd">' + w + '</div>').join('');
+
+  let items = [];
+  if(S.selDay){
+    items = (mark[S.selDay] || []).map(id => COMPS.find(c => c.id === id)).filter(Boolean);
+  } else {
+    items = monthEvents.slice().sort((a,b) => (a.s||'').localeCompare(b.s||''));
+  }
+
+  const head = '<div class="calhead"><div class="m">' + y + ' 年 ' + (m+1) + ' 月<span>' + (items.length ? items.length + ' 场赛事' : '暂无赛事') + '</span></div>' +
+    '<div class="calnav"><button data-act="cal" data-v="-1">‹</button><button data-act="caltoday" data-v="1">今</button><button data-act="cal" data-v="1">›</button></div></div>';
+
+  const legend = '<div class="callegend"><span><i style="background:#e8455a"></i>赛事日</span><span><i style="background:#3d8bd4"></i>跨多日</span><span><i style="background:#e8455a;box-shadow:0 0 0 2px rgba(232,69,90,.3)"></i>今天</span></div>';
+
+  let listHTML = '';
+  if(S.selDay && !items.length){
+    listHTML = '<div class="empty" style="padding:26px 10px"><b>当日没有赛事</b>试试切换相邻日期</div>';
+  } else {
+    if(S.selDay) listHTML += '<div class="sec">' + dot(S.selDay) + '<span class="cnt">' + items.length + ' 场</span></div>';
+    else listHTML += '<div class="sec">本月赛程<span class="cnt">点击日期筛选</span></div>';
+    listHTML += items.map(compCard).join('');
+  }
+
+  return '<div class="cal">' + head + '<div class="calgrid">' + wd + cells + '</div>' + legend + '</div>' + listHTML;
+}
+
+const TODAY_ISO = iso(today);
+
+function detailComp(id){
+  const c = COMPS.find(x => x.id === id); if(!c) return;
+  const st = statusOf(c), m = ST[st];
+  const html =
+    '<div class="dhero"><div class="krbig">' + c.level + ' · ' + c.type + '</div>' +
+      '<h2 style="font-size:21px;line-height:1.45">' + c.name + '</h2>' +
+      '<div class="meta"><span class="' + (st==='open'?'g':'') + '">' + m[0] + '</span><span>' + c.region + (c.city && c.city!==c.region?' · '+c.city:'') + '</span></div>' +
+    '</div>' +
+    '<div class="okcard" style="margin-top:12px">' +
+      '<div style="display:flex;gap:8px;padding:3px 0"><span style="color:#6b7686;width:52px;flex:0 0 52px">时间</span><span>' + fmtRange(c) + '</span></div>' +
+      '<div style="display:flex;gap:8px;padding:3px 0"><span style="color:#6b7686;width:52px;flex:0 0 52px">地点</span><span>' + c.venue + '</span></div>' +
+      (c.dl ? '<div style="display:flex;gap:8px;padding:3px 0"><span style="color:#6b7686;width:52px;flex:0 0 52px">报名截止</span><span>' + dot(c.dl) + '</span></div>' : '') +
+      '<div style="display:flex;gap:8px;padding:3px 0"><span style="color:#6b7686;width:52px;flex:0 0 52px">主办</span><span>' + c.org + '</span></div>' +
+    '</div>' +
+    '<div class="blk"><h3>赛事说明</h3><div class="pt"><i>·</i><div>' + c.note + '</div></div></div>' +
+    '<div class="blk"><h3>标签</h3><div style="display:flex;gap:7px;flex-wrap:wrap">' +
+      c.tags.map(t => '<span class="tagx">' + t + '</span>').join('') + '</div></div>' +
+    '<div class="btnrow"><a class="btn pri" href="' + c.url + '" target="_blank" rel="noopener">' + (st==='open'?'前往报名 / 看规程':'查看官方信息') + '</a>' +
+      '<button class="btn" data-act="follow" data-r="' + c.region + '">' + (isFollowed(c.region)?'★ 已关注 '+c.region:'☆ 关注 '+c.region) + '</button></div>' +
+    '<div class="note">报名与参赛资格以官方规程、补充通知为准。中跆协赛事通常需通过省级协会或注册团体会员统一报名，个人报名多数不接受。</div>' +
+    '<div style="height:20px"></div>';
+  openDetail(html, c.name, c.level + ' · ' + c.region);
+}
+
+/* ============ 国技院 ============ */
+function viewKkw(){
+  const hero =
+    '<div class="hero" style="background:radial-gradient(120% 110% at 0% 0%,rgba(217,178,106,.22),transparent 58%),radial-gradient(110% 120% at 100% 105%,rgba(232,69,90,.16),transparent 60%),linear-gradient(160deg,#1d1b17,#0f1218)">' +
+      '<div class="wm">國技院</div>' +
+      '<div class="kicker">KUKKIWON · WORLD TAEKWONDO HEADQUARTERS</div>' +
+      '<h2>世界跆拳道本部</h2>' +
+      '<p>国技院主办与认证的赛事、段位审查与教练教育。汉马当是其中规模最大的全球性节日赛事。</p>' +
+      '<div class="stats"><div><b>4,261</b><span>2026 汉马当人数</span></div><div><b>61</b><span>参赛国家 / 地区</span></div><div><b>170</b><span>竞赛级别</span></div></div>' +
+    '</div>';
+
+  const cards = KKW.map(k => {
+    const st = k.tbd ? 'tbd' : statusOf(k);
+    const m = ST[st];
+    const statRow = (k.stats||[]).map(s => '<div style="flex:1;text-align:center"><b style="display:block;font-size:14px;color:#e0be7c">' + s[0] + '</b><span style="font-size:9px;color:#78838f">' + s[1] + '</span></div>').join('');
+    return '<div class="ccard" data-act="kkw" data-id="' + k.id + '">' +
+      '<div class="top"><span class="st ' + m[1] + '">' + m[0] + '</span><span class="tagx">' + k.kind + '</span><span class="tagx">' + k.city + '</span></div>' +
+      '<h3>' + k.name + '</h3>' +
+      '<div style="font-size:10px;color:#6b7686;letter-spacing:.6px;margin:-4px 0 8px">' + k.kr + '</div>' +
+      '<div class="rows"><span><i>◷</i>' + fmtRange(k) + '</span><span><i>◎</i>' + k.venue + '</span></div>' +
+      (statRow ? '<div style="display:flex;margin-top:11px;padding-top:10px;border-top:1px solid #222932">' + statRow + '</div>' : '') +
+    '</div>';
+  }).join('');
+
+  const links = '<div class="blk"><h3>官方入口</h3>' +
+    '<div style="display:flex;flex-direction:column;gap:8px">' +
+      '<a class="btn" style="text-align:left;display:flex;justify-content:space-between" href="' + LINKS.kkw + '" target="_blank" rel="noopener">国技院官网 kukkiwon.or.kr <span style="color:#6b7686">↗</span></a>' +
+      '<a class="btn" style="text-align:left;display:flex;justify-content:space-between" href="' + LINKS.han + '" target="_blank" rel="noopener">汉马当官网 hanmadang.kukkiwon.or.kr <span style="color:#6b7686">↗</span></a>' +
+      '<a class="btn" style="text-align:left;display:flex;justify-content:space-between" href="' + LINKS.wt + '" target="_blank" rel="noopener">世界跆拳道联盟 worldtaekwondo.org <span style="color:#6b7686">↗</span></a>' +
+    '</div></div>';
+
+  view.innerHTML = hero + '<div class="sec">赛事与项目<span class="cnt">' + KKW.length + ' 项</span></div>' + cards + links +
+    '<div class="note">国技院赛事信息译自国技院英文官网（kukkiwon.or.kr）新闻与公告，汉马当统计为 2026 年赛事数据。汉马当每年 8 月初在首尔国技院举行，持国技院品 / 段证书者均可报名。</div>';
+}
+
+function detailKkw(id){
+  const k = KKW.find(x => x.id === id); if(!k) return;
+  const st = k.tbd ? 'tbd' : statusOf(k), m = ST[st];
+  const html =
+    '<div class="dhero" style="background:radial-gradient(110% 100% at 100% 0%,rgba(217,178,106,.2),transparent 60%),linear-gradient(160deg,#1d1b17,#0f1218)">' +
+      '<div class="krbig">' + k.kr + '</div>' +
+      '<h2 style="font-size:21px;line-height:1.45">' + k.name + '</h2>' +
+      '<div class="meta"><span class="' + (st==='open'?'g':'') + '">' + m[0] + '</span><span>' + k.kind + '</span><span>' + k.city + '</span></div>' +
+    '</div>' +
+    '<div class="okcard" style="margin-top:12px">' +
+      '<div style="display:flex;gap:8px;padding:3px 0"><span style="color:#6b7686;width:52px;flex:0 0 52px">时间</span><span>' + fmtRange(k) + '</span></div>' +
+      '<div style="display:flex;gap:8px;padding:3px 0"><span style="color:#6b7686;width:52px;flex:0 0 52px">地点</span><span>' + k.venue + '</span></div>' +
+    '</div>' +
+    ((k.stats||[]).length ? '<div class="blk"><h3>关键数据</h3><div style="display:flex;gap:8px">' +
+      k.stats.map(s => '<div style="flex:1;background:#141a21;border:1px solid #232a34;border-radius:12px;padding:12px 8px;text-align:center"><b style="display:block;font-size:17px;color:#e0be7c">' + s[0] + '</b><span style="font-size:9.5px;color:#78838f">' + s[1] + '</span></div>').join('') +
+      '</div></div>' : '') +
+    '<div class="blk"><h3>说明</h3><div class="pt"><i>·</i><div>' + k.note + '</div></div></div>' +
+    '<div class="btnrow"><a class="btn pri" href="' + k.url + '" target="_blank" rel="noopener">国技院官方页面</a>' +
+      '<a class="btn" href="' + LINKS.han + '" target="_blank" rel="noopener">汉马当官网</a></div>' +
+    '<div style="height:20px"></div>';
+  openDetail(html, k.name, k.kr);
+}
+
+/* ============ 教练与裁判 ============ */
+const CERT_ST = { open:['报名中','open'], live:['进行中','live'], soon:['即将开班','soon'], done:['已结束','done'], tbd:['待公布','tbd'] };
+
+function statusCert(c){
+  if(c.tbd) return 'tbd';
+  if(c.done) return 'done';
+  const s = c.s ? pd(c.s) : null, e = c.e ? pd(c.e) : null, dl = c.dl ? pd(c.dl) : null;
+  if(e && today > e) return 'done';
+  if(dl && today > dl) return (e && today <= e) ? 'live' : 'done';
+  if(s && today >= s && (!e || today <= e)) return 'live';
+  if(c.regOpen) return (s && today < s) ? 'open' : 'live';
+  if(dl) return 'open';
+  if(s) return 'soon';
+  return 'tbd';
+}
+
+function certCard(c){
+  const st = statusCert(c), m = CERT_ST[st];
+  return '<div class="ccard" data-act="cert" data-id="' + c.id + '">' +
+    '<div class="top"><span class="st ' + m[1] + '">' + m[0] + '</span>' +
+      '<span class="tagx">' + c.type + '</span><span class="tagx">' + c.region + (c.city && c.city!==c.region ? ' · ' + c.city : '') + '</span></div>' +
+    '<h3>' + c.name + '</h3>' +
+    '<div class="rows">' +
+      '<span><i>◷</i>' + (c.s ? fmtRange(c) : '时间以通知为准') + '</span>' +
+      '<span><i>◎</i>' + c.venue + '</span>' +
+      (c.dl ? '<span><i>✎</i>报名截止 ' + dot(c.dl) + '</span>' : '') +
+      '<span><i>¥</i>' + c.fee + '</span>' +
+    '</div></div>';
+}
+
+function viewCoach(){
+  const openCount = CERTS.filter(c => statusCert(c) === 'open').length;
+  const hero =
+    '<div class="hero" style="background:radial-gradient(120% 110% at 0% 0%,rgba(61,139,212,.26),transparent 58%),radial-gradient(110% 120% at 100% 105%,rgba(232,69,90,.2),transparent 60%),linear-gradient(160deg,#1a2029,#0f1218)">' +
+      '<div class="wm">師範</div>' +
+      '<div class="kicker">COACH &amp; REFEREE</div>' +
+      '<h2>场上场下，都要持证</h2>' +
+      '<p>教练员执教资格、裁判员等级晋升、晋级考试官认证，以及各赛事的技术官员选调——按省市、按状态查。</p>' +
+      '<div class="stats"><div><b>' + openCount + '</b><span>正在报名</span></div><div><b>3 级</b><span>裁判员等级</span></div><div><b>3 档</b><span>选调体系</span></div></div>' +
+    '</div>';
+
+  const seg = '<div class="seg">' +
+    '<button data-act="coachview" data-v="cert" class="' + (S.coachView==='cert'?'on':'') + '">认证培训</button>' +
+    '<button data-act="coachview" data-v="judge" class="' + (S.coachView==='judge'?'on':'') + '">裁判选调</button></div>';
+
+  if(S.coachView === 'judge'){
+    const explain =
+      '<div class="blk" style="margin-top:4px"><h3>技术官员怎么被选调</h3>' +
+        '<div class="okcard" style="line-height:1.85">' +
+          '<div style="margin-bottom:9px"><b>① 中跆协选调</b><br>全国 A / B 类赛事的技术代表、裁判长、仲裁与裁判员，按年度注册、等级与执裁记录从裁判员库直接选调，赛前 2–4 周发通知。</div>' +
+          '<div style="margin-bottom:9px"><b>② 省级选派</b><br>省运会、省锦标赛由省体育局 / 省协会从候选人库选派，多要求国家一级以上，需单位推荐、回避审查与网上公示。</div>' +
+          '<div><b>③ 承办单位选调</b><br>每站辅助裁判 8–15 名，二级以上即可，直接向赛区组委会报名。</div>' +
+        '</div></div>';
+    const cards = JUDGES.map(j =>
+      '<div class="ccard" data-act="judge" data-id="' + j.id + '">' +
+        '<div class="top"><span class="st done">已截止</span><span class="tagx">' + j.region + '</span><span class="tagx">' + j.city + '</span></div>' +
+        '<h3>' + j.name + '</h3>' +
+        '<div class="rows"><span><i>◷</i>' + j.when + '</span><span><i style="width:auto;font-size:9.5px;color:#5e6a7a">名额</i>' + j.quota + '</span><span><i style="width:auto;font-size:9.5px;color:#5e6a7a">主办</i>' + j.org + '</span></div>' +
+      '</div>').join('');
+    view.innerHTML = syncLine() + seg + explain + '<div class="sec">选调通知与选派动态<span class="cnt">' + JUDGES.length + ' 条</span></div>' + cards +
+      '<div class="note">以上为 2026 赛季已发布的选调通知（按发布时间倒序），用于了解名额规模、待遇与选派规则。全国赛历通常在次年 2 月公布，选调通知在赛前 2–4 周陆续发布，可在中跆协官网“竞赛”栏目跟踪。</div>';
+    return;
+  }
+
+  const chips = '<div class="chips">' + ['全部','教练员','裁判员','综合'].map(t =>
+    '<span class="chip ' + (S.certType===t?'on':'') + '" data-act="certtype" data-v="' + t + '">' + t + '</span>').join('') + '</div>';
+
+  const counts = { '全部':0, '报名中':0, '已结束':0, '★关注地区':0 };
+  CERTS.forEach(c => {
+    counts['全部']++;
+    if(statusCert(c)==='open') counts['报名中']++;
+    if(statusCert(c)==='done') counts['已结束']++;
+    if(isFollowed(c.region)) counts['★关注地区']++;
+  });
+  const pills = '<div class="pills">' + ['全部','报名中','已结束','★关注地区'].map(k =>
+    '<span class="pill ' + (S.certStatus===k?'on':'') + '" data-act="certstatus" data-v="' + k + '">' + k + ' ' + counts[k] + '</span>').join('') + '</div>';
+
+  const list = CERTS.filter(c => {
+    if(S.certType !== '全部' && c.type !== S.certType) return false;
+    if(S.certStatus === '报名中' && statusCert(c) !== 'open') return false;
+    if(S.certStatus === '已结束' && statusCert(c) !== 'done') return false;
+    if(S.certStatus === '★关注地区' && !isFollowed(c.region)) return false;
+    return true;
+  }).sort((a,b) => {
+    const o = { open:0, live:1, soon:1, tbd:3, done:4 };
+    const sa = statusCert(a), sb = statusCert(b);
+    if(o[sa] !== o[sb]) return o[sa] - o[sb];
+    if(sa === 'done') return (b.s||b.dl||'').localeCompare(a.s||a.dl||'');
+    return (a.s||'9999').localeCompare(b.s||'9999');
+  });
+
+  let body = '';
+  if(!list.length){
+    body = '<div class="empty"><b>没有符合条件的培训班</b>换个类型或状态看看</div>';
+  } else {
+    let last = '';
+    list.forEach(c => {
+      const st = statusCert(c);
+      if(st !== last){ body += '<div class="sec">' + CERT_ST[st][0] + '<span class="cnt">' + list.filter(x=>statusCert(x)===st).length + ' 个</span></div>'; last = st; }
+      body += certCard(c);
+    });
+  }
+
+  const refPath = ['三级','二级','一级','国家级','国际级'].map((x,i,a) =>
+    '<span class="tagx" style="' + (i>1?'color:#d9b26a;border-color:rgba(217,178,106,.35)':'') + '">' + x + '</span>' + (i<a.length-1 ? '<span style="color:#4a5462">›</span>' : '')).join('');
+  const coachPath = ['初级','中级','高级'].map((x,i,a) =>
+    '<span class="tagx">' + x + '</span>' + (i<a.length-1 ? '<span style="color:#4a5462">›</span>' : '')).join('');
+  const path =
+    '<div class="blk"><h3>等级怎么往上走</h3><div class="okcard" style="line-height:1.8">' +
+      '<div style="color:#8b96a5;font-size:10px;letter-spacing:1.2px;margin-bottom:6px">裁判员</div>' +
+      '<div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:12px">' + refPath + '</div>' +
+      '<div style="color:#8b96a5;font-size:10px;letter-spacing:1.2px;margin-bottom:6px">教练员</div>' +
+      '<div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:10px">' + coachPath + '</div>' +
+      '<div style="color:#6b7686;font-size:10.5px">通用门槛：中跆协个人会员 + 对应段位（大众二级需一段、一级需二段）+ 上一级满年限 + 执裁 / 执教场次。国家级与国际级另需英语、体能及协会推荐。</div>' +
+    '</div></div>';
+
+  view.innerHTML = hero + syncLine() + seg + chips + pills + body + path +
+    '<div class="note">整理自中国跆拳道协会官网、各省市协会公众号与中国学生体育联合会通告，更新于 2026.12.01。培训班以“主办单位 + 承办省市协会”为主，报名前请确认：① 是否需中跆协个人会员；② 段位是否达标；③ 是否需要省级单位推荐。标注“待公布”为年度常态化考试，尚未发布通知。</div>';
+}
+
+function detailCert(id){
+  const c = CERTS.find(x => x.id === id); if(!c) return;
+  const st = statusCert(c), m = CERT_ST[st];
+  const html =
+    '<div class="dhero" style="background:radial-gradient(110% 100% at 100% 0%,rgba(61,139,212,.2),transparent 60%),linear-gradient(160deg,#1a2029,#0f1218)">' +
+      '<div class="krbig">' + c.type + ' · ' + c.grade + '</div>' +
+      '<h2 style="font-size:20px;line-height:1.5">' + c.name + '</h2>' +
+      '<div class="meta"><span class="' + (st==='open'?'g':'') + '">' + m[0] + '</span><span>' + c.region + (c.city && c.city!==c.region ? ' · ' + c.city : '') + '</span></div>' +
+    '</div>' +
+    '<div class="okcard" style="margin-top:12px">' +
+      '<div style="display:flex;gap:8px;padding:3px 0"><span style="color:#6b7686;width:52px;flex:0 0 52px">时间</span><span>' + (c.s ? fmtRange(c) : '以通知 / 录取通知为准') + '</span></div>' +
+      '<div style="display:flex;gap:8px;padding:3px 0"><span style="color:#6b7686;width:52px;flex:0 0 52px">地点</span><span>' + c.venue + '</span></div>' +
+      (c.dl ? '<div style="display:flex;gap:8px;padding:3px 0"><span style="color:#6b7686;width:52px;flex:0 0 52px">报名截止</span><span>' + dot(c.dl) + '</span></div>' : '') +
+      '<div style="display:flex;gap:8px;padding:3px 0"><span style="color:#6b7686;width:52px;flex:0 0 52px">主办</span><span>' + c.host + '</span></div>' +
+      '<div style="display:flex;gap:8px;padding:3px 0"><span style="color:#6b7686;width:52px;flex:0 0 52px">费用</span><span>' + c.fee + '</span></div>' +
+    '</div>' +
+    '<div class="blk"><h3>报考条件</h3>' + c.quals.map(q => '<div class="tick"><em></em><div>' + q + '</div></div>').join('') + '</div>' +
+    '<div class="blk"><h3>考核办法</h3>' + c.exam.map(x => '<div class="tick"><em></em><div>' + x + '</div></div>').join('') + '</div>' +
+    '<div class="blk"><h3>怎么报名</h3><div class="okcard">' + c.how + '</div></div>' +
+    '<div class="btnrow"><a class="btn pri" href="' + c.url + '" target="_blank" rel="noopener">查看官方通知</a>' +
+      '<button class="btn" data-act="follow" data-r="' + c.region + '">' + (isFollowed(c.region)?'★ 已关注 '+c.region:'☆ 关注 '+c.region) + '</button></div>' +
+    '<div class="note">证书由主办单位颁发（中跆协 / 中国学生体育联合会 / 地方协会），跨省使用前请确认属地认可范围。警惕“免考包过”类代办，官方证书均可查证。</div>' +
+    '<div style="height:20px"></div>';
+  openDetail(html, c.type + '认证', c.grade + ' · ' + c.region);
+}
+
+function detailJudge(id){
+  const j = JUDGES.find(x => x.id === id); if(!j) return;
+  const html =
+    '<div class="dhero" style="background:radial-gradient(110% 100% at 100% 0%,rgba(232,69,90,.18),transparent 60%),linear-gradient(160deg,#1d1a1c,#0f1218)">' +
+      '<div class="krbig">技术官员选调 · ' + j.region + '</div>' +
+      '<h2 style="font-size:20px;line-height:1.5">' + j.name + '</h2>' +
+      '<div class="meta"><span class="g">2026 赛季</span><span>' + j.city + '</span></div>' +
+    '</div>' +
+    '<div class="okcard" style="margin-top:12px">' +
+      '<div style="display:flex;gap:8px;padding:3px 0"><span style="color:#6b7686;width:52px;flex:0 0 52px">赛事时间</span><span>' + j.when + '</span></div>' +
+      '<div style="display:flex;gap:8px;padding:3px 0"><span style="color:#6b7686;width:52px;flex:0 0 52px">选调名额</span><span>' + j.quota + '</span></div>' +
+      '<div style="display:flex;gap:8px;padding:3px 0"><span style="color:#6b7686;width:52px;flex:0 0 52px">组织方</span><span>' + j.org + '</span></div>' +
+      '<div style="display:flex;gap:8px;padding:3px 0"><span style="color:#6b7686;width:52px;flex:0 0 52px">通知日期</span><span>' + dot(j.date) + '</span></div>' +
+    '</div>' +
+    '<div class="blk"><h3>待遇与保障</h3><div class="pt"><i>·</i><div>' + j.perks + '</div></div></div>' +
+    '<div class="blk"><h3>着装与报到</h3><div class="pt"><i>·</i><div>' + j.dress + '</div></div></div>' +
+    '<div class="blk"><h3>选派办法</h3><div class="okcard">' + j.how + '</div></div>' +
+    '<div class="btnrow"><a class="btn pri" href="' + j.url + '" target="_blank" rel="noopener">查看选调通知</a></div>' +
+    '<div class="note">选调通知一般在赛前 2–4 周发布，需先完成年度注册与规则培训；被选调后无故缺席会影响后续选派。</div>' +
+    '<div style="height:20px"></div>';
+  openDetail(html, '裁判选调', j.region + ' · ' + dot(j.date));
+}
+
+/* ============ 新闻 ============ */
+const CATS = ['全部','国际','世跆联','中跆协','国技院'];
+const SRC_CLASS = { '世跆联':'wt','WT':'wt','中跆协':'cta','国技院':'kkw','国际':'intl','江苏体育局':'cta','体育总局':'intl','MASTKD':'intl' };
+
+function newsCard(n, feat){
+  if(feat){
+    return '<div class="nfeat" data-act="news" data-id="' + n.id + '">' +
+      '<div class="cat">' + n.cat + ' · 头条</div><h3>' + n.title + '</h3><p>' + n.sum + '</p>' +
+      '<div class="foot"><span>' + n.src + '</span><span>' + dot(n.date) + '</span></div></div>';
+  }
+  return '<div class="ncard" data-act="news" data-id="' + n.id + '">' +
+    '<div class="l1"><span class="src ' + (SRC_CLASS[n.src]||'intl') + '">' + n.src + '</span><span class="tagx">' + n.cat + '</span><span class="d">' + dot(n.date) + '</span></div>' +
+    '<h4>' + n.title + '</h4><p>' + n.sum + '</p></div>';
+}
+
+function viewNews(){
+  const chips = '<div class="chips">' + CATS.map(c =>
+    '<span class="chip ' + (S.cat===c?'on':'') + '" data-act="cat" data-v="' + c + '">' + c + '</span>').join('') + '</div>';
+  const list = NEWS.filter(n => S.cat==='全部' || n.cat===S.cat).sort((a,b) => b.date.localeCompare(a.date));
+  const feat = list[0], rest = list.slice(1);
+  const body = list.length
+    ? (feat ? newsCard(feat, true) + rest.map(n => newsCard(n, false)).join('') : '')
+    : '<div class="empty"><b>该分类暂无内容</b>换个分类看看</div>';
+  view.innerHTML = syncLine() + chips + body +
+    '<div class="blk"><h3>数据来源</h3><div class="okcard" style="line-height:2">' +
+      '<a href="' + LINKS.wt + '" target="_blank" rel="noopener" style="color:#8bb6dd;text-decoration:none">世界跆拳道联盟（World Taekwondo）</a><br>' +
+      '<a href="' + LINKS.kkw + '" target="_blank" rel="noopener" style="color:#8bb6dd;text-decoration:none">国技院（Kukkiwon）</a><br>' +
+      '<a href="' + LINKS.cta + '" target="_blank" rel="noopener" style="color:#8bb6dd;text-decoration:none">中国跆拳道协会</a><br>' +
+      '<span style="color:#6b7686;font-size:11px">新闻摘要为中文编译，版权归原媒体所有；点击卡片查看原文。</span>' +
+    '</div></div>' +
+    '<div class="note">新闻摘要为中文编译，版权归原媒体所有。每日任务抓取四源标题与链接，摘要由机器翻译后人工不介入，措辞以原文为准。</div>';
+}
+
+function detailNews(id){
+  const n = NEWS.find(x => x.id === id); if(!n) return;
+  const html =
+    '<div style="font-size:9.5px;letter-spacing:1.6px;color:#ff8b98;font-weight:700">' + n.cat + ' · ' + n.src + '</div>' +
+    '<h2 style="font-size:20px;line-height:1.6;margin:10px 0 12px;letter-spacing:.2px">' + n.title + '</h2>' +
+    '<div style="font-size:10.5px;color:#6b7686;letter-spacing:.5px;padding-bottom:14px;border-bottom:1px solid #1e242c">' + dot(n.date) + ' · 编译摘要</div>' +
+    '<div style="font-size:13.5px;line-height:2;color:#c3ccd7;margin-top:16px">' + n.sum + '</div>' +
+    '<div style="font-size:11.5px;line-height:1.9;color:#7c8797;margin-top:16px">以上为要点编译，完整内容、图片与成绩表请见原文。</div>' +
+    '<div class="btnrow"><a class="btn pri" href="' + n.url + '" target="_blank" rel="noopener">阅读原文</a></div>' +
+    '<div style="height:20px"></div>';
+  openDetail(html, '新闻', n.src + ' · ' + dot(n.date));
+}
+
+/* ============ 详情层 / 弹层 ============ */
+function openDetail(html, title, sub){
+  dhead.innerHTML = '<div class="bk" data-act="closeDetail"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></div>' +
+    '<div class="tt">' + title + '<small>' + (sub||'') + '</small></div>';
+  dbody.innerHTML = html;
+  dbody.scrollTop = 0;
+  detail.classList.add('open');
+}
+function closeDetail(){ detail.classList.remove('open'); }
+
+function openVideo(name, kr){
+  const q1 = encodeURIComponent('국기원 ' + kr + ' 품새');
+  const q2 = encodeURIComponent('Kukkiwon ' + kr + ' poomsae');
+  sheet.innerHTML = '<div class="hnd"></div>' +
+    '<h4>' + name + ' · 官方示范</h4>' +
+    '<p>国技院官方频道已发布全部公认品势的高清示范。App 不内嵌、不缓存视频，点击跳转官方频道观看，避免盗链与失效。</p>' +
+    '<a class="sbtn" href="' + LINKS.kkwYt + '" target="_blank" rel="noopener" style="border-color:rgba(232,69,90,.45);background:rgba(232,69,90,.08)"><svg viewBox="0 0 24 24"><rect x="2.5" y="6" width="19" height="12" rx="3.2"/><path d="M10.5 9.6l4.6 2.4-4.6 2.4z"/></svg>国技院官方频道<span>kukkiwonpr</span></a>' +
+    '<a class="sbtn" href="https://www.youtube.com/results?search_query=' + q1 + '" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.2 15.2 21 21"/></svg>韩文检索 · ' + kr + '<span>국기원</span></a>' +
+    '<a class="sbtn" href="https://www.youtube.com/results?search_query=' + q2 + '" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.2 15.2 21 21"/></svg>英文检索 · ' + name + '<span>Kukkiwon</span></a>' +
+    '<a class="sbtn" href="' + LINKS.kkw + '" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.6 3 14.4 0 18"/></svg>国技院官网<span>kukkiwon.or.kr</span></a>';
+  bd.classList.add('on'); sheet.classList.add('on');
+}
+function closeSheet(){ bd.classList.remove('on'); sheet.classList.remove('on'); }
+
+/* ============ 数据同步：内置快照 → 本地缓存 → 云端 data.json ============ */
+const DATA = { updatedAt:null, builtAt:null, source:'内置快照', counts:{}, health:[], stale:false };
+
+function applyData(d){
+  if(Array.isArray(d.COMPS) && d.COMPS.length) COMPS = d.COMPS;
+  if(Array.isArray(d.NEWS) && d.NEWS.length) NEWS = d.NEWS;
+  if(Array.isArray(d.CERTS) && d.CERTS.length) CERTS = d.CERTS;
+  if(Array.isArray(d.JUDGES) && d.JUDGES.length) JUDGES = d.JUDGES;
+  if(Array.isArray(d.RULE_TL) && d.RULE_TL.length) RULE_TL = d.RULE_TL;
+  const m = d.meta || {};
+  DATA.updatedAt = m.updatedAt || null;
+  DATA.builtAt = m.builtAt || null;
+  DATA.counts = m.counts || { COMPS:COMPS.length, NEWS:NEWS.length, CERTS:CERTS.length, JUDGES:JUDGES.length };
+  DATA.health = m.health || [];
+  DATA.stale = !!m.stale;
+}
+
+function fmtWhen(iso){
+  if(!iso) return '—';
+  const d = new Date(iso);
+  if(isNaN(d)) return iso;
+  const p = n => (n<10?'0':'')+n;
+  return (d.getMonth()+1) + '/' + d.getDate() + ' ' + p(d.getHours()) + ':' + p(d.getMinutes());
+}
+
+async function pullRemote(manual){
+  if(location.protocol === 'file:'){
+    if(manual) openSync('本地打开方式拿不到云端数据。把 index.html 与 data.json 放到同一目录，用 http 方式打开（或直接部署）即可自动更新。');
+    return false;
+  }
+  try{
+    const r = await fetch('./data.json?_=' + Date.now(), { cache:'no-store' });
+    if(!r.ok) throw new Error('HTTP ' + r.status);
+    const d = await r.json();
+    const prev = DATA.updatedAt;
+    applyData(d);
+    DATA.source = '云端';
+    try{ localStorage.setItem('tkd.data', JSON.stringify(d)); }catch(e){}
+    const changed = prev !== DATA.updatedAt;
+    const atTop = view.scrollTop < 90;
+    if(manual || (changed && atTop)){ render(); }
+    if(manual) openSync(null, '已拉取最新数据 · ' + fmtWhen(DATA.updatedAt));
+    return true;
+  }catch(e){
+    if(manual) openSync('云端 data.json 读取失败（' + e.message + '）。当前显示的是' + (DATA.source==='缓存'?'上次缓存':'内置快照') + '，内容仍可正常浏览。');
+    return false;
+  }
+}
+
+function openSync(msg, ok){
+  const rows = [
+    ['数据版本', fmtWhen(DATA.updatedAt)],
+    ['来源', DATA.source],
+    ['赛事', (DATA.counts.COMPS || COMPS.length) + ' 条'],
+    ['新闻', (DATA.counts.NEWS || NEWS.length) + ' 条'],
+    ['培训', (DATA.counts.CERTS || CERTS.length) + ' 条'],
+    ['选调', (DATA.counts.JUDGES || JUDGES.length) + ' 条'],
+    ['规则节点', (DATA.counts.RULE_TL || RULE_TL.length) + ' 个']
+  ];
+  const bad = DATA.health.filter(h => h.status !== 'ok');
+  const hb = bad.length
+    ? '<div class="okcard" style="border-color:rgba(232,69,90,.35);background:rgba(232,69,90,.06);margin-top:10px"><b>部分数据源未能确认</b><br>' + bad.map(h => h.source + '：' + h.msg).join('<br>') + '<br>相关条目保留上次结果，未被清空。</div>'
+    : (DATA.health.length ? '<div class="okcard" style="margin-top:10px;color:#7d8a9a">' + DATA.health.length + ' 个数据源本次均正常。</div>' : '');
+
+  sheet.innerHTML = '<div class="hnd"></div>' +
+    '<h4>数据更新状态</h4>' +
+    '<p>赛历、培训、选调与新闻由每日定时任务抓取核对后写入 data.json，页面启动时自动拉取。</p>' +
+    '<div class="okcard" style="padding:2px 12px">' + rows.map(r =>
+      '<div style="display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid rgba(255,255,255,.05);font-size:12px"><span style="color:#7d8a9a">' + r[0] + '</span><span style="color:#dfe6ee">' + r[1] + '</span></div>').join('') + '</div>' +
+    hb +
+    (msg ? '<div class="okcard" style="margin-top:10px;line-height:1.7">' + msg + '</div>' : '') +
+    '<a class="sbtn" data-act="syncnow" style="border-color:rgba(232,69,90,.45);background:rgba(232,69,90,.08);margin-top:12px"><svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.4-5.7"/><path d="M20 4v4.6h-4.6"/></svg>立即检查更新<span>每日自动</span></a>' +
+    '<div style="height:14px"></div>';
+  bd.classList.add('on'); sheet.classList.add('on');
+}
+
+/* ============ 路由 ============ */
+function render(){
+  renderAppbar(); renderTabbar();
+  if(S.tab==='poomsae') viewPoomsae();
+  else if(S.tab==='comps') viewComps();
+  else if(S.tab==='kkw') viewKkw();
+  else if(S.tab==='coach') viewCoach();
+  else viewNews();
+}
+function go(k){
+  if(S.tab === k) { view.scrollTo({ top:0, behavior:'smooth' }); return; }
+  S.tab = k; view.scrollTop = 0; render();
+  const sub = (k==='comps' && S.compView==='cal') ? '/cal'
+    : (k==='coach' && S.coachView==='judge') ? '/judge'
+    : (k==='poomsae' && S.group==='标准') ? '/rules'
+    : (k==='poomsae' && S.group==='段位') ? '/dan' : '';
+  try{ history.replaceState(null, '', '#' + k + sub); }catch(e){}
+}
+
+document.addEventListener('click', e => {
+  const el = e.target.closest('[data-act]');
+  if(!el) return;
+  const act = el.dataset.act;
+
+  if(act === 'tab'){ go(el.dataset.k); return; }
+  if(act === 'sync'){ openSync(); return; }
+  if(act === 'syncnow'){ el.style.opacity='.55'; pullRemote(true).finally(()=>{ el.style.opacity='1'; }); return; }
+  if(act === 'closeDetail'){ closeDetail(); return; }
+  if(act === 'video'){ openVideo(el.dataset.nm, el.dataset.kr); return; }
+  if(act === 'poomsae'){ detailPoomsae(el.dataset.id); return; }
+  if(act === 'comp'){ detailComp(el.dataset.id); return; }
+  if(act === 'kkw'){ detailKkw(el.dataset.id); return; }
+  if(act === 'coachview'){ S.coachView = el.dataset.v; viewCoach(); return; }
+  if(act === 'certtype'){ S.certType = el.dataset.v; viewCoach(); return; }
+  if(act === 'certstatus'){ S.certStatus = el.dataset.v; viewCoach(); return; }
+  if(act === 'cert'){ detailCert(el.dataset.id); return; }
+  if(act === 'judge'){ detailJudge(el.dataset.id); return; }
+  if(act === 'news'){ detailNews(el.dataset.id); return; }
+
+  if(act === 'group'){ S.group = el.dataset.v; viewPoomsae();
+    const gs = S.group==='标准' ? '/rules' : (S.group==='段位' ? '/dan' : '');
+    try{ history.replaceState(null, '', '#poomsae' + gs); }catch(e){}
+    view.scrollTop = 0; return; }
+  if(act === 'ruleorg'){ S.ruleOrg = el.dataset.v; viewRules(); return; }
+  if(act === 'cview'){ S.compView = el.dataset.v; if(S.compView==='list') S.selDay = null; viewComps(); return; }
+  if(act === 'region'){
+    S.region = el.dataset.v; S.selDay = null; S.status = '全部'; viewComps(); return;
+  }
+  if(act === 'status'){ S.status = el.dataset.v; S.selDay = null; viewComps(); return; }
+  if(act === 'cat'){ S.cat = el.dataset.v; viewNews(); return; }
+  if(act === 'follow'){
+    const r = el.dataset.r;
+    const i = S.followed.indexOf(r);
+    if(i>-1) S.followed.splice(i,1); else S.followed.push(r);
+    savePrefs(); viewComps();
+    if(detail.classList.contains('open')){ closeDetail(); }
+    return;
+  }
+  if(act === 'star'){
+    e.stopPropagation();
+    const id = el.dataset.id, i = S.starred.indexOf(id);
+    if(i>-1) S.starred.splice(i,1); else S.starred.push(id);
+    savePrefs(); viewComps(); return;
+  }
+  if(act === 'cal'){
+    const d = new Date(S.calY, S.calM + Number(el.dataset.v), 1);
+    S.calY = d.getFullYear(); S.calM = d.getMonth(); S.selDay = null; viewComps(); return;
+  }
+  if(act === 'caltoday'){
+    S.calY = today.getFullYear(); S.calM = today.getMonth(); S.selDay = null; viewComps(); return;
+  }
+  if(act === 'day'){
+    const k = el.dataset.k;
+    S.selDay = (S.selDay === k) ? null : k;
+    viewComps();
+    return;
+  }
+});
+bd.addEventListener('click', closeSheet);
+
+/* 深链接：#comps / #comps/cal / #poomsae/dan / #p/t1 / #c/c3 / #k/h1 / #n/n1 */
+(function init(){
+  try{
+    const c = localStorage.getItem('tkd.data');
+    if(c){ applyData(JSON.parse(c)); DATA.source = '缓存'; }
+  }catch(e){}
+  const h = (location.hash || '').replace('#','');
+  const parts = h.split('/');
+  const map = { p:'poomsae', c:'comps', k:'kkw', n:'news', t:'coach', j:'coach' };
+  if(['poomsae','comps','kkw','coach','news'].indexOf(parts[0]) > -1) S.tab = parts[0];
+  if(map[parts[0]]) S.tab = map[parts[0]];
+  if(parts[0]==='comps' && parts[1]==='cal') S.compView = 'cal';
+  if(parts[0]==='coach' && parts[1]==='judge') S.coachView = 'judge';
+  if(parts[0]==='poomsae' && parts[1]==='dan') S.group = '段位';
+  if(parts[0]==='poomsae' && parts[1]==='rules') S.group = '标准';
+  render();
+  if(parts[0]==='p' && parts[1]) detailPoomsae(parts[1]);
+  if(parts[0]==='c' && parts[1]) detailComp(parts[1]);
+  if(parts[0]==='k' && parts[1]) detailKkw(parts[1]);
+  if(parts[0]==='n' && parts[1]) detailNews(parts[1]);
+  if(parts[0]==='t' && parts[1]) detailCert(parts[1]);
+  if(parts[0]==='j' && parts[1]) detailJudge(parts[1]);
+  setTimeout(() => pullRemote(false), 60);
+})();
+
+</script>
+</body>
+</html>
