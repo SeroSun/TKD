@@ -1,5 +1,11 @@
 <!DOCTYPE html>
-<!-- 跆拳道人 · 单文件版 · 数据截至 2026-12-01T07:55:55.917Z · 由 pipeline/build-standalone.mjs 生成 -->
+<!-- 跆拳道人 · 单文件版 · 数据截至 2026-12-01T09:45:10.245Z · 由 pipeline/build-standalone.mjs 生成 -->
+<!--
+  【源文件 · 不要上传、不要分发】
+  这是编辑用的模板，build 时会把 data.json 的数据内联进来。
+  要发布/发朋友的文件在：dist/index.html（或同内容的 taekwondoin.html）。
+  改完内容后运行：node pipeline/build-standalone.mjs
+-->
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
@@ -42,6 +48,8 @@ body::before{
 @media(max-width:560px){
   #phone{max-width:none;max-height:none;height:100dvh;border-radius:0;border:0;box-shadow:none}
 }
+
+
 
 /* ---------- app bar ---------- */
 .appbar{
@@ -233,6 +241,16 @@ main::-webkit-scrollbar{width:0;height:0}
 .vcard .play::after{content:"";border-left:15px solid #fff;border-top:9.5px solid transparent;border-bottom:9.5px solid transparent;margin-left:4px}
 .vcard .vl{position:absolute;left:13px;bottom:11px;font-size:10.5px;color:#d5dce5;letter-spacing:.3px}
 .vcard .vr{position:absolute;right:11px;top:11px;font-size:9px;padding:3px 7px;border-radius:5px;background:rgba(232,69,90,.92);font-weight:700;letter-spacing:.6px}
+.vcard .vr.bili{background:rgba(251,114,153,.92)}
+.vcard .vtime{position:absolute;right:11px;bottom:11px;font-size:9px;color:#c8d2de;background:rgba(0,0,0,.58);padding:2px 6px;border-radius:4px;letter-spacing:.3px}
+.vwrap{position:relative;margin-top:12px;border-radius:16px;overflow:hidden;aspect-ratio:16/9;border:1px solid #2a303b;background:#000}
+.vwrap iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.vmeta2{margin-top:9px;font-size:10.5px;color:#7d8a9a}
+.vbtns{display:flex;gap:8px;margin-top:9px}
+.vbtns a,.vbtns button{flex:1;text-align:center;padding:10px 6px;border-radius:10px;border:1px solid #2a303b;
+  background:rgba(255,255,255,.035);color:#c3ccd8;font-size:11px;text-decoration:none;font-family:inherit;cursor:pointer;line-height:1.3}
+.vbtns a:active,.vbtns button:active{background:rgba(255,255,255,.08)}
+.vsrc{margin-top:8px;font-size:10px;color:#5e6a7a}
 
 .okcard{border:1px solid #2b323d;border-radius:14px;background:#12161d;padding:12px 13px;margin-top:10px;font-size:11.5px;color:#9aa5b4;line-height:1.75}
 .okcard b{color:#e0be7c;font-weight:600}
@@ -322,6 +340,47 @@ main::-webkit-scrollbar{width:0;height:0}
 .syncline .go{color:#5e6a7a;font-size:10px;flex:none}
 .empty{text-align:center;padding:46px 20px;color:#5e6a7a;font-size:12px;line-height:2}
 .empty b{display:block;font-size:13px;color:#8b96a5;margin-bottom:4px;font-weight:500}
+/* ---------- 宽屏自适应 ---------- */
+@media(min-width:900px){
+  #phone{width:min(1240px,96vw);max-width:1240px;height:100dvh;max-height:none;
+    border-radius:22px;border:1px solid #1b212a;
+    box-shadow:0 30px 90px -46px rgba(0,0,0,.95), 0 0 0 1px rgba(255,255,255,.02)}
+  .appbar{padding:20px 30px 14px}
+  .appbar .t1{font-size:23px}
+  .appbar .t2{font-size:12px;margin-top:5px}
+  main{padding:0 30px 104px}
+  .hero{padding:26px 26px 22px;border-radius:24px;margin-top:2px}
+  .hero h2{font-size:30px;letter-spacing:1px}
+  .hero p{max-width:60%;font-size:12.5px;line-height:1.7}
+  .hero .wm{font-size:124px;right:6px;top:-38px;letter-spacing:-8px}
+  .hero .stats{margin-top:18px;gap:26px}
+  .hero .stats b{font-size:20px}
+  .grid2{grid-template-columns:repeat(4,1fr);gap:12px}
+  .chips{margin:0;padding:2px 0 8px;flex-wrap:wrap;overflow:visible}
+  .seg{max-width:520px}
+  .flow{display:grid;grid-template-columns:1fr 1fr;gap:11px;align-items:start}
+  .flow>*{margin-bottom:0!important}
+  .flow>.sec{grid-column:1/-1;margin:14px 2px 2px}
+  .flow>.nfeat,.flow>.empty{grid-column:1/-1}
+  .ncard{border:1px solid var(--line);border-radius:14px;padding:13px 14px;
+    background:linear-gradient(170deg,#151a21,#101318)}
+  .nfeat{padding:18px 20px;border-radius:18px}
+  .cal{max-width:560px;margin:0 auto}
+  .cal-list{display:grid;grid-template-columns:1fr 1fr;gap:11px;align-items:start;margin-top:4px}
+  .cal-list>*{margin-bottom:0!important}
+  .cal-list>.sec{grid-column:1/-1}
+  .cal-list>.empty{grid-column:1/-1}
+  .dhead{padding:16px calc((100% - 900px)/2) 12px}
+  .tabbar{left:50%;right:auto;transform:translateX(-50%);bottom:16px;
+    width:min(560px,calc(100% - 64px));height:64px;padding-bottom:0;
+    border-radius:16px;border:1px solid #232b36;
+    background:rgba(11,14,19,.985);box-shadow:0 20px 46px -18px rgba(0,0,0,.95)}
+  .dbody{padding:22px 26px 56px}
+  .dbody>*{max-width:900px;margin-left:auto;margin-right:auto}
+  .rulegrid{display:grid;grid-template-columns:1fr 1fr;gap:11px;align-items:start}
+  .btnrow{max-width:900px;margin-left:auto;margin-right:auto}
+  .vwrap,.vcard{max-width:720px;margin-left:auto;margin-right:auto}
+}
 </style>
 </head>
 <body>
@@ -339,7 +398,7 @@ main::-webkit-scrollbar{width:0;height:0}
   <div id="sheet"></div>
 </div>
 
-<script id="build-info" type="application/json">{"mode":"standalone","builtAt":"2026-12-01T07:55:55.917Z","counts":{"COMPS":13,"NEWS":8,"CERTS":15,"JUDGES":5,"RULE_TL":9}}</script>
+<script id="build-info" type="application/json">{"mode":"standalone","builtAt":"2026-12-01T09:45:10.245Z","counts":{"COMPS":27,"NEWS":8,"CERTS":15,"JUDGES":5,"RULE_TL":9}}</script>
 <script>
 /* ============ 数据层：可替换为接口返回 ============ */
 const BUILD = (function(){
@@ -361,6 +420,7 @@ const POOMSAE = [
     techs:['弓步下格挡（前、左、右三个方向）','弓步正拳中段攻击','前踢接正拳','内格挡','上段格挡'],
     tips:['转体时先转头与视线，再腰带身、脚落位，格挡与落步同一拍完成。','弓步前膝弯曲约 90°、后腿蹬直，两脚宽约一脚半，重心 6:4。','正拳拳心在发力瞬间才翻转，拳面走直线，肩不耸、肘不外张。','起势、收势必须回到原点；最后一声“嘿”与收势同步，收完即定住。'],
     errors:['先挥手再转体，动作与步法脱节','弓步两脚过窄，前膝超过脚尖','正拳耸肩，力点停在手臂上','收势位置前移或错开半步'],
+    vid:{ bv:'BV1gT4y1F7An', by:'国技院 · 详细教学', len:'16:10', alt:1, up:'一击千杀' },
     pen:{cta:['弓步过窄、前膝超脚尖 → −0.1/次，全章 6 次以上累计常超 −0.6','正拳耸肩、拳面不走直线 → −0.1/次；拳心翻转过早按大失误 −0.3','收势未回原点 → 大失误 −0.3，表现力同步下调'], kkw:['基本动作不成立（弓步宽度 / 拳心翻转）→ 正确性整档下调，不按次计','起势点与收势点分离 → 演武线错误，正确性重扣','最后一个动作与气合不同步 → 表现性「气魄」降档']},
     drill:'把一套拆成“转体—落步—格挡”三拍，同一速度重复 5 遍；先求每一步落点一致，再加速度。' },
 
@@ -369,6 +429,7 @@ const POOMSAE = [
     techs:['弓步下格挡','前踢接正拳','上段格挡','内格挡','弓步正拳'],
     tips:['前踢的支撑脚随踢腿方向转动约 45°，脚掌不抬起。','踢腿按“提膝—弹腿—收腿”三段走，膝盖最后伸直，不甩小腿。','上段格挡手腕距前额约一拳，肘角 90°，护住眉心斜上方。','落步与出拳同时发生，不是“先落地、再打拳”。'],
     errors:['用抬大腿代替弹踢，膝盖不伸直','上段格挡架在头顶正上方','落步偏前，回程走不回原位','前踢时身体后仰找平衡'],
+    vid:{ bv:'BV1sV411y7UH', by:'国技院 · 详细教学', len:'9:16', alt:2, up:'一击千杀' },
     pen:{cta:['抬大腿代替弹踢、膝不伸直 → −0.1/次，累计 3 次以上按大失误 −0.3','上段格挡架在头顶正上方（应距前额一拳）→ −0.1/次','落步与出拳不同步 → 表现力「速度与力量」下调，不单独计分'], kkw:['前踢未走完提膝—弹腿—收腿 → 技术不成立，正确性降档','全章格挡高度不一致 → 视为基本动作不统一，正确性降档','动作之间留死点、等拍 → 表现性「强弱缓急」低分']},
     drill:'单抽“前踢—收腿—落步—正拳”，连做 20 次，要求落步声与出拳声同一下。' },
 
@@ -377,6 +438,7 @@ const POOMSAE = [
     techs:['手刀中段格挡','手刀颈部外侧攻击','前踢接正拳','弓步下格挡','上段格挡'],
     tips:['手刀以小指侧为力点，手腕不可塌、四指并紧。','手刀格挡高度在胸口至颈部之间，前臂与地面约 30°。','手刀攻击走“肩到目标”的一条直线，不画弧。','手刀类动作起手慢、发力短，与前踢的“脆”形成对比。'],
     errors:['手刀手指张开、手腕下塌','手刀攻击变成“抡手臂”','前踢与手刀同一速度，整套没有层次','换步时身体上下起伏过大'],
+    vid:{ bv:'BV1CD4y197E6', by:'国技院 · 详细教学', len:'13:56', alt:3, up:'一击千杀' },
     pen:{cta:['手刀手指张开、手腕下塌 → −0.1/次，本章手刀密集，是最重失分区','手刀攻击抡手臂、走弧线 → 大失误 −0.3','前踢与手刀同速、无快慢之分 → 表现力「强弱缓急」失分'], kkw:['手刀力点不在小指侧 → 手型不成立，正确性降档','手刀高度在胸 / 颈之间漂移 → 正确性降档','换步上下起伏过大 → 表现性「重心与气」降档']},
     drill:'慢练手刀 10 次找力点，再快速做 10 次；体会“慢起—短爆—定住”的手感。' },
 
@@ -385,6 +447,7 @@ const POOMSAE = [
     techs:['手刀上段格挡','肘击（横肘 / 上肘）','侧踢','手刀攻击','背拳'],
     tips:['侧踢先提膝至胸口高度，再直线蹬出，脚刀（足刀）为力点。','肘击以腰带动，肘尖指向目标，另一手护住中线。','手刀上段格挡时前臂贴近耳侧，护住头部外侧。','爆发动作前必须有 1 拍“蓄”，否则只是快，不是有力。'],
     errors:['侧踢踢成“摆腿”，力点跑到脚背','肘击只动胳膊不动腰','背拳打完手臂停在半空没有收回','动作之间缺少“定”，整套像赶时间'],
+    vid:{ bv:'BV1X54y167Gb', by:'国技院 · 详细教学', len:'13:30', alt:4, up:'一击千杀' },
     pen:{cta:['侧踢踢成摆腿、力点落到脚背 → 大失误 −0.3','肘击只动胳膊不动腰 → −0.1/次，连续出现按 −0.3','背拳打完手臂停在半空 → −0.1/次'], kkw:['侧踢提膝高度不足、脚刀方向错 → 技术不成立，正确性降档','肘击力点偏移、无腰力 → 正确性降档','爆发动作前无「蓄」→ 表现性「速度与力量」降档']},
     drill:'侧踢扶墙单练 3 组 × 10 次，重点在提膝高度与脚刀方向，再进套路。' },
 
@@ -393,6 +456,7 @@ const POOMSAE = [
     techs:['锤拳（下砸）','肘击','侧踢','弓步下格挡接正拳','前踢'],
     tips:['锤拳以拳轮为力点，发力时肘先沉、拳再落。','锤拳落点在自己中线前方，不高过胸口。','侧踢与锤拳衔接时落步要稳，不能借落地的冲力砸拳。','整套节奏是“缓—沉—爆”，不要一路平推。'],
     errors:['锤拳用手臂抡，腰没有参与','锤拳落点偏高，变成“拍”','侧踢落地后重心还在前脚，下一动站不住','眼神停留在上一个动作的方向'],
+    vid:{ bv:'BV1kK411A7hg', by:'国技院 · 详细教学', len:'13:31', alt:5, up:'一击千杀' },
     pen:{cta:['锤拳抡臂、腰未参与 → −0.1/次','锤拳落点高过胸口（变成拍）→ −0.1/次','侧踢落地重心仍在前脚、站不住 → 失衡 −0.3'], kkw:['锤拳力点不在拳轮 → 正确性降档','落拳与踩地不同时 → 「力的一致」不成立，正确性降档','全章平推、无「缓—沉—爆」→ 表现性两项同时降档']},
     drill:'空击锤拳 15 次，要求每次落拳时脚掌同时踩实地面，感受“脚—腰—拳”一条线。' },
 
@@ -401,6 +465,7 @@ const POOMSAE = [
     techs:['手刀上段格挡','旋踢（横踢）','前踢','弓步下格挡','正拳'],
     tips:['旋踢以支撑脚前掌为轴转动 90° 以上，髋部先转、腿再出。','踢腿走横向弧线，脚背为力点，收腿与转体同步。','手刀上段格挡接旋踢最容易掉速度，要单独串。','这一章讲究“连绵”，动作之间不留死点。'],
     errors:['旋踢只转腿不转髋，踢得像侧踢','支撑脚全脚掌死钉在地上，膝盖被拧','踢完落地位置偏移，后面的方向全乱','手刀与踢击之间停顿过长'],
+    vid:{ bv:'BV1w54y1r7uZ', by:'国技院 · 详细教学', len:'13:55', alt:6, up:'一击千杀' },
     pen:{cta:['旋踢只转腿不转髋 → 大失误 −0.3','支撑脚全掌死钉、膝被拧 → −0.1/次，严重者按失衡 −0.3','落地位置偏移致后续方向错乱 → 越出比赛区另扣 −0.3'], kkw:['旋踢走成侧踢轨迹 → 技术替代，正确性重扣','落脚点偏移、演武线走形 → 正确性重扣','手刀接旋踢掉速 → 表现性「速度与力量」降档']},
     drill:'原地扶墙旋踢 3 组 × 12 次（左右各半），再嵌进套路里连做 5 遍。' },
 
@@ -409,6 +474,7 @@ const POOMSAE = [
     techs:['膝击','剪刀格挡','双拳同时攻击','侧踢','手刀格挡'],
     tips:['膝击时双手扣住对方颈部位置下压，膝与手同时发力。','剪刀格挡一手上、一手下，两臂交叉角度保持稳定。','双拳同时攻击走两条平行线，两拳同高、同速。','双手动作最怕“一只手先到”，练时要听声音是否同时。'],
     errors:['膝击只抬腿不收手','剪刀格挡两臂一高一低不对称','双拳一先一后，看着像两拍','侧踢后接双手动作，重心还在飘'],
+    vid:{ bv:'BV1f541157g4', by:'国技院 · 详细教学', len:'22:42', alt:7, up:'一击千杀' },
     pen:{cta:['双拳一先一后 → −0.1/次，本章四组双手动作最易累计','剪刀格挡两臂一高一低不对称 → −0.1/次','膝击只抬腿、双手不收 → −0.1/次'], kkw:['双手动作不能同时到位 → 「同时性」不成立，正确性降档','剪刀格挡上下不对称 → 正确性降档','侧踢后接双手动作重心浮动 → 表现性「重心」降档']},
     drill:'闭眼做双拳 / 剪刀格挡各 20 次，用本体感觉校准“同时”与“对称”。' },
 
@@ -417,6 +483,7 @@ const POOMSAE = [
     techs:['腾空 / 跳跃动作','双前踢','连续转身','手刀格挡','背拳'],
     tips:['跳跃前屈膝要深，起跳够高、落地才稳。','双前踢第一腿收回的瞬间起第二腿，中间不落地。','落地时前脚掌先着地、膝盖缓冲，再定格。','转身方向多，心里要有一张“方位图”，别跟着身体转。'],
     errors:['起跳高度不够，落地砸地','双前踢两腿之间停顿，变成两个动作','转身角度不足，收势回不到原点','为了跳得高而丢掉手部动作'],
+    vid:{ bv:'BV1ci4y177iV', by:'国技院 · 详细教学', len:'17:05', alt:8, up:'一击千杀' },
     pen:{cta:['双前踢两腿之间停顿，变成两个动作 → 大失误 −0.3','起跳高度不足、落地砸地 → −0.1/次；失衡 −0.3','转身角度不足，收势回不到原点 → −0.3'], kkw:['腾空动作未真正离地 / 落地不稳 → 技术不成立，正确性降档','收势偏离起点 → 演武线错误，重扣','为跳高丢掉手部动作 → 正确性与表现性双降']},
     drill:'先不跳，把落地后的定式站满 3 秒；能稳住，再加跳跃。' },
 
@@ -425,6 +492,7 @@ const POOMSAE = [
     techs:['手刀中段 / 上段格挡','鹤足步（학다리）','锤拳','辅助手刀','背拳','前踢'],
     tips:['手刀以小指侧发力，手腕平直，高度在颈 / 胸之间保持一致。','鹤足步重心落在后腿，前脚掌轻点地面，随时能起。','每段动作遵循“沉—爆—定”：起手慢、发力短、定住 1 拍。','整套要有明显起伏；收势回到原点，最后一声要有收束感。'],
     errors:['全程一个速度，没有起伏','手刀高度忽高忽低','鹤足步前脚承重，重心前倾','发力后身体继续前冲，定不住'],
+    vid:{ bv:'BV1Qt4y1Y7qS', by:'国技院 · 详细教学', len:'22:06', alt:9, up:'一击千杀' },
     pen:{cta:['手刀高度忽高忽低 → −0.1/次，本章手刀 8 次以上，累计最重','鹤足步前脚承重（应后腿承重）→ −0.1/次','发力后身体继续前冲、定不住 → 失衡 −0.3'], kkw:['鹤足步承重关系不成立 → 基本步法错误，正确性重扣','「沉—爆—定」无起伏、全程同速 → 表现性降档','手刀手腕塌、力点散 → 正确性降档']},
     drill:'把一套分成 4 段，用 60bpm 节拍器练：慢起、快发、定 1 秒。起伏做出来之后再提速。' },
 
@@ -433,6 +501,7 @@ const POOMSAE = [
     techs:['金刚格挡（山形格挡）','正拳','肘击','手刀'],
     tips:['金刚格挡双手一上一下，形成“山”形，两臂夹角全程不变。','发力点极短，做完立刻定住，定住的时间比动作本身更长。','呼吸沉到丹田，动作之间不抢拍，也不拖拍。','站姿要沉，脚像钉进地里，上身松而不垮。'],
     errors:['金刚格挡两臂松散、高度不统一','动作做完还在晃，定不住','整套过柔，缺少刚性','为了停顿而停顿，节奏变成一顿一顿'],
+    vid:{ bv:'BV1H5411L7ms', by:'国技院 · 详细教学', len:'19:39', alt:10, up:'一击千杀' },
     pen:{cta:['金刚格挡两臂夹角变化、高度不统一 → −0.1/次','动作做完仍在晃、定不住 → −0.1/次，连续出现按 −0.3','为停顿而停顿、节奏断裂 → 表现力「强弱缓急」失分'], kkw:['金刚格挡「山形」不成立 → 正确性整档下调','静定不足（定式短于动作）→ 表现性「气」降档','上身前倾、塌腰 → 正确性降档']},
     drill:'每个金刚格挡单独做 10 次，中间强制定 3 秒，练“停得住”。' },
 
@@ -441,6 +510,7 @@ const POOMSAE = [
     techs:['手刀格挡','背拳','前踢','弓步 / 鹤足步'],
     tips:['手刀接背拳一气呵成，靠转腰把两个动作连起来，中间不“断”。','转体幅度大，但肩要平、上身不歪。','动作舒展，像山脊线一样有高低起伏。','每个方向的定式都要站住，不要急着走下一步。'],
     errors:['手刀与背拳之间有明显停顿','转体时塌腰、歪肩','前踢高度不足，为了踢高而后仰','定式时后腿弯曲，站姿散'],
+    vid:{ bv:'BV1EV411y7yE', by:'国技院 · 详细教学', len:'14:59', alt:11, up:'一击千杀' },
     pen:{cta:['手刀接背拳中途断开 → 表现力失分；整动漏做 −0.3','转体塌腰、歪肩 → −0.1/次','前踢高度不足而后仰 → −0.1/次，失衡 −0.3'], kkw:['手刀—背拳连接不成立（断劲）→ 正确性降档','转体时肩线不平 → 正确性降档','定式后腿弯曲、站姿散 → 步法不成立，正确性降档']},
     drill:'把“手刀—背拳”作为一组，左右各 15 次，再放回套路里检验衔接。' },
 
@@ -449,6 +519,7 @@ const POOMSAE = [
     techs:['金刚格挡','手刀','肘击','正拳'],
     tips:['动作要“开”，手臂伸展到位，别提前收。','重心转换要沉，像把重量交给地面。','幅度大不等于慢，发力仍然短促。','视线领先于动作，眼睛先到，身体再到。'],
     errors:['动作幅度不够，整套显得小气','为了做大而失去重心','重心转换“飘”，脚下不实','每个动作同样力度，没有轻重'],
+    vid:{ bv:'BV1rv411k7Sq', by:'国技院 · 详细教学', len:'25:05', alt:12, up:'一击千杀' },
     pen:{cta:['动作幅度不足、手臂提前收 → −0.1/次，本章几乎每动都判','重心转换「飘」、脚下不实 → −0.1/次','每个动作同力度、无轻重 → 表现力「强弱缓急」失分'], kkw:['动作未「铺开」、伸展不到位 → 正确性降档','重心转换不沉 → 表现性「重心与气」降档','视线未领先于动作 → 表现性「气魄」降档']},
     drill:'对着镜子做单手定式，检查手臂是否真的伸展到位，再进套路。' },
 
@@ -457,6 +528,7 @@ const POOMSAE = [
     techs:['双手刀','锤拳','肘击','侧踢'],
     tips:['先把“方位图”背下来再练动作；方向错了，动作再漂亮也没用。','双手刀同时发力，两臂保持平行，不能一前一后。','28 个动作按“段”分组记忆，不要一个一个背。','节奏上“长中有短”，连续组合里要有呼吸点。'],
     errors:['方位记错，整套走形','双手刀两臂不平行','动作多就赶，越赶越乱','忘记呼吸，做到后面憋气'],
+    vid:{ bv:'BV1kz4y1o7ir', by:'国技院 · 详细教学', len:'29:46', alt:13, up:'一击千杀' },
     pen:{cta:['方位记错、动作顺序错 → 每处按大失误 −0.3','双手刀两臂不平行 → −0.1/次','动作多就赶、越赶越乱 → 表现力整体下调；超时 −0.3'], kkw:['演武线走错（十进路线最复杂）→ 正确性重扣','双手刀不同时、不平行 → 正确性降档','呼吸断裂、后段憋气 → 表现性「气」降档']},
     drill:'在地上用胶带标出八个方向，先走位不走手，走顺了再加动作。' },
 
@@ -465,6 +537,7 @@ const POOMSAE = [
     techs:['手刀','金刚格挡','拳法组合'],
     tips:['脚踩实、腿蹬地，力量由下往上走，不是只用手臂。','沉稳但不迟钝，仍有明确的发力点。','躯干保持中正，转体靠腰胯，不靠扭肩。','呼吸深长，与动作的“沉”配合。'],
     errors:['只用手臂发力，脚下是“空”的','动作沉到变成慢，没有爆发','转体扭肩不转胯','定式时膝盖内扣'],
+    vid:{ bv:'BV1bD4y197fa', by:'国技院 · 详细教学', len:'18:26', alt:14, up:'一击千杀' },
     pen:{cta:['只用手臂发力、脚下是空的 → −0.1/次（整劲不成立）','转体扭肩不转胯 → −0.1/次','沉到变成慢、无爆发点 → 表现力「速度与力量」失分'], kkw:['力量未由地而起、上下脱节 → 正确性降档','定式膝盖内扣 → 关节与步法不成立，正确性降档','呼吸浅、与动作不合 → 表现性降档']},
     drill:'光脚练，感受脚掌抓地；每个动作前先“踩一下”，再发力。' },
 
@@ -473,6 +546,7 @@ const POOMSAE = [
     techs:['手刀','双拳','肘击','前踢'],
     tips:['意念向上，出手的方向感要“高”，不能往下掉。','起落之间保持脊柱正直，仰头会显得散。','高位的动作做完要有“落”的过程，不能悬在半空。','节奏大气，不要碎。'],
     errors:['出手方向偏低，气势出不来','为了高而后仰','动作零碎，缺少连贯','定式时上身晃'],
+    vid:{ bv:'BV1a54y1C7Lp', by:'国技院 · 详细教学', len:'22:23', alt:15, up:'一击千杀' },
     pen:{cta:['出手方向偏低、气势下坠 → 规格偏差 −0.1，表现力另失分','为求高而后仰 → 失衡 −0.3','动作零碎、不连贯 → 表现力两项同时下调'], kkw:['意念向上不成立（动作收得低）→ 表现性「气魄」重扣','脊柱不直、仰头 → 正确性降档','高位动作悬空、没有「落」→ 表现性降档']},
     drill:'头顶放一本书做定式 30 秒，练“上下一条线”，再进动作。' },
 
@@ -481,6 +555,7 @@ const POOMSAE = [
     techs:['手刀','肘击','连续组合'],
     tips:['上一动的收就是下一动的起，过渡要“不断”。','力度像水：看似柔，落点极硬。','呼吸连贯，不在动作之间憋气。','整体速度可偏中慢，但不能有停顿感。'],
     errors:['动作之间明显卡顿','为了连贯而丢掉发力点','呼吸乱，越做越急','身体“飘”着走，脚下不实'],
+    vid:{ bv:'BV1NA411j7BQ', by:'国技院 · 详细教学', len:'16:06', alt:16, up:'一击千杀' },
     pen:{cta:['动作之间明显卡顿 → 表现力「连贯」失分，不单独计分','为连贯而丢发力点 → −0.1/次','呼吸乱、越做越急 → 收势拖过 90 秒按超时 −0.3'], kkw:['「连绵」不成立、有明显死点 → 表现性降档','力点虚（看似柔实则散）→ 正确性降档','脚下不实、身体飘着走 → 正确性降档']},
     drill:'用一条连续的呼吸串完整套，中途不换气；做不到就放慢，直到能一口气走完。' },
 
@@ -489,6 +564,7 @@ const POOMSAE = [
     techs:['手刀','金刚格挡','缓慢收势'],
     tips:['以“圆”的意念引导：路线圆、转身圆、呼吸圆。','收势极慢，最后一动完成时，呼吸刚好走完一个循环。','力量内敛，不外放；越到后面越静。','结束时定住，不要急着礼毕。'],
     errors:['把“慢”做成“拖”','收势太快，意境全失','动作圆但力点散','结束就放松，最后一秒垮掉'],
+    vid:{ bv:'BV1Ra4y1W7My', by:'国技院 · 详细教学', len:'17:01', alt:17, up:'一击千杀' },
     pen:{cta:['收势太快、意境尽失 → 表现力「气魄」重失分','把「慢」做成「拖」、超时 → −0.3','最后一秒放松垮掉 → −0.1/次，收势不完整按 −0.3'], kkw:['收势未与呼吸同步完成 → 表现性「气」重扣','「圆」不成立、路线有折角 → 正确性降档','结束即松、礼毕潦草 → 礼仪项扣分']},
     drill:'只练起势与收势，各 10 次，用秒表控制在同样时长，练“慢得稳”。' }
 ];
@@ -496,9 +572,9 @@ const POOMSAE = [
 /* ============ 品势标准变化时间线 ============ */
 let RULE_TL = [{"d":"2024.09.30","org":"WT","cls":"hot","t":"世跆联品势竞赛规则现行版生效","p":"国际赛与全国品势锦标赛共同执行的底本，中跆协全国赛规则即据此制定。","chg":[["分制","准确度 4.0 + 表现力 6.0，表现力再拆为速度与力量 / 强弱缓急 / 气魄各 2.0"],["准确度","小失误 −0.1 ／ 大失误 −0.3 ／ 中断重开 −0.6"],["通用","超时 −0.3、越出比赛区 −0.3"]]},{"d":"2024.06.14","org":"WT","t":"理事会通过品势规则修订稿","p":"自由品势定型为技术 6.0（腿法难度 5.0 + 基本动作实用性 1.0）、表现 4.0；公认品势维持 4.0 / 6.0 不变，两套分制彻底分开。","chg":[["自由品势","技术 6.0 ／ 表现 4.0，不再与公认品势共用一张表"],["计算","去掉最高分与最低分后取平均；同分先比表现力"]]},{"d":"2023.09","org":"WT","t":"杭州亚运会品势：公认 + 自由双项计分","p":"亚运品势要求同一场比赛里先打一套公认品势、再打一套自由品势，两项合并排名。2026 爱知·名古屋亚运延续双项结构，但晋级改为按分数切线，男女各 8 人进决赛。","chg":[["赛制","双项平均分决定名次，只练公认品势已不够"],["参考","2026 亚运女子个人冠军公认 9.320 + 自由 9.400，平均 9.310"]]},{"d":"2019.06","org":"国技院","cls":"kw","t":"高段审查评分方式改革","p":"6–9 段审查从「每场 4 小时一次性评完」改为周五评 8–9 段、周六评 6–7 段；由 5 名评审委员评分，8–9 段每组 1 人、6–7 段每组 3 人，评审席之间加隔板。","chg":[["结果","单场受审人数下降，每人被看得更细，动作规格的容错变小"],["性质","不是电子逐动作扣分，而是 5 名委员各自给档次分"]]},{"d":"2018 前后","org":"中跆协","cls":"ct","t":"国内赛制向 4.0 / 6.0 接轨，但未完全统一","p":"中跆协早期规则是准确度 5 + 熟练度 3 + 表现力 2 的结构：细小失误扣 0.1、明显错误扣 0.5、超时或越线扣 0.5。全国品势锦标赛、冠军赛陆续改用 WT 的 4.0 / 6.0，但省市赛与大众赛仍大量沿用旧分值——这就是同一套品势在不同赛场「扣分感觉不一样」的根源。","chg":[["旧版 · 省市赛","准确度 5.0 ／ 熟练度 3.0 ／ 表现力 2.0；0.1 与 0.5 两档"],["新版 · 全国赛","准确度 4.0 ／ 表现力 6.0；0.1 ／ 0.3 ／ 0.6 三档"]]},{"d":"2018.08","org":"WT","t":"品势成为亚运会正式项目（雅加达）","p":"品势从世锦赛专项赛事走进综合性运动会，设男子个人、女子个人、男子团体，各国开始按「竞技品势」而不是「道场品势」培养选手。"},{"d":"2016","org":"WT","t":"自由品势进入世锦赛正式项目","p":"自由品势从表演项目转为竞赛项目，技术 6.0 / 表现 4.0 的结构此后固定，并催生「传统 + 自由」双修的选手结构。"},{"d":"2006.09","org":"WT","t":"首届世界品势锦标赛（首尔）","p":"品势第一次作为独立竞技项目办世界锦标赛，评分从「道场审查」转向「竞赛打分」，为后来的 10 分制、电子计分与职业化铺路。"},{"d":"1972–75","org":"国技院","cls":"kw","t":"国技院统合各馆品势，确立 17 套体系","p":"国技院成立后整合原各馆（青涛馆、松武馆等）的不同套路，统一为太极 1–8 章（级位）与高丽、金刚、太白、平原、十进、地跆、天拳、汉水、一如（段位）共 17 套，并配套演武线与动作规格，成为今天全世界公认品势的共同底本。"}];;
 
-const REGIONS = ['全国','北京','上海','江苏','广东','山东','四川','浙江','河南','湖北','河北'];
+const REGIONS = ['全国','北京','上海','江苏','广东','山东','四川','浙江','河南','湖北','河北','重庆','安徽'];
 
-let COMPS = [{"id":"c1","name":"2026 世界跆拳道大满贯挑战赛（无锡）","s":"2026-12-05","e":"2026-12-12","dl":null,"region":"江苏","city":"无锡","level":"国际","type":"竞技","venue":"世界跆拳道（无锡）中心馆","org":"世界跆拳道联盟 · 新跆联无锡赛事管理","note":"世跆联年度收官系列赛落地无锡，奥运积分 G 级赛事，采用三局两胜制与电子护具。江苏省体育局已列入 12 月“跟着赛事去旅行”国际重大比赛清单。","url":"https://www.worldtaekwondo.org","tags":["奥运积分","国际大赛"]},{"id":"c2","name":"2026 世界跆拳道大满贯冠军系列赛（无锡）","s":"2026-12-11","e":"2026-12-14","dl":null,"region":"江苏","city":"无锡","level":"国际","type":"竞技","venue":"世界跆拳道（无锡）中心馆","org":"世界跆拳道联盟 · 新跆联无锡赛事管理","note":"挑战赛突围选手与年度排名选手同场，决出大满贯年度总冠军。与挑战赛共用同一场馆，可连看两周。","url":"https://www.worldtaekwondo.org","tags":["奥运积分","国际大赛"]},{"id":"c3","name":"2026 北京市“跆协杯”跆拳道精英赛暨年终总决赛","s":"2027-01-02","e":"2027-01-03","dl":"2026-12-21","region":"北京","city":"北京","level":"市级","type":"综合","venue":"地坛体育馆","org":"北京市跆拳道协会","note":"网络报名 11/27–12/21，12/22–23 现场提交材料，12/28 领队会。参赛资格限 2026 年北京市冠军赛、锦标赛、市运会、传统校比赛前三名。设竞技、品势（个人 / 混双 / 团体）、跆拳道舞与 2v2 团体竞技。","url":"http://mp.weixin.qq.com/s?__biz=MzI3NTM2NTQ4Nw==&mid=2247502480&idx=1&sn=233ff5d047de531b278b3a2c8f45ab01","tags":["报名中","品势","竞技","跆拳道舞"]},{"id":"c4","name":"2026 年全国跆拳道品势锦标赛（第二站）","s":"2026-07-27","e":"2026-07-29","dl":"2026-07-10","region":"湖北","city":"黄冈","level":"全国","type":"品势","venue":"黄冈师范学院体育馆","org":"中国跆拳道协会","note":"以省级行政区组队，每省最多 6 支队伍，不接受个人报名。设大众组、精英组与自由品势，公认品势内容现场抽选。","url":"https://www.taekwondo.org.cn","tags":["已结束","品势","省级组队"]},{"id":"c5","name":"2026 年全国少年跆拳道锦标赛","s":"2026-07-25","e":"2026-07-31","dl":"2026-06-11","region":"山东","city":"菏泽 · 郓城","level":"全国","type":"竞技","venue":"宋江武校 · 郓城会盟武术中心","org":"中国跆拳道协会","note":"12–14 周岁组，男女各 10 个级别；每队每级别限报 2 人，报名不足 8 人的级别取消。","url":"https://www.taekwondo.org.cn","tags":["已结束","竞技","青少年"]},{"id":"c6","name":"2026 年全国跆拳道锦标系列赛（第一站）","s":"2026-04-09","e":"2026-04-15","dl":"2026-03-27","region":"河南","city":"漯河","level":"全国","type":"竞技","venue":"漯河市体育中心体育馆","org":"中国跆拳道协会","note":"成年组奥运级别，各级别前 3 名颁发奖金（3000 / 2000 / 1000 元）与奖牌；报名通过中跆协竞赛报名系统。","url":"https://events.taekwondo.org.cn/","tags":["已结束","竞技","奖金赛"]},{"id":"c7","name":"2026 年全国少年跆拳道锦标赛（预赛）","s":"2026-05-11","e":"2026-05-17","dl":"2026-04-20","region":"河北","city":"秦皇岛","level":"全国","type":"竞技","venue":"国家体育总局秦皇岛训练基地","org":"中国跆拳道协会","note":"各级别前 3 名获得全国少年锦标赛资格，冠军为 1 号种子，亚军 2 号种子。","url":"https://www.taekwondo.org.cn","tags":["已结束","竞技","资格赛"]},{"id":"c8","name":"2027 年全国跆拳道锦标赛（竞技）","s":null,"e":null,"dl":null,"tbd":true,"region":"全国","city":"待定","level":"全国","type":"竞技","venue":"待公布","org":"中国跆拳道协会","note":"2027 年全国竞赛计划通常于次年 2 月公布（分 A、B 两类）。届时可在中跆协官网查看通知，并在竞赛报名系统完成注册报名。","url":"https://www.taekwondo.org.cn","tags":["待公布","竞技"]},{"id":"c9","name":"2027 年全国跆拳道品势锦标赛","s":null,"e":null,"dl":null,"tbd":true,"region":"全国","city":"待定","level":"全国","type":"品势","venue":"待公布","org":"中国跆拳道协会","note":"近两年均分站举办（第一站、第二站），以省级协会组队。2027 年站次与组别设置待规程公布。","url":"https://www.taekwondo.org.cn","tags":["待公布","品势"]},{"id":"c10","name":"2027 年北京市青少年跆拳道冠军赛","s":null,"e":null,"dl":null,"tbd":true,"region":"北京","city":"北京","level":"市级","type":"综合","venue":"待公布","org":"北京市跆拳道协会","note":"北京市年度常规赛事，冠军赛成绩是“跆协杯”精英赛的参赛资格来源之一。赛程一般在赛前 1–2 个月公布。","url":"https://www.taekwondo.org.cn","tags":["待公布","青少年"]},{"id":"c11","name":"2027 年上海市跆拳道锦标赛","s":null,"e":null,"dl":null,"tbd":true,"region":"上海","city":"上海","level":"省级","type":"综合","venue":"待公布","org":"上海市跆拳道协会","note":"面向注册团体会员与在册运动员，含竞技与品势。具体组别、级别以当年竞赛规程为准。","url":"https://www.taekwondo.org.cn","tags":["待公布"]},{"id":"c12","name":"2027 年广东省跆拳道锦标赛","s":null,"e":null,"dl":null,"tbd":true,"region":"广东","city":"待定","level":"省级","type":"综合","venue":"待公布","org":"广东省跆拳道协会","note":"广东省年度最高级别计划内赛事，成绩与省队选拔、二级运动员等级申报挂钩。","url":"https://www.taekwondo.org.cn","tags":["待公布"]},{"id":"c13","name":"2027 年四川省跆拳道锦标赛","s":null,"e":null,"dl":null,"tbd":true,"region":"四川","city":"待定","level":"省级","type":"综合","venue":"待公布","org":"四川省跆拳道协会","note":"四川省同时设有 U 系列超级联赛，锦标赛名次是组队参加全国少年锦标赛的重要选拔依据。","url":"https://www.taekwondo.org.cn","tags":["待公布"]}];;
+let COMPS = [{"id":"c1","name":"2026 世界跆拳道大满贯挑战赛（无锡）","s":"2026-12-05","e":"2026-12-12","dl":null,"region":"江苏","city":"无锡","level":"国际","type":"竞技","venue":"世界跆拳道（无锡）中心馆","org":"世界跆拳道联盟 · 新跆联无锡赛事管理","note":"世跆联年度收官系列赛落地无锡，奥运积分 G 级赛事，采用三局两胜制与电子护具。江苏省体育局已列入 12 月“跟着赛事去旅行”国际重大比赛清单。","url":"https://www.worldtaekwondo.org","tags":["奥运积分","国际大赛"]},{"id":"c2","name":"2026 世界跆拳道大满贯冠军系列赛（无锡）","s":"2026-12-11","e":"2026-12-14","dl":null,"region":"江苏","city":"无锡","level":"国际","type":"竞技","venue":"世界跆拳道（无锡）中心馆","org":"世界跆拳道联盟 · 新跆联无锡赛事管理","note":"挑战赛突围选手与年度排名选手同场，决出大满贯年度总冠军。与挑战赛共用同一场馆，可连看两周。","url":"https://www.worldtaekwondo.org","tags":["奥运积分","国际大赛"]},{"id":"c3","name":"2026 北京市“跆协杯”跆拳道精英赛暨年终总决赛","s":"2027-01-02","e":"2027-01-03","dl":"2026-12-21","region":"北京","city":"北京","level":"市级","type":"综合","venue":"地坛体育馆","org":"北京市跆拳道协会","note":"网络报名 11/27–12/21，12/22–23 现场提交材料，12/28 领队会。参赛资格限 2026 年北京市冠军赛、锦标赛、市运会、传统校比赛前三名。设竞技、品势（个人 / 混双 / 团体）、跆拳道舞与 2v2 团体竞技。","url":"http://mp.weixin.qq.com/s?__biz=MzI3NTM2NTQ4Nw==&mid=2247502480&idx=1&sn=233ff5d047de531b278b3a2c8f45ab01","tags":["报名中","品势","竞技","跆拳道舞"]},{"id":"c4","name":"2026 年全国跆拳道品势锦标赛（第二站）","s":"2026-07-27","e":"2026-07-29","dl":"2026-07-10","region":"湖北","city":"黄冈","level":"全国","type":"品势","venue":"黄冈师范学院体育馆","org":"中国跆拳道协会","note":"以省级行政区组队，每省最多 6 支队伍，不接受个人报名。设大众组、精英组与自由品势，公认品势内容现场抽选。","url":"https://www.taekwondo.org.cn","tags":["已结束","品势","省级组队"]},{"id":"c5","name":"2026 年全国少年跆拳道锦标赛","s":"2026-07-25","e":"2026-07-31","dl":"2026-06-11","region":"山东","city":"菏泽 · 郓城","level":"全国","type":"竞技","venue":"宋江武校 · 郓城会盟武术中心","org":"中国跆拳道协会","note":"12–14 周岁组，男女各 10 个级别；每队每级别限报 2 人，报名不足 8 人的级别取消。","url":"https://www.taekwondo.org.cn","tags":["已结束","竞技","青少年"]},{"id":"c6","name":"2026 年全国跆拳道锦标系列赛（第一站）","s":"2026-04-09","e":"2026-04-15","dl":"2026-03-27","region":"河南","city":"漯河","level":"全国","type":"竞技","venue":"漯河市体育中心体育馆","org":"中国跆拳道协会","note":"成年组奥运级别，各级别前 3 名颁发奖金（3000 / 2000 / 1000 元）与奖牌；报名通过中跆协竞赛报名系统。","url":"https://events.taekwondo.org.cn/","tags":["已结束","竞技","奖金赛"]},{"id":"c7","name":"2026 年全国少年跆拳道锦标赛（预赛）","s":"2026-05-11","e":"2026-05-17","dl":"2026-04-20","region":"河北","city":"秦皇岛","level":"全国","type":"竞技","venue":"国家体育总局秦皇岛训练基地","org":"中国跆拳道协会","note":"各级别前 3 名获得全国少年锦标赛资格，冠军为 1 号种子，亚军 2 号种子。","url":"https://www.taekwondo.org.cn","tags":["已结束","竞技","资格赛"]},{"id":"be1","name":"2026 “八喜杯”北京青少年跆拳道大奖赛","s":"2026-05-30","e":"2026-05-31","dl":"2026-05-10","region":"北京","city":"北京","level":"市级","type":"综合","venue":"国家奥林匹克体育中心体育馆","org":"北京市跆拳道协会 主办 · 北京聚信兄弟体育 承办 · 北京艾莱发喜食品 冠名","note":"北京青少年跆拳道标杆赛事，第 5 届。230 余支代表队、4000 余名运动员。设个人 / 团体竞技、品势（个人·混双·团体）、跆拳道舞、击破、快腿王，以及“王中王”挑战赛。分专业组 / 大众组 / 新秀组 / 新星组。从京津冀选调 106 名技术官员执裁。","url":"http://mp.weixin.qq.com/s?__biz=MzI0NDE1ODg0Nw==&mid=2649685305&idx=1&sn=8000398f76bd7323948756f35577e218","tags":["4000 人","王中王","品势","跆拳道舞"]},{"id":"be2","name":"2026 “八喜杯”北京青少年跆拳道公开赛","s":"2026-11-14","e":"2026-11-15","dl":null,"region":"北京","city":"北京","level":"市级","type":"综合","venue":"国家奥林匹克体育中心体育馆","org":"北京市跆拳道协会 主办 · 北京聚信兄弟体育 承办 · 北京艾莱发喜食品 冠名","note":"与 5 月大奖赛同属“八喜杯”双赛体系，下半年一场。200 余支代表队、近 3000 名运动员，89 名技术官员执裁。设个人竞技、3V3 团体竞技、品势、跆拳道舞、击破、快腿王；专业组冠军增设金腰带。","url":"http://mp.weixin.qq.com/s?__biz=MzI3NTM2NTQ4Nw==&mid=2247502329&idx=1&sn=f5b5526eab2589e87c8615acf53f6076","tags":["3000 人","3V3 团体","金腰带"]},{"id":"be3","name":"2026 年北京市青少年跆拳道锦标赛（市运会资格赛）","s":"2026-04-18","e":"2026-04-26","dl":null,"region":"北京","city":"房山","level":"市级","type":"竞技","venue":"燕山体育运动中心（房山区燕房路 52 号）","org":"北京市体育局 · 北京市教委 主办 · 市竞赛管理和国际交流中心 · 北京市跆拳道协会 承办","note":"北京市青少年最高级别赛事，同时是北京市第十七届运动会（青少年组）跆拳道比赛资格赛。分 4/18–19、4/25–26 两个周末共 4 个比赛日。17 个区 1028 名运动员，男女甲乙丙 6 组 60 个级别，产生 229 枚奖牌。50 名裁判（6 国际级、8 国家级），大满贯电子护具 + 录像审议 + 智能称重。","url":"https://tyj.beijing.gov.cn/bjsports/ztzl/qsnty/qsntyzc/743950609/index.html","tags":["最高级别","市运会资格","1028 人"]},{"id":"be4","name":"2026 年北京市体育传统项目学校跆拳道比赛","s":"2026-06-27","e":"2026-06-28","dl":null,"region":"北京","city":"北京","level":"市级","type":"竞技","venue":"首都师范大学附属中学科学城学校","org":"北京市体育局 · 北京市教委 主办 · 北京市跆拳道协会 承办","note":"面向全市体育传统项目学校与区体校，34 所学校 400 余名运动员。小学、初中、高中男女 6 个组别共 60 个公斤级。走体教融合路径，是校内选手进市级赛场的主要通道。","url":"https://cn.chinadaily.com.cn/a/202607/01/WS6a44fbf2a310d709c2fbb653.html","tags":["传统校","体教融合","校内通道"]},{"id":"be5","name":"“文化院长杯”第一届中韩跆拳道文化交流大会","s":"2025-12-21","e":"2025-12-21","dl":null,"region":"北京","city":"朝阳","level":"国际","type":"综合","venue":"驻华韩国文化院（朝阳区光华路光华西里 1 号）","org":"驻华韩国文化院 · 韩国国技院 联合主办","note":"文化院与国技院首次合办，150 名学员参加。定位全龄段、男女老少皆可参与的大众化交流平台，含品势、文化展演与礼仪课堂，不以竞技对抗为主。第二届尚未公布，可先关注文化院公众号。","url":"http://mp.weixin.qq.com/s?__biz=MjM5NzIxNDk2Mg==&mid=2649428045&idx=1&sn=140afd509b8ca12101efe8509e195f89","tags":["中韩交流","国技院","全龄段"]},{"id":"be6","name":"2026 第一届中韩跆拳道文化交流演武大会（HANMADANG）","s":"2026-10-25","e":"2026-10-25","dl":null,"region":"北京","city":"北京","level":"国际","type":"综合","venue":"北京韩国国际学校 3 楼礼堂（朝阳区）","org":"民主和平统一咨询会议 北京协议会 · 国技院 主办 · 苍轩学院 承办 · 驻华韩国大使馆 · 北京韩国人会 · 驻华韩国文化院 协办","note":"中韩两国跆拳道学员约 300 人同场，韩国驻华大使卢载宪出席。8:00–17:00 一天赛完。设个人品势（分男女、每 4 人一组；级位白带–绿蓝带打太极 1–2 章，蓝带–红带打 3–5 章，黑带打 6 章–高丽）、成人品势（按带位从马步动作、太极 1–6 章到高丽依次指定）、双人品势（2 人、可混双）、团体品势（3 人以上）、家庭品势（父母 + 子女，太极 2 章）、综合击破（90 秒内自选 2–3 个动作，含腾空、旋转、威力、连续击破）与跆拳道示范表演（3 人以上、6 分钟内，可配乐）。品势全部淘汰赛、3 名裁判举旗判定名次，不采用计分制；评分沿用世跆联竞赛规则，看熟练度、协调感、准确度、力量强弱、姿态表现力、服装、礼仪、视线与气合。","url":"http://mp.weixin.qq.com/s?__biz=MzI2OTYxMjkyMw==&mid=2247493615&idx=1&sn=af11cc99a79a1ea7101b3fc608944ab4","tags":["中韩交流","演武大会","国技院","300 人"]},{"id":"na1","name":"2026 年全国跆拳道锦标系列赛（第二站）","s":"2026-06-01","e":"2026-06-30","prec":"month","dl":null,"region":"广东","city":"广州","level":"全国","type":"竞技","venue":"待定","org":"中国跆拳道协会","note":"全国最高级别成人竞技系列赛第二站，第一站 4 月在河南漯河。官方赛历仅公布 6 月、广州，具体日期与场馆待通知。","url":"https://www.cqydjsxy.cn/web/article/1492167677822971904/web/content_1492167677822971904.html","tags":["全国 A 类","系列赛"]},{"id":"na2","name":"2026 年全国跆拳道冠军总决赛","s":"2026-11-01","e":"2026-11-30","prec":"month","dl":null,"region":"江苏","city":"无锡","level":"全国","type":"竞技","venue":"待定","org":"中国跆拳道协会","note":"年度收官战，系列赛积分靠前者参赛，决出年度总冠军。官方赛历公布 11 月、江苏无锡，具体日期待定。","url":"https://www.cqydjsxy.cn/web/article/1492167677822971904/web/content_1492167677822971904.html","tags":["年度收官","总决赛"]},{"id":"na3","name":"2026 年全国青年跆拳道锦标赛（乙组）预赛","s":"2026-06-01","e":"2026-07-31","prec":"month","dl":null,"region":"江苏","city":"徐州","level":"全国","type":"竞技","venue":"待定","org":"中国跆拳道协会","note":"面向 15–17 周岁，男子女子各 10 个级别。预赛出线者进 8 月浙江龙港决赛。官方赛历标 6–7 月、江苏徐州。","url":"https://www.cqydjsxy.cn/web/article/1492167677822971904/web/content_1492167677822971904.html","tags":["青年赛","乙组","预赛"]},{"id":"na4","name":"2026 年全国青年跆拳道锦标赛（乙组）决赛","s":"2026-08-14","e":"2026-08-16","dl":null,"region":"浙江","city":"温州 · 龙港","level":"全国","type":"竞技","venue":"龙港市体育中心","org":"中国跆拳道协会 主办 · 温州市体育局 · 龙港市人民政府 承办","note":"8/14 首个竞赛日决出 8 金，8/16 收官。100 余支运动队、400 余名运动员，男女各 10 个级别。","url":"https://www.taekwondo.org.cn/#/news/detail/2090003555664498689","tags":["青年赛","乙组","决赛"]},{"id":"na5","name":"2026 年全国青年跆拳道锦标赛（甲组）预赛一","s":"2026-05-01","e":"2026-07-31","prec":"month","dl":null,"region":"安徽","city":"六安","level":"全国","type":"竞技","venue":"待定","org":"中国跆拳道协会","note":"甲组为 18–20 周岁年龄段，预赛分两站。第一站官方赛历标 5–7 月、安徽六安，具体日期待定。","url":"https://www.cqydjsxy.cn/web/article/1492167677822971904/web/content_1492167677822971904.html","tags":["青年赛","甲组","预赛"]},{"id":"na6","name":"2026 年全国青年跆拳道锦标赛（甲组）预赛二","s":"2026-08-01","e":"2026-09-30","prec":"month","dl":null,"region":"河北","city":"邯郸","level":"全国","type":"竞技","venue":"待定","org":"中国跆拳道协会","note":"甲组预赛第二站，官方赛历标 8–9 月、河北邯郸。与六安站共同决定 10 月惠州决赛资格。","url":"https://www.cqydjsxy.cn/web/article/1492167677822971904/web/content_1492167677822971904.html","tags":["青年赛","甲组","预赛"]},{"id":"na7","name":"2026 年全国青年跆拳道锦标赛（甲组）决赛","s":"2026-10-10","e":"2026-10-16","dl":null,"region":"广东","city":"惠州","level":"全国","type":"竞技","venue":"待定","org":"中国跆拳道协会","note":"10/10–16 在惠州举行，29 支代表队、200 余名顶尖青年选手。国内青年最高水平赛事。","url":"https://tyj.xinjiang.gov.cn/xjtyj/xjtt/202610/5911b02252684b4ab5e467cc7b9b8e5a.shtml","tags":["青年赛","甲组","决赛"]},{"id":"na8","name":"2026 中韩跆拳道文化交流活动","s":"2026-12-02","e":"2026-12-06","dl":null,"region":"重庆","city":"南岸","level":"国际","type":"综合","venue":"江南体育中心等","org":"中国跆拳道协会 · 大韩跆拳道协会 · 重庆市体育局 · 南岸区人民政府","note":"12/2–6 举行，中方 50 余名、韩方 30 余名青少年学员。四大板块：红色研学、体教融合校际交流、基层道馆交流营（品势 / 跆舞特技 / 亲子三组）、文化展演。吴静钰、黄敬善、侯玉琢到场。12/5 晚江南体育中心中华文化秀专场，中韩双语直播。","url":"https://cq.people.com.cn/n2/2026/1127/c367650-41763298.html","tags":["中韩交流","正在进行","公益"]},{"id":"c8","name":"2027 年全国跆拳道锦标赛（竞技）","s":null,"e":null,"dl":null,"tbd":true,"region":"全国","city":"待定","level":"全国","type":"竞技","venue":"待公布","org":"中国跆拳道协会","note":"2027 年全国竞赛计划通常于次年 2 月公布（分 A、B 两类）。届时可在中跆协官网查看通知，并在竞赛报名系统完成注册报名。","url":"https://www.taekwondo.org.cn","tags":["待公布","竞技"]},{"id":"c9","name":"2027 年全国跆拳道品势锦标赛","s":null,"e":null,"dl":null,"tbd":true,"region":"全国","city":"待定","level":"全国","type":"品势","venue":"待公布","org":"中国跆拳道协会","note":"近两年均分站举办（第一站、第二站），以省级协会组队。2027 年站次与组别设置待规程公布。","url":"https://www.taekwondo.org.cn","tags":["待公布","品势"]},{"id":"c10","name":"2027 年北京市青少年跆拳道冠军赛","s":null,"e":null,"dl":null,"tbd":true,"region":"北京","city":"北京","level":"市级","type":"综合","venue":"待公布","org":"北京市跆拳道协会","note":"北京市年度常规赛事，冠军赛成绩是“跆协杯”精英赛的参赛资格来源之一。赛程一般在赛前 1–2 个月公布。","url":"https://www.taekwondo.org.cn","tags":["待公布","青少年"]},{"id":"c11","name":"2027 年上海市跆拳道锦标赛","s":null,"e":null,"dl":null,"tbd":true,"region":"上海","city":"上海","level":"省级","type":"综合","venue":"待公布","org":"上海市跆拳道协会","note":"面向注册团体会员与在册运动员，含竞技与品势。具体组别、级别以当年竞赛规程为准。","url":"https://www.taekwondo.org.cn","tags":["待公布"]},{"id":"c12","name":"2027 年广东省跆拳道锦标赛","s":null,"e":null,"dl":null,"tbd":true,"region":"广东","city":"待定","level":"省级","type":"综合","venue":"待公布","org":"广东省跆拳道协会","note":"广东省年度最高级别计划内赛事，成绩与省队选拔、二级运动员等级申报挂钩。","url":"https://www.taekwondo.org.cn","tags":["待公布"]},{"id":"c13","name":"2027 年四川省跆拳道锦标赛","s":null,"e":null,"dl":null,"tbd":true,"region":"四川","city":"待定","level":"省级","type":"综合","venue":"待公布","org":"四川省跆拳道协会","note":"四川省同时设有 U 系列超级联赛，锦标赛名次是组队参加全国少年锦标赛的重要选拔依据。","url":"https://www.taekwondo.org.cn","tags":["待公布"]}];;
 
 const KKW = [
   { id:'h1', name:'2026 世界跆拳道汉马当', kr:'2026 세계태권도한마당', s:'2026-08-01', e:'2026-08-05',
@@ -557,10 +633,11 @@ let S = { tab:'poomsae', group:'级位', ruleOrg:'全部', compView:'list', regi
 try { const raw = localStorage.getItem('twd_prefs'); if(raw) Object.assign(S, JSON.parse(raw)); } catch(e){}
 const savePrefs = () => { try { localStorage.setItem('twd_prefs', JSON.stringify({followed:S.followed, starred:S.starred})); } catch(e){} };
 
-const ST = { open:['报名中','open'], live:['进行中','live'], soon:['即将开赛','soon'], done:['已结束','done'], tbd:['待公布','tbd'] };
-const SORT = { open:0, live:1, soon:2, tbd:3, done:4 };
+const ST = { open:['报名中','open'], live:['进行中','live'], soon:['即将开赛','soon'], done:['已结束','done'], approx:['月份已定','tbd'], tbd:['待公布','tbd'] };
+const SORT = { open:0, live:1, soon:2, approx:3, tbd:4, done:5 };
 
 function statusOf(c){
+  if(c.prec === 'month') return 'approx';
   if(c.tbd || !c.s) return 'tbd';
   const s = pd(c.s), e = pd(c.e), dl = pd(c.dl);
   if(today < s) return (dl && today <= dl) ? 'open' : 'soon';
@@ -568,6 +645,10 @@ function statusOf(c){
   return 'done';
 }
 function fmtRange(c){
+  if(c.prec === 'month' && c.s){
+    const m = pd(c.s);
+    return m.getFullYear() + ' 年 ' + (m.getMonth()+1) + ' 月 · 具体日期待定';
+  }
   if(c.tbd || !c.s) return '时间待公布';
   const a = pd(c.s), b = pd(c.e);
   const f = d => d.getFullYear() + '.' + dd(d.getMonth()+1) + '.' + dd(d.getDate());
@@ -720,11 +801,8 @@ function detailPoomsae(id){
       '<h2>' + p.name + '</h2><div class="en">' + p.en + '</div>' +
       '<div class="meta"><span class="g">' + p.grade + '</span><span>' + p.moves + ' 个动作</span><span>' + p.sym + '</span></div>' +
     '</div>' +
-    '<div class="vcard" data-act="video" data-kr="' + p.kr + '" data-nm="' + p.name + '">' +
-      '<div class="vr">国技院官方</div><div class="play"></div>' +
-      '<div class="vl">' + p.name + ' · ' + p.kr + ' 示范</div>' +
-    '</div>' +
-    '<div class="okcard">国技院已在官方频道 <b>youtube.com/kukkiwonpr</b> 发布太极 1–8 章与高丽至一如的高清示范全集，建议以此为准；练熟后再看比赛录像，对照表现力。</div>' +
+    '<div id="vbox">' + vcardHtml(p) + '</div>' +
+    '<div class="vsrc">B 站「一击千杀」国技院系列，点开直接在本页播放。另有李奎珩示范全集可切换（纯演练、无讲解，适合同步对照）。</div>' +
     '<div class="blk"><h3>这套在练什么</h3><div class="pt"><i>·</i><div>' + p.brief + '</div></div></div>' +
     '<div class="blk"><h3>技术构成</h3>' + p.techs.map(t =>
       '<div class="tick"><em></em><div>' + t + '</div></div>').join('') + '</div>' +
@@ -735,13 +813,23 @@ function detailPoomsae(id){
       '<div class="note" style="padding:11px 2px 0;font-size:10px">同一套动作，国内赛按 0.1 / 0.3 逐动作累减（部分省市赛仍是 0.1 / 0.5），国技院段审按档次评定——两者不能直接换算。</div>' +
     '</div>' +
     '<div class="blk"><h3>训练处方</h3><div class="okcard">' + p.drill + '</div></div>' +
-    '<div class="btnrow"><button class="btn pri" data-act="video" data-kr="' + p.kr + '" data-nm="' + p.name + '">看国技院示范</button>' +
+    '<div class="btnrow"><button class="btn pri" data-act="play" data-id="' + p.id + '">看视频</button>' +
       '<a class="btn" href="' + LINKS.kkw + '" target="_blank" rel="noopener">国技院官网</a></div>' +
     '<div style="height:20px"></div>';
   openDetail(html, p.name, p.kr + ' · ' + p.grade);
 }
 
 /* ============ 中跆协赛事 ============ */
+function agoTxt(c){
+  const e = pd(c.e || c.s); if(!e) return '';
+  const n = Math.round((today - e) / 864e5);
+  if(n <= 0) return '今天结束';
+  if(n < 31) return '已结束 ' + n + ' 天';
+  if(n < 365) return '已结束 ' + Math.round(n/30) + ' 个月';
+  const y = Math.floor(n/365), r = Math.round((n%365)/30);
+  return '已结束 ' + y + ' 年' + (r ? ' ' + r + ' 个月' : '');
+}
+
 function compCard(c){
   const st = statusOf(c), m = ST[st];
   if(c.tbd){
@@ -754,7 +842,9 @@ function compCard(c){
     '<div class="top"><span class="st ' + m[1] + '">' + m[0] + '</span><span class="tagx">' + c.level + '</span><span class="tagx">' + c.type + '</span><span class="tagx">' + c.region + (c.city && c.city!==c.region ? ' · ' + c.city : '') + '</span></div>' +
     '<h3>' + c.name + '</h3>' +
     '<div class="rows"><span><i>◷</i>' + fmtRange(c) + '</span><span><i>◎</i>' + c.venue + '</span>' +
-      (c.dl ? '<span><i>✎</i>报名截止 ' + dot(c.dl) + '</span>' : '') + '</div>' +
+      (S.status === '往期回顾' && st === 'done'
+        ? '<span><i>↩</i>' + agoTxt(c) + '</span>'
+        : (c.dl ? '<span><i>✎</i>报名截止 ' + dot(c.dl) + '</span>' : '')) + '</div>' +
     '<div class="fav ' + (S.starred.indexOf(c.id)>-1?'on':'') + '" data-act="star" data-id="' + c.id + '"><svg viewBox="0 0 24 24"><path d="M12 3.6l2.6 5.4 5.9.8-4.3 4.1 1.1 5.9-5.3-2.9-5.3 2.9 1.1-5.9L3.5 9.8l5.9-.8z"/></svg></div>' +
   '</div>';
 }
@@ -788,7 +878,7 @@ function viewComps(){
     return;
   }
 
-  const counts = { '全部':0,'报名中':0,'即将开赛':0,'已结束':0,'待公布':0 };
+  const counts = { '全部':0,'报名中':0,'即将开赛':0,'往期回顾':0,'月份已定':0,'待公布':0 };
   COMPS.forEach(c => {
     if(S.region !== '全部' && S.region !== '★关注' && c.region !== S.region) return;
     if(S.region === '★关注' && !isFollowed(c.region) && S.starred.indexOf(c.id)<0) return;
@@ -796,17 +886,20 @@ function viewComps(){
     const st = statusOf(c);
     if(st==='open') counts['报名中']++;
     if(st==='soon' || st==='live') counts['即将开赛']++;
-    if(st==='done') counts['已结束']++;
+    if(st==='done') counts['往期回顾']++;
+    if(st==='approx') counts['月份已定']++;
     if(st==='tbd') counts['待公布']++;
   });
-  const statusPills = '<div class="pills">' + ['全部','报名中','即将开赛','已结束','待公布'].map(k =>
+  const statusPills = '<div class="pills">' + ['全部','报名中','即将开赛','往期回顾','月份已定','待公布']
+    .filter(k => k==='全部' || counts[k] > 0)
+    .map(k =>
     '<span class="pill ' + (S.status===k?'on':'') + '" data-act="status" data-v="' + k + '">' + k + ' ' + counts[k] + '</span>').join('') + '</div>';
 
   let list = COMPS.filter(c => {
     if(S.region === '★关注'){ if(!isFollowed(c.region) && S.starred.indexOf(c.id)<0) return false; }
     else if(S.region !== '全部' && c.region !== S.region) return false;
     if(S.status !== '全部'){
-      const st = statusOf(c), map = { '报名中':'open','即将开赛':'soon','已结束':'done','待公布':'tbd' };
+      const st = statusOf(c), map = { '报名中':'open','即将开赛':'soon','往期回顾':'done','月份已定':'approx','待公布':'tbd' };
       if(st !== map[S.status]) return false;
     }
     return true;
@@ -819,16 +912,21 @@ function viewComps(){
 
   let body = '';
   if(!list.length){
-    body = '<div class="empty"><b>这里还没有赛事</b>换个地区，或把关注范围放宽试试</div>';
+    body = S.status === '往期回顾'
+      ? '<div class="empty"><b>这个地区还没有往期赛事</b>换个地区，或点「全部」看看在办的比赛</div>'
+      : '<div class="empty"><b>这里还没有赛事</b>换个地区，或把关注范围放宽试试</div>';
   } else {
+    const gname = c => S.status === '往期回顾'
+      ? ((c.s ? c.s.slice(0,4) : '更早') + ' 年')
+      : ST[statusOf(c)][0];
     let last = '';
     list.forEach(c => {
-      const st = statusOf(c);
-      if(st !== last){ body += '<div class="sec">' + ST[st][0] + '<span class="cnt">' + list.filter(x=>statusOf(x)===st).length + ' 场</span></div>'; last = st; }
+      const g = gname(c);
+      if(g !== last){ body += '<div class="sec">' + g + '<span class="cnt">' + list.filter(x=>gname(x)===g).length + ' 场</span></div>'; last = g; }
       body += compCard(c);
     });
   }
-  view.innerHTML = syncLine() + seg + regionChips + followbar + statusPills + body + dataNote();
+  view.innerHTML = syncLine() + seg + regionChips + followbar + statusPills + '<div class="flow">' + body + '</div>' + dataNote();
 }
 
 function syncLine(){
@@ -863,7 +961,7 @@ function calBlock(){
   const mark = {};
   const monthStart = new Date(y, m, 1), monthEnd = new Date(y, m+1, 0);
   const monthEvents = COMPS.filter(c => {
-    if(c.tbd || !c.s) return false;
+    if(c.tbd || !c.s || c.prec === 'month') return false;
     if(S.region !== '全部' && S.region !== '★关注' && c.region !== S.region) return false;
     if(S.region === '★关注' && !isFollowed(c.region) && S.starred.indexOf(c.id)<0) return false;
     return pd(c.e) >= monthStart && pd(c.s) <= monthEnd;
@@ -911,7 +1009,7 @@ function calBlock(){
     listHTML += items.map(compCard).join('');
   }
 
-  return '<div class="cal">' + head + '<div class="calgrid">' + wd + cells + '</div>' + legend + '</div>' + listHTML;
+  return '<div class="cal">' + head + '<div class="calgrid">' + wd + cells + '</div>' + legend + '</div>' + '<div class="cal-list">' + listHTML + '</div>';
 }
 
 const TODAY_ISO = iso(today);
@@ -1114,7 +1212,7 @@ function viewCoach(){
       '<div style="color:#6b7686;font-size:10.5px">通用门槛：中跆协个人会员 + 对应段位（大众二级需一段、一级需二段）+ 上一级满年限 + 执裁 / 执教场次。国家级与国际级另需英语、体能及协会推荐。</div>' +
     '</div></div>';
 
-  view.innerHTML = hero + syncLine() + seg + chips + pills + body + path +
+  view.innerHTML = hero + syncLine() + seg + chips + pills + '<div class="flow">' + body + '</div>' + path +
     '<div class="note">整理自中国跆拳道协会官网、各省市协会公众号与中国学生体育联合会通告，更新于 2026.12.01。培训班以“主办单位 + 承办省市协会”为主，报名前请确认：① 是否需中跆协个人会员；② 段位是否达标；③ 是否需要省级单位推荐。标注“待公布”为年度常态化考试，尚未发布通知。</div>';
 }
 
@@ -1190,7 +1288,7 @@ function viewNews(){
   const body = list.length
     ? (feat ? newsCard(feat, true) + rest.map(n => newsCard(n, false)).join('') : '')
     : '<div class="empty"><b>该分类暂无内容</b>换个分类看看</div>';
-  view.innerHTML = syncLine() + chips + body +
+  view.innerHTML = syncLine() + chips + '<div class="flow">' + body + '</div>' +
     '<div class="blk"><h3>数据来源</h3><div class="okcard" style="line-height:2">' +
       '<a href="' + LINKS.wt + '" target="_blank" rel="noopener" style="color:#8bb6dd;text-decoration:none">世界跆拳道联盟（World Taekwondo）</a><br>' +
       '<a href="' + LINKS.kkw + '" target="_blank" rel="noopener" style="color:#8bb6dd;text-decoration:none">国技院（Kukkiwon）</a><br>' +
@@ -1223,18 +1321,43 @@ function openDetail(html, title, sub){
 }
 function closeDetail(){ detail.classList.remove('open'); }
 
-function openVideo(name, kr){
-  const q1 = encodeURIComponent('국기원 ' + kr + ' 품새');
-  const q2 = encodeURIComponent('Kukkiwon ' + kr + ' poomsae');
-  sheet.innerHTML = '<div class="hnd"></div>' +
-    '<h4>' + name + ' · 官方示范</h4>' +
-    '<p>国技院官方频道已发布全部公认品势的高清示范。App 不内嵌、不缓存视频，点击跳转官方频道观看，避免盗链与失效。</p>' +
-    '<a class="sbtn" href="' + LINKS.kkwYt + '" target="_blank" rel="noopener" style="border-color:rgba(232,69,90,.45);background:rgba(232,69,90,.08)"><svg viewBox="0 0 24 24"><rect x="2.5" y="6" width="19" height="12" rx="3.2"/><path d="M10.5 9.6l4.6 2.4-4.6 2.4z"/></svg>国技院官方频道<span>kukkiwonpr</span></a>' +
-    '<a class="sbtn" href="https://www.youtube.com/results?search_query=' + q1 + '" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.2 15.2 21 21"/></svg>韩文检索 · ' + kr + '<span>국기원</span></a>' +
-    '<a class="sbtn" href="https://www.youtube.com/results?search_query=' + q2 + '" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.2 15.2 21 21"/></svg>英文检索 · ' + name + '<span>Kukkiwon</span></a>' +
-    '<a class="sbtn" href="' + LINKS.kkw + '" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.6 3 14.4 0 18"/></svg>国技院官网<span>kukkiwon.or.kr</span></a>';
-  bd.classList.add('on'); sheet.classList.add('on');
+function vcardHtml(p){
+  const v = p.vid;
+  if(!v) return '<div class="vcard" data-act="nosrc"><div class="vr bili">B站</div><div class="play"></div><div class="vl">' + p.name + ' · 暂无收录</div></div>';
+  return '<div class="vcard" data-act="play" data-id="' + p.id + '">' +
+    '<div class="vr bili">B站</div>' +
+    '<div class="vtime">' + v.len + '</div>' +
+    '<div class="play"></div>' +
+    '<div class="vl">' + p.name + ' · ' + v.by + '</div>' +
+  '</div>';
 }
+
+function playerHtml(p, useAlt){
+  const v = p.vid;
+  const bv = useAlt ? ALT_ALL.bv : v.bv;
+  const pg = useAlt ? v.alt : 1;
+  const label = useAlt ? ALT_ALL.t + ' · 第 ' + v.alt + ' 集' : (v.by + ' · ' + v.len);
+  const open = 'https://www.bilibili.com/video/' + bv + (pg > 1 ? '?p=' + pg : '');
+  return '<div class="vwrap"><iframe src="https://player.bilibili.com/player.html?isOutside=true&bvid=' + bv + '&page=' + pg + '&p=' + pg + '&high_quality=1&danmaku=0&autoplay=0" allowfullscreen="true" scrolling="no" frameborder="0"></iframe></div>' +
+    '<div class="vmeta2">正在播放 · ' + label + '</div>' +
+    '<div class="vbtns">' +
+      '<a href="' + open + '" target="_blank" rel="noopener">在 B站 打开</a>' +
+      '<button data-act="play" data-id="' + p.id + '" data-src="' + (useAlt ? '' : 'alt') + '">' + (useAlt ? '看详细教学' : '看示范全集') + '</button>' +
+    '</div>';
+}
+
+const ALT_ALL = { bv:'BV1V741177Z8', t:'国技院示范全集（李奎珩版）' };
+
+function playPoomsae(id, src){
+  const p = POOMSAE.find(x => x.id === id);
+  if(!p || !p.vid) return;
+  const box = document.getElementById('vbox');
+  if(!box) return;
+  box.innerHTML = playerHtml(p, src === 'alt');
+  const y = box.getBoundingClientRect().top - dbody.getBoundingClientRect().top + dbody.scrollTop - 6;
+  dbody.scrollTo({ top: Math.max(0, y), behavior: 'smooth' });
+}
+
 function closeSheet(){ bd.classList.remove('on'); sheet.classList.remove('on'); }
 
 /* ============ 数据同步：内置快照 → 本地缓存 → 云端 data.json ============ */
@@ -1341,7 +1464,8 @@ document.addEventListener('click', e => {
   if(act === 'sync'){ openSync(); return; }
   if(act === 'syncnow'){ el.style.opacity='.55'; pullRemote(true).finally(()=>{ el.style.opacity='1'; }); return; }
   if(act === 'closeDetail'){ closeDetail(); return; }
-  if(act === 'video'){ openVideo(el.dataset.nm, el.dataset.kr); return; }
+  if(act === 'play'){ playPoomsae(el.dataset.id, el.dataset.src); return; }
+  if(act === 'nosrc'){ return; }
   if(act === 'poomsae'){ detailPoomsae(el.dataset.id); return; }
   if(act === 'comp'){ detailComp(el.dataset.id); return; }
   if(act === 'kkw'){ detailKkw(el.dataset.id); return; }
